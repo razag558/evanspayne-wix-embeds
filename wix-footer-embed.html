@@ -1,9 +1,9 @@
 <!-- EP FOOTER — paste via Enter Code. Links use target=_top for Wix iframe. -->
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;background:#000d21;font-family:Arial,Helvetica,sans-serif}
+html,body{margin:0;padding:0;width:100%;min-height:100%;height:100%;background:#000d21!important;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 a{color:inherit;text-decoration:none;cursor:pointer}
-.site-footer-ref{background:#000d21;color:#fff;padding:57px 0 24px;width:100%}
+.site-footer-ref{background:#000d21;color:#fff;padding:48px 0 20px;width:100%;min-height:100%}
 .site-footer-wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
 .site-footer-grid{display:grid;grid-template-columns:1.13fr 1fr 1.13fr .83fr;gap:40px;align-items:start}
 .site-footer-logo-link{display:inline-block}
@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .site-footer-col li,.site-footer-office{font-size:14px;line-height:1.7;color:#f5f8fb}
 .site-footer-col a,.site-footer-office a{color:#f5f8fb}
 .site-footer-col a:hover,.site-footer-office a:hover,.site-footer-bottom-links a:hover{text-decoration:underline}
-.site-footer-rics{display:block;margin-top:18px;width:110px;max-width:100%;height:auto}
+.site-footer-rics{display:block;margin-top:18px;width:72px;max-width:100%;height:auto;object-fit:contain;background:#fff;padding:8px;border-radius:4px}
 .site-footer-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:20px;color:#f3f6f9;font-size:12px}
 .site-footer-bottom-links{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
 .site-footer-bottom-links a{color:#f3f6f9;font-size:12px}
@@ -61,7 +61,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
         </ul>
         <a href="https://www.rics.org/uk/" target="_blank" rel="noopener">
           <img class="site-footer-rics" alt="Regulated by RICS" width="110" height="58" decoding="async" loading="lazy"
-            src="https://static.wixstatic.com/media/dcb981_c9e8a88083e7452983537c5d2cd4a75c~mv2.png/v1/fit/w_220,h_116,al_c,q_85/rics.png"/>
+            src="data:image/webp;base64,UklGRuoEAABXRUJQVlA4IN4EAADQFwCdASpPAFkAPpVEm0mlpCKhI1quyLASiWcAzYxF3+3dnf9+6Qz00kg+0P6/hVlWPhfMvScTPfIH9Yewd+uXWmNsfL5LzFsl3fs3ZQj2gCtl72wUD6P9W7q2Sd8a/PLFPLX0ZRCgFVcCtaZ6ArNfn7K/fTKX44ompAvpkvKoOlhoTPdGhUjdlMeZ8d32yPDus76x5UkTbw/cKgdGQbVYnwayPFbrZLlq8IYOfAoH6LnLHdtxxe/WfQCHM6CfYBMV7hUd4ywAAP6Wcuq5/RG5HaHkOx6UwNflV7+Z5NNIrX0Vw/3j1NHwsK87jtEOPOZFvwPviEVpF+aA+umM6Jm9fx77kL2ZzUQT4uDKq6dpb5sTRt6LMXqUJv0X+F884/5xvYIV1pv36ymp/4/0f9ZfuJH1dF24sLU9ybXe6pXXB4BYzaBh5/jLOSG2qJ/41XvfiRUJlO94dXK6PSQlEFNyF5RhM3QRE87MFSgmLxhzP1z5W2lfj5fOkDiP67e48acsChNRyD+MOt46cXdie6G6D6ywk4YE4RUyDXuW4W4EMdZ48Uoe3DdtlUfpG/6Wj+G2v3MFQhDM15vGz/dsMQQfHpb6bTfdse6V5PwJt0lwhy6CS8yCA8zInrhfCbxY3MJ1lFR8M+3LCfTDV4MFOROxFH7bpHP3jFU8mObSf3rNTR3oWvQKxarO+OxCgGsyJquCTbrTHoMoQ2GzmZJIfXbEa9xPoIw35EcHm0YAWSsDiF0moAltfLBlbrQRUaL14nMFNK+pejx/HFd/qnaOVZwit4RAhfT+xWUxyTDMej+ezDLyVqvLEJZRG89mGiFfVBDFWCJGBOpkkAODyPNZqMl4XmH1Z2mhG1MDcG4M8oeEzUI4jmC7YYhfmqlvu7oGWU+EeKguPpNOStEltjW2PU4GliwF/uJR3tIjvoIxHAdyYj5O4UerWq3UWgpnjuFUYSt4DZMgLEAVg3SJycUWA/xPgMGTq/p/Q8lL3SsVPswGWXnJaz/bFOX+znro66tVD7mML/19+VJtV7A2ofn+T3rKdde1SGsX6NzamoHsg6w3fZxC9G834HJzD1Tk9YHcDWrSChdizR1Mh1kh6UjtUH/fqhfSyGVZx7JBaV30jTEJH4SWFYIgzAHq7b7/QX19+KYaWmVeQtbvL5Yw+fINn1nuLsy3FSDu2TufNmjfdCf4KhRgSnyzrNaxlTc+cxuM7//u/G1isrec5IMz4I3lIzrNTjMXnz54XrSexJVvlw1sO6gJDQNf/w4z19dSwDgd52BVdW6PJGEmOlw4n/Ql1WjO0gFyGI/ceWOh/ljLSn/zsM0Kjq1tHUq/24gEgCyIkhcAIed7cLpFUAG5khiCmGt2c2CF5Deh81q6sB9nUtQTQaUU3I1mfH+j7jrCgztdIhAjzphGB6XlA6wt025gzBSlJbX2dc4wO9IbTQbcLJ804PCLdGNfWVe0UIFKmyl11o5wS0wJq0sp5Rn2GfPwP59kAWqOEhOcdmXEhtn4zq01cEt1WrXFc98zIAn/KvaD3Q5oMjG/YEwLFcTAGIkTruABBmsholgxLkJrQqfRxTg80H4dOGNdyGfFKuFcEYxkP447I9S21Gb9sn/OmO7C/eePm0Hc5FGnNlOTUb2qee+5xSjwQWQfXlHSRAAAAAAA"/>
         </a>
       </div>
       <div class="site-footer-col">
