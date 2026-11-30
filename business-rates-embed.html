@@ -1,19 +1,19 @@
 <style id="ep-scroll-fix">
-html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important}
-*{scrollbar-width:none!important}
+html,body{margin:0!important;padding:0!important;overflow:hidden!important;overscroll-behavior:none!important;height:auto!important;min-height:0!important;max-height:none!important}
+html{scrollbar-width:none!important}
+body{scrollbar-width:none!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 </style>
 <script id="ep-scroll-relay">
 (function(){
   function forward(e){
     try {
-      if (window.parent && window.parent !== window) {
-        window.parent.scrollBy(0, e.deltaY);
-        e.preventDefault();
-      }
+      if (!window.parent || window.parent === window) return;
+      window.parent.scrollBy(0, e.deltaY);
+      e.preventDefault();
     } catch (err) {}
   }
-  window.addEventListener('wheel', forward, { passive: false });
+  window.addEventListener('wheel', forward, {passive:false, capture:true});
 })();
 </script>
 <style id="ep-bleed-fix">

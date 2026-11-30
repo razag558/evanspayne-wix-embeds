@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><body style="margin:0;overflow:hidden">
+<script>
+(function(){
+  function fix(){
+    try{
+      var doc=window.parent&&window.parent.document;
+      if(!doc) return;
+      doc.querySelectorAll('iframe[name="htmlComp-iframe"]').forEach(function(f){
+        f.setAttribute('scrolling','no');
+        f.style.overflow='hidden';
+      });
+      var b=doc.body, h=doc.documentElement;
+      if(b){b.style.overflowY='auto';}
+      if(h){h.style.overflowY='visible';}
+    }catch(e){}
+  }
+  fix();
+  setInterval(fix,800);
+})();
+</script></body></html>
