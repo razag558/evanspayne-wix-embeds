@@ -1,0 +1,85 @@
+<!-- EP HEADER — paste via Enter Code. Links use target=_top for Wix iframe. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:none;background:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+.ep-fixed-site-header{position:relative;z-index:50;background:#fff;width:100%;max-width:none;min-width:100%}
+.ep-header-wrap{width:min(1240px,calc(100% - 48px));max-width:1240px;margin:0 auto}
+.ep-mainnav{background:#fff;border-bottom:1px solid #e8edf2;width:100%;max-width:none;min-width:100%}
+.ep-nav-inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;min-height:86px}
+.ep-header-logo{display:inline-flex;align-items:center}
+.ep-header-logo img{display:block;width:156px;height:auto;max-width:156px;object-fit:contain}
+.ep-logo-fallback{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.15;color:#000d21}
+.ep-logo-fallback small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#977e4d;margin-top:4px}
+.ep-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.8vw,26px);flex-wrap:wrap}
+.ep-nav-links a{font-size:14px;font-weight:600;color:#000d21;white-space:nowrap}
+.ep-nav-links a:hover{color:#977e4d}
+.ep-consultation{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:#000d21;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border-radius:3px}
+.ep-mobile-toggle{display:none;border:0;background:#000d21;color:#fff;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;border-radius:4px;font-family:Arial,Helvetica,sans-serif}
+.ep-mobile-menu{display:none}
+@media(max-width:960px){
+  .ep-nav-links,.ep-consultation{display:none}
+  .ep-mobile-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:40px;padding:8px 14px}
+  .ep-header-wrap{width:100%;max-width:100%;padding:0 16px;margin:0}
+  .ep-nav-inner{grid-template-columns:1fr auto;min-height:72px;gap:12px}
+  .ep-header-logo img{width:110px;max-width:110px}
+  .ep-logo-fallback{font-size:15px}
+  .ep-logo-fallback small{font-size:9px;margin-top:3px}
+  .ep-mobile-menu.open{display:flex;flex-direction:column;gap:0;padding:0 16px 20px;background:#fff;border-top:1px solid #e6eaf0}
+  .ep-mobile-menu a:not(.ep-mobile-consultation){display:block;font-size:15px;font-weight:500;color:#1a2a3a;padding:16px 0;border-bottom:1px solid #e6eaf0}
+  .ep-mobile-consultation{display:flex;align-items:center;justify-content:center;margin-top:22px;background:#000d21;color:#fff!important;min-height:48px;padding:14px 16px;border-radius:3px;border-bottom:0!important;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+}
+@media(max-width:620px){
+  .ep-header-wrap{padding:0 14px}
+  .ep-header-logo img{width:100px;max-width:100px}
+  .ep-nav-inner{min-height:70px}
+}
+</style>
+<div class="ep-fixed-site-header" id="epHeader">
+  <header aria-label="Website header" class="ep-mainnav">
+    <div class="ep-header-wrap ep-nav-inner">
+      <a aria-label="Evans &amp; Payne home" class="ep-header-logo" href="https://www.evanspayne.com/home-html" target="_top">
+        <img alt="Evans &amp; Payne, since 1979" width="156" height="86" decoding="async" loading="eager"
+          src="https://static.wixstatic.com/media/dcb981_d52dd8242ef249f2b207223628fde328~mv2.png/v1/fit/w_240,h_132,al_c,q_85/evans-payne-logo.png"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <span class="ep-logo-fallback" style="display:none">Evans &amp; Payne LLP<small>SINCE 1979</small></span>
+      </a>
+      <nav aria-label="Main navigation" class="ep-nav-links">
+        <a href="https://www.evanspayne.com/home-html" target="_top">Home</a>
+        <a href="https://www.evanspayne.com/about-us" target="_top">About Us</a>
+        <a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates</a>
+        <a href="https://www.evanspayne.com/lease-advisory" target="_top">Lease Advisory</a>
+        <a href="https://www.evanspayne.com/revaluation-html" target="_top">2026 Revaluation</a>
+        <a href="https://www.evanspayne.com/client-testimonials" target="_top">Reviews</a>
+        <a href="https://www.evanspayne.com/contact-us" target="_top">Contact Us</a>
+      </nav>
+      <a class="ep-consultation" href="https://www.evanspayne.com/contact-us" target="_top">Consultation</a>
+      <button aria-controls="mobileMenu" aria-expanded="false" class="ep-mobile-toggle" id="menuBtn" type="button">Menu</button>
+    </div>
+    <nav aria-label="Mobile navigation" class="ep-mobile-menu" id="mobileMenu">
+      <a href="https://www.evanspayne.com/home-html" target="_top">Home</a>
+      <a href="https://www.evanspayne.com/about-us" target="_top">About Us</a>
+      <a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates</a>
+      <a href="https://www.evanspayne.com/lease-advisory" target="_top">Lease Advisory</a>
+      <a href="https://www.evanspayne.com/revaluation-html" target="_top">2026 Revaluation</a>
+      <a href="https://www.evanspayne.com/client-testimonials" target="_top">Reviews</a>
+      <a href="https://www.evanspayne.com/contact-us" target="_top">Contact Us</a>
+      <a class="ep-mobile-consultation" href="https://www.evanspayne.com/contact-us" target="_top">Consultation</a>
+    </nav>
+  </header>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn');
+  var menu=document.getElementById('mobileMenu');
+  if(btn&&menu){
+    btn.addEventListener('click',function(){
+      var open=menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.textContent=open?'Close':'Menu';
+      document.documentElement.style.overflow=open?'auto':'hidden';
+      document.body.style.overflow=open?'auto':'hidden';
+    });
+  }
+})();
+</script>
