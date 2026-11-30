@@ -9,7 +9,10 @@ body{scrollbar-width:none!important}
   function forward(e){
     try {
       if (!window.parent || window.parent === window) return;
-      window.parent.scrollBy(0, e.deltaY);
+      try { window.parent.scrollBy(0, e.deltaY); }
+      catch (err) {}
+      try { window.parent.postMessage({type:'ep-wheel', dy:e.deltaY}, '*'); }
+      catch (err2) {}
       e.preventDefault();
     } catch (err) {}
   }
