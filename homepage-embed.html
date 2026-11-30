@@ -1,24 +1,7 @@
 <style id="ep-scroll-fix">
-html,body{margin:0!important;padding:0!important;overflow:hidden!important;overscroll-behavior:none!important;height:auto!important;min-height:0!important;max-height:none!important}
-html{scrollbar-width:none!important}
-body{scrollbar-width:none!important}
+html,body{margin:0!important;padding:0!important;overflow:hidden!important;overscroll-behavior:none!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 </style>
-<script id="ep-scroll-relay">
-(function(){
-  function forward(e){
-    try {
-      if (!window.parent || window.parent === window) return;
-      try { window.parent.scrollBy(0, e.deltaY); }
-      catch (err) {}
-      try { window.parent.postMessage({type:'ep-wheel', dy:e.deltaY}, '*'); }
-      catch (err2) {}
-      e.preventDefault();
-    } catch (err) {}
-  }
-  window.addEventListener('wheel', forward, {passive:false, capture:true});
-})();
-</script>
 <style id="ep-bleed-fix">
 html,body{margin:0!important;padding:0!important;overflow-x:hidden;overflow-y:hidden;height:auto!important}
 main.w-full,.pt-24,.pt-25{padding-top:0!important}
@@ -26,7 +9,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 .pt-32,.sm\:pt-36{padding-top:0!important}
 .material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-smoothing:antialiased}
 </style>
-<style>html,body{margin:0;padding:0;overflow-x:hidden}</style>
+<style>html,body{margin:0;padding:0;overflow:hidden!important}</style>
 <!-- Home page content (no header/footer) -->
 <style>
 :root{--navy:#0a192b;--navy2:#142c43;--gold:#ba9359;--goldlight:#e5cba6;--ink:#14283a;--muted:#607080;--paper:#f7f7f4;--pale:#efefeb;--white:#fff;--serif:'Libre Baskerville',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
