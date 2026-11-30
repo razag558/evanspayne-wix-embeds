@@ -83,15 +83,3 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   }
 })();
 </script>
-<script id="ep-parent-bridge">
-(function(){
-  try {
-    var w = window.parent;
-    if (!w || w === window || w.__epWheelBound) return;
-    w.__epWheelBound = true;
-    w.addEventListener('message', function(ev){
-      try { if (ev.data && ev.data.type === 'ep-wheel') w.scrollBy(0, ev.data.dy || 0); } catch (e) {}
-    });
-  } catch (e) {}
-})();
-</script>
