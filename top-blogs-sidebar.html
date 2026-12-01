@@ -7,81 +7,126 @@
 <style>
   :root{
     --navy:#0a192b;
+    --navy2:#142c43;
+    --navy3:#081627;
     --gold:#ba9359;
+    --goldlight:#e5cba6;
     --ink:#14283a;
-    --muted:#607080;
-    --paper:#f7f7f4;
-    --line:#e4d7c0;
+    --muted:#9aadb8;
     --serif:Georgia,"Times New Roman",serif;
     --sans:Arial,Helvetica,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:transparent;overflow:hidden}
   .panel{
-    background:var(--paper);
-    border:1px solid var(--line);
-    padding:18px 16px 14px;
+    background:linear-gradient(180deg,var(--navy) 0%,var(--navy3) 100%);
+    border:1px solid #1e3348;
+    padding:20px 16px 16px;
     font-family:var(--sans);
-    color:var(--ink);
+    color:#e8eef3;
+    position:relative;
+    overflow:hidden;
+  }
+  .panel::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:3px;
+    background:linear-gradient(180deg,var(--gold),#8a6b3a);
   }
   .eyebrow{
-    margin:0 0 12px;
+    margin:0 0 14px;
     font-size:11px;
-    letter-spacing:.14em;
+    letter-spacing:.16em;
     text-transform:uppercase;
     font-weight:700;
     color:var(--gold);
   }
   .list{list-style:none;margin:0;padding:0}
-  .list li{border-top:1px solid #ebe4d8}
+  .list li{border-top:1px solid rgba(186,147,89,.18)}
   .list li:first-child{border-top:0}
   .list a{
-    display:block;
-    padding:11px 2px;
+    display:grid;
+    grid-template-columns:28px 1fr;
+    gap:8px;
+    align-items:start;
+    padding:12px 2px;
     text-decoration:none;
-    color:var(--navy);
+    color:#eef3f7;
     transition:color .2s;
   }
-  .list a:hover{color:var(--gold)}
+  .list a:hover{color:var(--goldlight)}
+  .list a:hover .num{color:var(--goldlight)}
   .num{
-    display:inline-block;
-    min-width:18px;
-    font-family:var(--serif);
-    font-size:13px;
-    color:var(--gold);
-    margin-right:6px;
-  }
-  .title{
-    display:inline;
     font-family:var(--serif);
     font-size:14px;
     line-height:1.35;
+    color:var(--gold);
+  }
+  .title{
+    font-family:var(--serif);
+    font-size:14px;
+    line-height:1.4;
     letter-spacing:-.02em;
+  }
+  .meta{
+    display:block;
+    margin-top:4px;
+    font-family:var(--sans);
+    font-size:10px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    text-transform:uppercase;
   }
   .all{
     display:inline-block;
-    margin-top:12px;
+    margin-top:14px;
     font-size:11px;
-    letter-spacing:.08em;
+    letter-spacing:.1em;
     text-transform:uppercase;
     font-weight:700;
-    color:#143a55;
+    color:var(--goldlight);
     text-decoration:none;
     border-bottom:1px solid var(--gold);
-    padding-bottom:3px;
+    padding-bottom:4px;
   }
-  .all:hover{color:var(--gold)}
+  .all:hover{color:#fff;border-color:#fff}
 </style>
 </head>
 <body>
   <aside class="panel" aria-label="Top blogs">
-    <p class="eyebrow">Top Blogs</p>
+    <p class="eyebrow">Top Posts</p>
     <ol class="list">
-      <li><a target="_top" href="https://www.evanspayne.com/single-post/autumn-budget-2026-what-it-means-for-business-rates"><span class="num">01</span><span class="title">Autumn Budget 2026 — What it means for Business Rates</span></a></li>
-      <li><a target="_top" href="https://www.evanspayne.com/single-post/government-announces-support-package-that-backs-british-pubs"><span class="num">02</span><span class="title">Support package that backs British pubs</span></a></li>
-      <li><a target="_top" href="https://www.evanspayne.com/single-post/valuation-office-agency-scrapped-in-government-drive-to-slash-inefficiencies"><span class="num">03</span><span class="title">Valuation Office Agency reforms</span></a></li>
-      <li><a target="_top" href="https://www.evanspayne.com/single-post/autumn-budget-2024and-business-rates"><span class="num">04</span><span class="title">Autumn Budget 2024 and Business Rates</span></a></li>
-      <li><a target="_top" href="https://www.evanspayne.com/single-post/the-king-s-speech-july-2024and-business-rates"><span class="num">05</span><span class="title">The King's Speech July 2024 and Business Rates</span></a></li>
+      <li>
+        <a target="_top" href="https://www.evanspayne.com/single-post/autumn-budget-2026-what-it-means-for-business-rates">
+          <span class="num">01</span>
+          <span class="title">Autumn Budget 2026 — What it means for Business Rates<span class="meta">4 Nov 2026</span></span>
+        </a>
+      </li>
+      <li>
+        <a target="_top" href="https://www.evanspayne.com/single-post/government-announces-support-package-that-backs-british-pubs">
+          <span class="num">02</span>
+          <span class="title">Support package that backs British pubs<span class="meta">28 Jan 2026</span></span>
+        </a>
+      </li>
+      <li>
+        <a target="_top" href="https://www.evanspayne.com/single-post/valuation-office-agency-scrapped-in-government-drive-to-slash-inefficiencies">
+          <span class="num">03</span>
+          <span class="title">Valuation Office Agency reforms<span class="meta">28 Apr 2025</span></span>
+        </a>
+      </li>
+      <li>
+        <a target="_top" href="https://www.evanspayne.com/single-post/autumn-budget-2024and-business-rates">
+          <span class="num">04</span>
+          <span class="title">Autumn Budget 2024 and Business Rates<span class="meta">31 Oct 2024</span></span>
+        </a>
+      </li>
+      <li>
+        <a target="_top" href="https://www.evanspayne.com/single-post/the-king-s-speech-july-2024and-business-rates">
+          <span class="num">05</span>
+          <span class="title">The King's Speech July 2024 and Business Rates<span class="meta">7 Aug 2024</span></span>
+        </a>
+      </li>
     </ol>
     <a class="all" target="_top" href="https://www.evanspayne.com/newsep">View all news</a>
   </aside>

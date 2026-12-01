@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Related Posts</title>
+<style>
+  :root{
+    --navy:#0a192b;
+    --navy3:#081627;
+    --gold:#ba9359;
+    --goldlight:#e5cba6;
+    --muted:#9aadb8;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+  .wrap{display:grid;gap:14px}
+  .panel{
+    background:linear-gradient(180deg,var(--navy) 0%,var(--navy3) 100%);
+    border:1px solid #1e3348;
+    padding:18px 15px 15px;
+    font-family:var(--sans);
+    color:#e8eef3;
+    position:relative;
+  }
+  .panel::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--gold),#8a6b3a);
+  }
+  .eyebrow{
+    margin:0 0 12px;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold);
+  }
+  .list{list-style:none;margin:0;padding:0}
+  .list li{border-top:1px solid rgba(186,147,89,.18)}
+  .list li:first-child{border-top:0}
+  .list a{
+    display:grid;
+    grid-template-columns:28px 1fr;
+    gap:8px;
+    padding:11px 2px;
+    text-decoration:none;
+    color:#eef3f7;
+  }
+  .list a:hover{color:var(--goldlight)}
+  .num{font-family:var(--serif);font-size:14px;color:var(--gold)}
+  .title{font-family:var(--serif);font-size:14px;line-height:1.4;letter-spacing:-.02em}
+  .meta{display:block;margin-top:4px;font-size:10px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;font-family:var(--sans)}
+  .cta{
+    background:#142c43;
+    border:1px solid #2a455c;
+    padding:18px 16px;
+    color:#e8eef3;
+    font-family:var(--sans);
+  }
+  .cta h3{
+    margin:0 0 8px;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:18px;
+    letter-spacing:-.03em;
+    color:#fff;
+  }
+  .cta p{margin:0 0 14px;font-size:12px;line-height:1.65;color:#b7c5d1}
+  .cta a{
+    display:inline-flex;
+    align-items:center;
+    min-height:40px;
+    padding:0 16px;
+    background:var(--gold);
+    color:#122538;
+    text-decoration:none;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .cta a:hover{background:var(--goldlight)}
+  .all{
+    display:inline-block;
+    margin-top:12px;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--goldlight);
+    text-decoration:none;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:4px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="panel" aria-label="Related posts">
+      <p class="eyebrow">Related Posts</p>
+      <ol class="list">
+        <li>
+          <a target="_top" href="https://www.evanspayne.com/single-post/autumn-budget-2026-what-it-means-for-business-rates">
+            <span class="num">01</span>
+            <span class="title">Autumn Budget 2026 — Business Rates<span class="meta">4 Nov 2026</span></span>
+          </a>
+        </li>
+        <li>
+          <a target="_top" href="https://www.evanspayne.com/single-post/government-announces-support-package-that-backs-british-pubs">
+            <span class="num">02</span>
+            <span class="title">Support package for British pubs<span class="meta">28 Jan 2026</span></span>
+          </a>
+        </li>
+        <li>
+          <a target="_top" href="https://www.evanspayne.com/single-post/valuation-office-agency-scrapped-in-government-drive-to-slash-inefficiencies">
+            <span class="num">03</span>
+            <span class="title">Valuation Office Agency reforms<span class="meta">28 Apr 2025</span></span>
+          </a>
+        </li>
+        <li>
+          <a target="_top" href="https://www.evanspayne.com/single-post/autumn-budget-2024and-business-rates">
+            <span class="num">04</span>
+            <span class="title">Autumn Budget 2024 and Business Rates<span class="meta">31 Oct 2024</span></span>
+          </a>
+        </li>
+      </ol>
+      <a class="all" target="_top" href="https://www.evanspayne.com/newsep">All news</a>
+    </aside>
+    <aside class="cta" aria-label="Speak to Evans and Payne">
+      <h3>Need rating advice?</h3>
+      <p>Speak with our team about appeals, reliefs and the 2026 revaluation.</p>
+      <a target="_top" href="https://www.evanspayne.com/contact-us">Contact us</a>
+    </aside>
+  </div>
+  <script>
+    function sendH(){
+      var h=Math.ceil(document.body.scrollHeight||document.documentElement.scrollHeight);
+      try{parent.postMessage({type:'ep-embed-height',height:h},'*')}catch(e){}
+    }
+    sendH();
+    window.addEventListener('load',sendH);
+    setTimeout(sendH,300);
+  </script>
+</body>
+</html>

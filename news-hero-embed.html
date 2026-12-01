@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>News Hero</title>
+<style>
+  :root{
+    --navy:#0a192b;
+    --navy2:#142c43;
+    --gold:#ba9359;
+    --goldlight:#e5cba6;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+  .hero{
+    position:relative;
+    min-height:168px;
+    background:
+      radial-gradient(ellipse 80% 120% at 100% 0%,rgba(186,147,89,.16),transparent 55%),
+      linear-gradient(115deg,#071525 0%,var(--navy) 48%,var(--navy2) 100%);
+    color:#fff;
+    font-family:var(--sans);
+    padding:42px 38px 36px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--gold),transparent 70%);
+  }
+  .eyebrow{
+    margin:0 0 12px;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold);
+  }
+  h1{
+    margin:0 0 12px;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(28px,3.4vw,42px);
+    letter-spacing:-.04em;
+    line-height:1.2;
+    color:#fff;
+    max-width:720px;
+  }
+  p{
+    margin:0;
+    max-width:560px;
+    font-size:14px;
+    line-height:1.7;
+    color:#c5d0da;
+  }
+</style>
+</head>
+<body>
+  <section class="hero" aria-label="Business Rates News">
+    <p class="eyebrow">Insights &amp; updates</p>
+    <h1>Business Rates News</h1>
+    <p>Briefings on budgets, reliefs, revaluations and rating reforms from Evans &amp; Payne LLP.</p>
+  </section>
+  <script>
+    function sendH(){
+      var h=Math.ceil(document.body.scrollHeight||document.documentElement.scrollHeight);
+      try{parent.postMessage({type:'ep-embed-height',height:h},'*')}catch(e){}
+    }
+    sendH();
+    window.addEventListener('load',sendH);
+    setTimeout(sendH,300);
+  </script>
+</body>
+</html>
