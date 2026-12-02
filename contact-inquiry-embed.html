@@ -137,11 +137,13 @@
   }
 
   function reportHeight(){
-    var h=Math.ceil(Math.max(
-      document.body?document.body.scrollHeight:0,
-      document.documentElement?document.documentElement.scrollHeight:0,
-      form?form.offsetHeight+8:0
-    ));
+    var h=form?Math.ceil(form.offsetHeight+4):0;
+    if(!(h>200)){
+      h=Math.ceil(Math.max(
+        document.body?document.body.scrollHeight:0,
+        document.documentElement?document.documentElement.scrollHeight:0
+      ));
+    }
     notifyParent('ep-inquiry-height', { height: h });
   }
 
@@ -215,7 +217,11 @@
         setTimeout(function(){ notifyParent('ep-close-contact'); }, 1200);
       } else {
         var detail = (result.data && (result.data.message || result.data.error)) || '';
-        setStatus(detail || 'We could not send just now. Please email info@evanspayne.com.', 'err');
+        if(/activate|confirm|check your email/i.test(String(detail))){
+          setStatus('Please check info@evanspayne.com and confirm FormSubmit activation, then try again.', 'err');
+        } else {
+          setStatus(detail || 'We could not send just now. Please email info@evanspayne.com.', 'err');
+        }
       }
     }).catch(function(){
       setStatus('We could not send just now. Please email info@evanspayne.com.', 'err');
