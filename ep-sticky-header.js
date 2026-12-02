@@ -141,27 +141,5 @@
       return;
     }
 
-    if (data.type === 'ep-embed-height' && typeof data.height === 'number' && data.height > 400) {
-      // Cap to avoid feedback loops if an embed reports viewport-sized scrollHeight.
-      var nextH = Math.min(Math.ceil(data.height) + 16, 7000);
-      if (nextH < 900) return;
-      var frames = document.querySelectorAll('iframe');
-      for (var i = 0; i < frames.length; i++) {
-        var frame = frames[i];
-        var src = frame.getAttribute('src') || '';
-        if (!/homepage-embed|business-rates-embed|let-us-check-embed|revaluation-embed/i.test(src)) continue;
-        if (Math.abs((frame.offsetHeight || 0) - nextH) < 10) continue;
-        frame.style.setProperty('height', nextH + 'px', 'important');
-        var node = frame.parentElement;
-        for (var depth = 0; depth < 8 && node; depth++) {
-          if (node.id && /^comp-/.test(node.id)) {
-            node.style.setProperty('height', nextH + 'px', 'important');
-            node.style.setProperty('min-height', nextH + 'px', 'important');
-          }
-          node = node.parentElement;
-        }
-      }
-      return;
-    }
   });
 })();

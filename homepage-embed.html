@@ -765,28 +765,3 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
   }, true);
 })();
 </script>
-<script id="ep-embed-height">
-(function(){
-  var lastSent = 0;
-  function contentEnd(){
-    var actions = document.querySelector('#contact .contact-actions');
-    if(actions) return Math.ceil(actions.offsetTop + actions.offsetHeight + 20);
-    var end = document.querySelector('#contact') || document.querySelector('#faqs') || document.body;
-    if(!end) return 0;
-    return Math.ceil(end.offsetTop + end.offsetHeight);
-  }
-  function sendH(){
-    var h = contentEnd();
-    if(!(h>400)) return;
-    if(Math.abs(h - lastSent) < 6) return;
-    lastSent = h;
-    try{ parent.postMessage({type:'ep-embed-height',height:h,page:'home'},'*'); }catch(e){}
-  }
-  sendH();
-  window.addEventListener('load', sendH);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sendH).catch(function(){});
-  setTimeout(sendH, 200);
-  setTimeout(sendH, 800);
-  setTimeout(sendH, 1800);
-})();
-</script>
