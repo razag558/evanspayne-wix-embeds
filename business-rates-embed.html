@@ -454,10 +454,51 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
       .replace(/"/g,'&quot;');
   }
 
+  function stripHtml(html){
+    return String(html==null?'':html)
+      .replace(/<br\s*\/?>/gi,' ')
+      .replace(/<[^>]+>/g,' ')
+      .replace(/&nbsp;/gi,' ')
+      .replace(/&amp;/gi,'&')
+      .replace(/&lt;/gi,'<')
+      .replace(/&gt;/gi,'>')
+      .replace(/&#\d+;/g,'')
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+
   function imgUrl(img){
     if(!img) return '';
-    if(typeof img==='string') return img;
-    return img.src || img.url || img.fileUrl || '';
+    if(typeof img==='object'){
+      img = img.src || img.url || img.fileUrl || '';
+    }
+    img = String(img||'');
+    if(!img) return '';
+    // wix:image://v1/<mediaId>/<filename>#originWidth=...
+    var m=img.match(/^wix:image:\/\/v1\/([^\/#]+)/i);
+    if(m) return 'https://static.wixstatic.com/media/'+m[1];
+    if(/^https?:\/\//i.test(img)) return img;
+    if(/^[^\/]+\.(jpg|jpeg|png|webp|gif)/i.test(img)) return 'https://static.wixstatic.com/media/'+img;
+    return img;
+  }
+
+  function normalizeCase(item){
+    if(!item || typeof item!=='object') return item;
+    var title=item.title || item.name || '';
+    var subtitle=item.subtitle || item.subTitle || item.Strng_sTxt1 || item.string_sTxt1 || '';
+    var description=item.description || item.body || '';
+    if(!description && (item.wxRchTxt_sTxt0 || item.richtext_sTxt0)){
+      description=stripHtml(item.wxRchTxt_sTxt0 || item.richtext_sTxt0);
+    }
+    var image=item.image || item.photo || item.cover || '';
+    var btnText=item['Strng_sBttn0-v1c'] || item.buttonText || '';
+    return Object.assign({}, item, {
+      title: title,
+      subtitle: subtitle,
+      description: description,
+      image: image,
+      button: item.button || (btnText ? { text: btnText, href: '' } : null)
+    });
   }
 
   function btnInfo(item){
@@ -491,7 +532,8 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
     return 'gavel';
   }
 
-  function cardHtml(item, i, total){
+  function cardHtml(raw, i, total){
+    var item=normalizeCase(raw);
     var title=item.title || item.name || 'Case study';
     var subtitle=item.subtitle || item.subTitle || '';
     var description=item.description || item.body || '';
