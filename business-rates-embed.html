@@ -594,8 +594,39 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
 
   // Keep any baked-in cards as temporary fallback until CMS responds.
   render();
+  function fetchCmsCases(){
+    var bases=[];
+    try{
+      var u=new URL(location.href);
+      var sb=u.searchParams.get('siteBase');
+      if(sb) bases.push(String(sb).replace(/\/$/,''));
+    }catch(e){}
+    try{
+      if(document.referrer){
+        var r=new URL(document.referrer);
+        var seg=(r.pathname||'/').split('/').filter(Boolean)[0]||'';
+        bases.push(r.origin+(seg?'/'+seg:''));
+      }
+    }catch(e){}
+    bases.push('https://an6119.wixsite.com/website');
+    bases=bases.filter(function(b,i,a){ return b && a.indexOf(b)===i; });
+    (function next(i){
+      if(i>=bases.length) return;
+      var url=bases[i]+'/_functions/cases';
+      fetch(url,{credentials:'omit',cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+        .then(function(data){
+          var items=(data&&data.items)||[];
+          if(items.length){ setItems(items); }
+          else next(i+1);
+        })
+        .catch(function(){ next(i+1); });
+    })(0);
+  }
   requestCases();
+  fetchCmsCases();
   setTimeout(requestCases, 800);
+  setTimeout(fetchCmsCases, 900);
   setTimeout(requestCases, 2000);
 })();
 </script>
