@@ -2,7 +2,8 @@
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:visible!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
-#contact{padding:36px 0 8px!important}
+#contact{padding:32px 0 0!important}
+#contact .contact-actions{margin-top:18px!important;margin-bottom:0!important;padding-bottom:0!important}
 .hero{height:680px!important;min-height:680px!important;max-height:680px!important}
 </style>
 <style id="ep-bleed-fix">
@@ -768,6 +769,8 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 (function(){
   var lastSent = 0;
   function contentEnd(){
+    var actions = document.querySelector('#contact .contact-actions');
+    if(actions) return Math.ceil(actions.offsetTop + actions.offsetHeight + 20);
     var end = document.querySelector('#contact') || document.querySelector('#faqs') || document.body;
     if(!end) return 0;
     return Math.ceil(end.offsetTop + end.offsetHeight);
