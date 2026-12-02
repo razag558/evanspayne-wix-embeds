@@ -166,6 +166,28 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
 }
 @media(prefers-reduced-motion:reduce) { .evp-rate-symbol { transition:none !important; } }
 </style>
+<style id="ep-br-case-slider">
+.ep-br-case-slider{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;align-items:stretch}
+.ep-br-case-nav{align-self:center;width:48px;height:48px;border:1px solid rgba(16,35,61,.18);border-radius:999px;background:#fff;color:#10233d;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;box-shadow:0 8px 18px rgba(16,35,61,.08)}
+.ep-br-case-nav:hover,.ep-br-case-nav:focus-visible{background:#10233d;border-color:#10233d;color:#fff;transform:translateY(-1px)}
+.ep-br-case-nav:focus-visible{outline:2px solid #ba9359;outline-offset:3px}
+.ep-br-case-nav:disabled{opacity:.35;cursor:default;transform:none;pointer-events:none}
+.ep-br-case-nav .material-symbols-outlined{font-size:28px;line-height:1}
+.ep-br-case-viewport{min-width:0;overflow:hidden}
+.ep-br-case-track{display:flex;gap:24px;transition:transform .45s ease;will-change:transform}
+.ep-br-case-card{flex:0 0 100%;max-width:100%;min-width:0}
+@media(min-width:768px){
+  .ep-br-case-slider{grid-template-columns:52px minmax(0,1fr) 52px;gap:18px}
+  .ep-br-case-nav{width:52px;height:52px}
+  .ep-br-case-card{flex-basis:calc((100% - 24px) / 2);max-width:calc((100% - 24px) / 2)}
+}
+@media(max-width:620px){
+  .ep-br-case-slider{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px}
+  .ep-br-case-nav{width:40px;height:40px}
+  .ep-br-case-nav .material-symbols-outlined{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.ep-br-case-track{transition:none}}
+</style>
 <!-- 1. APPROVED HOMEPAGE HEADER (Solid white background matching user reference screenshot) -->
   
 
@@ -275,156 +297,17 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
             </p>
           </div>
 
-          <!-- 3 Premium Case Study Cards -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-            
-            <!-- Case Study 1: Richmond Dental Surgery -->
-            <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border-hairline flex flex-col justify-between group">
-              <div>
-                <!-- Property Image -->
-                <div class="relative w-full h-56 overflow-hidden bg-surface-container">
-                  <img alt="Modern dental practice and commercial healthcare premises in Richmond Surrey" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfP904yz_Y879UFbXIqrwxuJAt_girlJnFRtKOfWSv05Sx5tYOE8PpwpPsmL5S5IC5DOlD30nRXv7kbl1MFMvIIYMJQ00tbdB-3CMu1FtcGh1Sz6TtEqSR7XnVdqJf4hEBBuP09fChNOd5Gm5LcswOOK3qHBknWM1aefptZfsKTUIHj8EO735bp15SlsmkT0P0SadL1o0421hk5Riyj1SzTIhTAomQLiHBnghHt-xR">
-                  <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/90 text-on-primary backdrop-blur-md rounded text-xs font-semibold uppercase tracking-wider">
-                    <span class="material-symbols-outlined text-[16px] text-secondary-fixed">medical_services</span>
-                    <span>Healthcare Sector</span>
-                  </div>
-                </div>
-
-                <!-- Card Content -->
-                <div class="p-7 space-y-4">
-                  <div class="space-y-1">
-                    <span class="font-caption-caps text-xs text-secondary uppercase font-bold tracking-wider">RICHMOND, SURREY</span>
-                    <h3 class="font-headline-sm text-xl text-primary font-bold">Richmond Dental Surgery</h3>
-                  </div>
-
-                  <!-- Rateable Values Comparison Grid -->
-                  <div class="grid grid-cols-2 gap-3 p-4 bg-surface-warm rounded-xl border border-border-hairline/60">
-                    <div>
-                      <span class="font-caption-caps text-xs text-on-surface-variant block uppercase font-semibold">Original RV</span>
-                      <span class="font-headline-sm text-lg sm:text-xl text-on-surface line-through decoration-error/50 font-bold block mt-0.5">£52,000</span>
-                      <span class="text-xs text-on-surface-variant block mt-0.5">Rateable Value</span>
-                    </div>
-                    <div class="border-l border-border-hairline pl-3">
-                      <span class="font-caption-caps text-xs text-secondary uppercase block font-bold">Agreed RV</span>
-                      <span class="font-display-hero text-2xl text-secondary font-bold block mt-0.5">£0</span>
-                      <span class="text-xs text-secondary font-semibold block mt-0.5">Full List Deletion</span>
-                    </div>
-                  </div>
-
-                  <p class="font-body-md text-base text-on-surface-variant leading-[1.6]">
-                    The dental practice occupied the ground floor and acquired two upper floors for conversion into additional surgery space. Evans &amp; Payne secured the deletion of the rateable value assessment for the duration of the conversion works.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Card Sub-Footer Info -->
-              <div class="px-7 pb-6 pt-3 border-t border-border-hairline/60 flex items-center justify-between text-sm text-on-surface-variant">
-                <span class="inline-flex items-center gap-1.5 text-secondary font-bold font-label-md">
-                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                  Works Void Relief
-                </span>
-                <span class="font-label-md text-xs text-on-surface-variant uppercase font-semibold">VOA List Deletion</span>
+          <!-- Dynamic Case Study Slider -->
+          <div class="ep-br-case-slider" id="epBrCaseSlider" aria-label="Business rates case studies">
+            <button type="button" class="ep-br-case-nav" data-ep-br-prev aria-label="Previous case studies"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <div class="ep-br-case-viewport">
+              <div class="ep-br-case-track">
+<div class="ep-br-case-card" role="group" aria-label="Case study 1 of 3"><div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border-hairline flex flex-col justify-between group h-full"><div><div class="relative w-full h-56 overflow-hidden bg-surface-container"><img alt="Modern dental practice and commercial healthcare premises in Richmond Surrey" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfP904yz_Y879UFbXIqrwxuJAt_girlJnFRtKOfWSv05Sx5tYOE8PpwpPsmL5S5IC5DOlD30nRXv7kbl1MFMvIIYMJQ00tbdB-3CMu1FtcGh1Sz6TtEqSR7XnVdqJf4hEBBuP09fChNOd5Gm5LcswOOK3qHBknWM1aefptZfsKTUIHj8EO735bp15SlsmkT0P0SadL1o0421hk5Riyj1SzTIhTAomQLiHBnghHt-xR"><div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/90 text-on-primary backdrop-blur-md rounded text-xs font-semibold uppercase tracking-wider"><span class="material-symbols-outlined text-[16px] text-secondary-fixed">medical_services</span><span>Healthcare Sector</span></div></div><div class="p-7 space-y-4"><div class="space-y-1"><span class="font-caption-caps text-xs text-secondary uppercase font-bold tracking-wider">RICHMOND, SURREY</span><h3 class="font-headline-sm text-xl text-primary font-bold">Richmond Dental Surgery</h3></div><div class="grid grid-cols-2 gap-3 p-4 bg-surface-warm rounded-xl border border-border-hairline/60"><div><span class="font-caption-caps text-xs text-on-surface-variant block uppercase font-semibold">Original RV</span><span class="font-headline-sm text-lg sm:text-xl text-on-surface line-through decoration-error/50 font-bold block mt-0.5">£52,000</span><span class="text-xs text-on-surface-variant block mt-0.5">Rateable Value</span></div><div class="border-l border-border-hairline pl-3"><span class="font-caption-caps text-xs text-secondary uppercase block font-bold">Agreed RV</span><span class="font-display-hero text-2xl text-secondary font-bold block mt-0.5">£0</span><span class="text-xs text-secondary font-semibold block mt-0.5">Full List Deletion</span></div></div><p class="font-body-md text-base text-on-surface-variant leading-[1.6]">The dental practice occupied the ground floor and acquired two upper floors for conversion into additional surgery space. Evans &amp; Payne secured the deletion of the rateable value assessment for the duration of the conversion works.</p></div></div><div class="px-7 pb-6 pt-3 border-t border-border-hairline/60 flex items-center justify-between text-sm text-on-surface-variant"><span class="inline-flex items-center gap-1.5 text-secondary font-bold font-label-md"><span class="w-2 h-2 rounded-full bg-secondary"></span>Works Void Relief</span><span class="font-label-md text-xs text-on-surface-variant uppercase font-semibold">VOA List Deletion</span></div></div></div>
+<div class="ep-br-case-card" role="group" aria-label="Case study 2 of 3"><div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border-hairline flex flex-col justify-between group h-full"><div><div class="relative w-full h-56 overflow-hidden bg-surface-container"><img alt="Industrial commercial workshop and manufacturing premises in Watford" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu0FYSR7_AyZU2fcRz9jhYY-UON_FHLPZ2JcjhXeQKY_WBMbzMk-cG6ZEWANMTmZNN9eD_y1Dc9BV6zn3__VP9zSnUToxWj0-zr3BbpdJHYWxBqoxpw0usgAcjpcO-lhkunC3ED4ZdJr5dHBieQkYjY22rY5Yj7Q4WS3l8jb_pDKszXKzoUjWruzGpJC9uc7woYnFAs1jcy2OahlBTKAwVA8YfHKVHZ1fz6CfMP8s"><div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/90 text-on-primary backdrop-blur-md rounded text-xs font-semibold uppercase tracking-wider"><span class="material-symbols-outlined text-[16px] text-secondary-fixed">precision_manufacturing</span><span>Industrial Sector</span></div></div><div class="p-7 space-y-4"><div class="space-y-1"><span class="font-caption-caps text-xs text-secondary uppercase font-bold tracking-wider">WATFORD</span><h3 class="font-headline-sm text-xl text-primary font-bold">Watford Workshop</h3></div><div class="grid grid-cols-2 gap-3 p-4 bg-surface-warm rounded-xl border border-border-hairline/60"><div><span class="font-caption-caps text-xs text-on-surface-variant block uppercase font-semibold">Original RV</span><span class="font-headline-sm text-lg sm:text-xl text-on-surface line-through decoration-error/50 font-bold block mt-0.5">£282,500</span><span class="text-xs text-on-surface-variant block mt-0.5">Rateable Value</span></div><div class="border-l border-border-hairline pl-3"><span class="font-caption-caps text-xs text-secondary uppercase block font-bold">Agreed RV</span><span class="font-display-hero text-2xl text-secondary font-bold block mt-0.5">£220,000</span><span class="text-xs text-secondary font-semibold block mt-0.5">Agreed reduction</span></div></div><p class="font-body-md text-base text-on-surface-variant leading-[1.6]">Evans &amp; Payne secured a reduction in the workshop's rateable value from £282,500 to £220,000 following detailed surveyor inspection and technical representation before the Valuation Office Agency.</p></div></div><div class="px-7 pb-6 pt-3 border-t border-border-hairline/60 flex items-center justify-between text-sm text-on-surface-variant"><span class="inline-flex items-center gap-1.5 text-secondary font-bold font-label-md"><span class="w-2 h-2 rounded-full bg-secondary"></span>-£62,500 RV Recalibration</span><span class="font-label-md text-xs text-on-surface-variant uppercase font-semibold">Industrial Tone Audit</span></div></div></div>
+<div class="ep-br-case-card" role="group" aria-label="Case study 3 of 3"><div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border-hairline flex flex-col justify-between group h-full"><div><div class="relative w-full h-56 overflow-hidden bg-surface-container"><img alt="Modern London commercial office building in Camden" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrGOYDfs0e21YcH59bQoWaKGghwujjAPqf9vdGLNFkn0d5CngFeys5rQnEfkFmFSSAEHDcfBNqSjxh6GwFmqr1fpkA7jQsXrpGPLOHIhN52hr7u1ZLnWf58VqBpwksOr80gVKhY3Wegs2TdOe6yqkoGEA-pzWjBXFRSXXRgik__Nx9qKYZZTgisDL6qKCt4Alv37-nexkLTz65MRKIveU1W-ktshrKvkJEwG9ltLk"><div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/90 text-on-primary backdrop-blur-md rounded text-xs font-semibold uppercase tracking-wider"><span class="material-symbols-outlined text-[16px] text-secondary-fixed">corporate_fare</span><span>Commercial Office Sector</span></div></div><div class="p-7 space-y-4"><div class="space-y-1"><span class="font-caption-caps text-xs text-secondary uppercase font-bold tracking-wider">CAMDEN, LONDON</span><h3 class="font-headline-sm text-xl text-primary font-bold">Camden Offices</h3></div><div class="grid grid-cols-2 gap-3 p-4 bg-surface-warm rounded-xl border border-border-hairline/60"><div><span class="font-caption-caps text-xs text-on-surface-variant block uppercase font-semibold">Original RV</span><span class="font-headline-sm text-lg sm:text-xl text-on-surface line-through decoration-error/50 font-bold block mt-0.5">£2,820,000</span><span class="text-xs text-on-surface-variant block mt-0.5">Rateable Value</span></div><div class="border-l border-border-hairline pl-3"><span class="font-caption-caps text-xs text-secondary uppercase block font-bold">Agreed RV</span><span class="font-display-hero text-2xl text-secondary font-bold block mt-0.5">£2,350,000</span><span class="text-xs text-secondary font-semibold block mt-0.5">Agreed reduction</span></div></div><p class="font-body-md text-base text-on-surface-variant leading-[1.6]">Representing the corporate occupiers of major office premises in Camden, Evans &amp; Payne negotiated a substantial reduction from £2,820,000 to £2,350,000, delivering significant recurrent savings.</p></div></div><div class="px-7 pb-6 pt-3 border-t border-border-hairline/60 flex items-center justify-between text-sm text-on-surface-variant"><span class="inline-flex items-center gap-1.5 text-secondary font-bold font-label-md"><span class="w-2 h-2 rounded-full bg-secondary"></span>-£470,000 RV Reduction</span><span class="font-label-md text-xs text-on-surface-variant uppercase font-semibold">Office Tone Review</span></div></div></div>
               </div>
             </div>
-
-            <!-- Case Study 2: Watford Workshop -->
-            <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border-hairline flex flex-col justify-between group">
-              <div>
-                <!-- Property Image -->
-                <div class="relative w-full h-56 overflow-hidden bg-surface-container">
-                  <img alt="Industrial commercial workshop and manufacturing premises in Watford" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu0FYSR7_AyZU2fcRz9jhYY-UON_FHLPZ2JcjhXeQKY_WBMbzMk-cG6ZEWANMTmZNN9eD_y1Dc9BV6zn3__VP9zSnUToxWj0-zr3BbpdJHYWxBqoxpw0usgAcjpcO-lhkunC3ED4ZdJr5dHBieQkYjY22rY5Yj7Q4WS3l8jb_pDKszXKzoUjWruzGpJC9uc7woYnFAs1jcy2OahlBTKAwVA8YfHKVHZ1fz6CfMP8s">
-                  <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/90 text-on-primary backdrop-blur-md rounded text-xs font-semibold uppercase tracking-wider">
-                    <span class="material-symbols-outlined text-[16px] text-secondary-fixed">precision_manufacturing</span>
-                    <span>Industrial Sector</span>
-                  </div>
-                </div>
-
-                <!-- Card Content -->
-                <div class="p-7 space-y-4">
-                  <div class="space-y-1">
-                    <span class="font-caption-caps text-xs text-secondary uppercase font-bold tracking-wider">WATFORD</span>
-                    <h3 class="font-headline-sm text-xl text-primary font-bold">Watford Workshop</h3>
-                  </div>
-
-                  <!-- Rateable Values Comparison Grid -->
-                  <div class="grid grid-cols-2 gap-3 p-4 bg-surface-warm rounded-xl border border-border-hairline/60">
-                    <div>
-                      <span class="font-caption-caps text-xs text-on-surface-variant block uppercase font-semibold">Original RV</span>
-                      <span class="font-headline-sm text-lg sm:text-xl text-on-surface line-through decoration-error/50 font-bold block mt-0.5">£282,500</span>
-                      <span class="text-xs text-on-surface-variant block mt-0.5">Rateable Value</span>
-                    </div>
-                    <div class="border-l border-border-hairline pl-3">
-                      <span class="font-caption-caps text-xs text-secondary uppercase block font-bold">Agreed RV</span>
-                      <span class="font-display-hero text-2xl text-secondary font-bold block mt-0.5">£220,000</span>
-                      <span class="text-xs text-secondary font-semibold block mt-0.5">Agreed Rateable Value</span>
-                    </div>
-                  </div>
-
-                  <p class="font-body-md text-base text-on-surface-variant leading-[1.6]">
-                    Evans &amp; Payne secured a reduction in the workshop's rateable value from £282,500 to £220,000 following detailed surveyor inspection and technical representation before the Valuation Office Agency.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Card Sub-Footer Info -->
-              <div class="px-7 pb-6 pt-3 border-t border-border-hairline/60 flex items-center justify-between text-sm text-on-surface-variant">
-                <span class="inline-flex items-center gap-1.5 text-secondary font-bold font-label-md">
-                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                  -£62,500 RV Recalibration
-                </span>
-                <span class="font-label-md text-xs text-on-surface-variant uppercase font-semibold">Industrial Tone Audit</span>
-              </div>
-            </div>
-
-            <!-- Case Study 3: Camden Offices -->
-            <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border-hairline flex flex-col justify-between group">
-              <div>
-                <!-- Property Image -->
-                <div class="relative w-full h-56 overflow-hidden bg-surface-container">
-                  <img alt="Modern London commercial office building in Camden" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrGOYDfs0e21YcH59bQoWaKGghwujjAPqf9vdGLNFkn0d5CngFeys5rQnEfkFmFSSAEHDcfBNqSjxh6GwFmqr1fpkA7jQsXrpGPLOHIhN52hr7u1ZLnWf58VqBpwksOr80gVKhY3Wegs2TdOe6yqkoGEA-pzWjBXFRSXXRgik__Nx9qKYZZTgisDL6qKCt4Alv37-nexkLTz65MRKIveU1W-ktshrKvkJEwG9ltLk">
-                  <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/90 text-on-primary backdrop-blur-md rounded text-xs font-semibold uppercase tracking-wider">
-                    <span class="material-symbols-outlined text-[16px] text-secondary-fixed">corporate_fare</span>
-                    <span>Commercial Office Sector</span>
-                  </div>
-                </div>
-
-                <!-- Card Content -->
-                <div class="p-7 space-y-4">
-                  <div class="space-y-1">
-                    <span class="font-caption-caps text-xs text-secondary uppercase font-bold tracking-wider">CAMDEN, LONDON</span>
-                    <h3 class="font-headline-sm text-xl text-primary font-bold">Camden Offices</h3>
-                  </div>
-
-                  <!-- Rateable Values Comparison Grid -->
-                  <div class="grid grid-cols-2 gap-3 p-4 bg-surface-warm rounded-xl border border-border-hairline/60">
-                    <div>
-                      <span class="font-caption-caps text-xs text-on-surface-variant block uppercase font-semibold">Original RV</span>
-                      <span class="font-headline-sm text-lg sm:text-xl text-on-surface line-through decoration-error/50 font-bold block mt-0.5">£2,820,000</span>
-                      <span class="text-xs text-on-surface-variant block mt-0.5">Rateable Value</span>
-                    </div>
-                    <div class="border-l border-border-hairline pl-3">
-                      <span class="font-caption-caps text-xs text-secondary uppercase block font-bold">Agreed RV</span>
-                      <span class="font-display-hero text-2xl text-secondary font-bold block mt-0.5">£2,350,000</span>
-                      <span class="text-xs text-secondary font-semibold block mt-0.5">Agreed Rateable Value</span>
-                    </div>
-                  </div>
-
-                  <p class="font-body-md text-base text-on-surface-variant leading-[1.6]">
-                    Representing the corporate occupiers of major office premises in Camden, Evans &amp; Payne negotiated a substantial reduction from £2,820,000 to £2,350,000, delivering significant recurrent savings.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Card Sub-Footer Info -->
-              <div class="px-7 pb-6 pt-3 border-t border-border-hairline/60 flex items-center justify-between text-sm text-on-surface-variant">
-                <span class="inline-flex items-center gap-1.5 text-secondary font-bold font-label-md">
-                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                  -£470,000 RV Reduction
-                </span>
-                <span class="font-label-md text-xs text-on-surface-variant uppercase font-semibold">Office Tone Review</span>
-              </div>
-            </div>
-
+            <button type="button" class="ep-br-case-nav" data-ep-br-next aria-label="Next case studies"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
           </div>
 
           <!-- Bottom Action -->
@@ -549,6 +432,52 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
 
 <script id="ep-shared-mobile-menu">(function(){const btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');if(!btn||!menu)return;function setOpen(open){menu.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Close':'Menu';}btn.addEventListener('click',()=>setOpen(!menu.classList.contains('open')));menu.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setOpen(false);btn.focus();}});matchMedia('(min-width:1101px)').addEventListener('change',e=>{if(e.matches)setOpen(false);});})();</script>
 
+<script id="ep-br-case-slider-script">
+(function(){
+  var root=document.getElementById('epBrCaseSlider');
+  if(!root) return;
+  var viewport=root.querySelector('.ep-br-case-viewport');
+  var track=root.querySelector('.ep-br-case-track');
+  var prev=root.querySelector('[data-ep-br-prev]');
+  var next=root.querySelector('[data-ep-br-next]');
+  var cards=[].slice.call(track.children);
+  if(!viewport||!track||cards.length<2) return;
+  var index=0;
+
+  function perView(){
+    var w=window.innerWidth||0;
+    if(w>=768) return Math.min(2, cards.length);
+    return 1;
+  }
+  function maxIndex(){
+    return Math.max(0, cards.length - perView());
+  }
+  function cardStep(){
+    var first=cards[0];
+    if(!first) return viewport.clientWidth;
+    var style=window.getComputedStyle(track);
+    var gap=parseFloat(style.columnGap||style.gap)||0;
+    return first.getBoundingClientRect().width + gap;
+  }
+  function render(){
+    index=Math.max(0, Math.min(index, maxIndex()));
+    track.style.transform='translate3d(' + (-index * cardStep()) + 'px,0,0)';
+    if(prev) prev.disabled = index<=0;
+    if(next) next.disabled = index>=maxIndex();
+  }
+  function go(dir){
+    index += dir;
+    render();
+  }
+  if(prev) prev.addEventListener('click', function(){ go(-1); });
+  if(next) next.addEventListener('click', function(){ go(1); });
+  window.addEventListener('resize', function(){ render(); });
+  if(window.ResizeObserver){
+    new ResizeObserver(function(){ render(); }).observe(viewport);
+  }
+  render();
+})();
+</script>
 <script id="ep-open-contact">
 (function(){
   function openContact(){
