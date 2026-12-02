@@ -25,4 +25,16 @@
   document.addEventListener('DOMContentLoaded', sync);
   if (document.readyState !== 'loading') sync();
   else sync();
+
+  /* HtmlComponent iframes are sandboxed without allow-top-navigation.
+     Embeds post {type:'ep-navigate', href} so the parent page can route. */
+  window.addEventListener('message', function (e) {
+    var data = e && e.data;
+    if (!data || data.type !== 'ep-navigate') return;
+    var href = data.href;
+    if (typeof href !== 'string' || !/^https?:\/\//i.test(href)) return;
+    try {
+      window.location.assign(href);
+    } catch (err) {}
+  });
 })();

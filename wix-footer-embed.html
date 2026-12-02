@@ -95,5 +95,19 @@ a{color:inherit;text-decoration:none;cursor:pointer}
       a.setAttribute('href', base+(m[2]||'/')+(m[3]||''));
     });
   }
+  function navigateTop(href){
+    if(!href) return;
+    try{ window.top.location.href=href; return; }catch(e){}
+    try{ parent.postMessage({type:'ep-navigate', href:href}, '*'); }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    if(!/^https?:\/\//i.test(href)) return;
+    if((a.getAttribute('target')||'')!=='_top' && a.target!=='_top') return;
+    e.preventDefault();
+    navigateTop(href);
+  }, true);
 })();
 </script>
