@@ -440,18 +440,109 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
   var track=root.querySelector('.ep-br-case-track');
   var prev=root.querySelector('[data-ep-br-prev]');
   var next=root.querySelector('[data-ep-br-next]');
-  var cards=[].slice.call(track.children);
-  if(!viewport||!track||cards.length<2) return;
+  if(!viewport||!track) return;
+
   var index=0;
+  var cards=[];
+  var cmsBound=false;
+
+  function esc(v){
+    return String(v==null?'':v)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  function imgUrl(img){
+    if(!img) return '';
+    if(typeof img==='string') return img;
+    return img.src || img.url || img.fileUrl || '';
+  }
+
+  function btnInfo(item){
+    var b=item.button || item.link || item.cta || null;
+    if(!b) return {text:'', href:''};
+    if(typeof b==='string') return {text:b, href:''};
+    return {
+      text: b.text || b.label || b.title || 'More Details',
+      href: b.link || b.url || b.href || ''
+    };
+  }
+
+  function propertyType(desc){
+    var m=String(desc||'').match(/Property Type:\s*([^\n\-]+)/i);
+    if(!m) return 'Case Study';
+    var t=m[1].trim();
+    if(/office/i.test(t)) return 'Office';
+    if(/surg|dental|health|clinic/i.test(t)) return 'Healthcare';
+    if(/shop|retail/i.test(t)) return 'Retail';
+    if(/indust|workshop|warehouse|factory/i.test(t)) return 'Industrial';
+    if(/car park/i.test(t)) return 'Car Park';
+    return t.split(/[-–]/)[0].trim() || 'Case Study';
+  }
+
+  function sectorIcon(label){
+    if(/health|surg|dental/i.test(label)) return 'medical_services';
+    if(/indust|workshop|warehouse|factory/i.test(label)) return 'precision_manufacturing';
+    if(/office/i.test(label)) return 'corporate_fare';
+    if(/retail|shop/i.test(label)) return 'storefront';
+    if(/car park/i.test(label)) return 'local_parking';
+    return 'gavel';
+  }
+
+  function cardHtml(item, i, total){
+    var title=item.title || item.name || 'Case study';
+    var subtitle=item.subtitle || item.subTitle || '';
+    var description=item.description || item.body || '';
+    var image=imgUrl(item.image || item.photo || item.cover);
+    var sector=propertyType(description);
+    var icon=sectorIcon(sector);
+    var btn=btnInfo(item);
+    var media=image
+      ? '<img alt="'+esc(title)+'" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" loading="lazy" src="'+esc(image)+'">'
+      : '<div class="w-full h-full bg-surface-warm"></div>';
+    var cta=btn.href
+      ? '<div class="pt-1"><a class="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-secondary hover:text-primary" href="'+esc(btn.href)+'" target="_top">'+esc(btn.text||'More Details')+' <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></a></div>'
+      : '';
+
+    return ''+
+      '<div class="ep-br-case-card" role="group" aria-label="Case study '+(i+1)+' of '+total+'">'+
+        '<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border-hairline flex flex-col justify-between group h-full">'+
+          '<div>'+
+            '<div class="relative w-full h-56 overflow-hidden bg-surface-container">'+media+
+              '<div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/90 text-on-primary backdrop-blur-md rounded text-xs font-semibold uppercase tracking-wider">'+
+                '<span class="material-symbols-outlined text-[16px] text-secondary-fixed">'+icon+'</span>'+
+                '<span>'+esc(sector)+'</span>'+
+              '</div>'+
+            '</div>'+
+            '<div class="p-7 space-y-4">'+
+              '<div class="space-y-1">'+
+                '<h3 class="font-headline-sm text-xl text-primary font-bold">'+esc(title)+'</h3>'+
+              '</div>'+
+              (subtitle
+                ? '<div class="p-4 bg-surface-warm rounded-xl border border-border-hairline/60"><span class="font-label-md text-sm text-secondary font-bold leading-snug block">'+esc(subtitle)+'</span></div>'
+                : '')+
+              (description
+                ? '<p class="font-body-md text-base text-on-surface-variant leading-[1.6]">'+esc(description)+'</p>'
+                : '')+
+              cta+
+            '</div>'+
+          '</div>'+
+          '<div class="px-7 pb-6 pt-3 border-t border-border-hairline/60 flex items-center justify-between text-sm text-on-surface-variant">'+
+            '<span class="inline-flex items-center gap-1.5 text-secondary font-bold font-label-md"><span class="w-2 h-2 rounded-full bg-secondary"></span>Valuation Tribunal Case</span>'+
+            '<span class="font-label-md text-xs text-on-surface-variant uppercase font-semibold">'+(i+1)+' / '+total+'</span>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+  }
 
   function perView(){
     var w=window.innerWidth||0;
-    if(w>=768) return Math.min(2, cards.length);
+    if(w>=768) return Math.min(2, Math.max(cards.length,1));
     return 1;
   }
-  function maxIndex(){
-    return Math.max(0, cards.length - perView());
-  }
+  function maxIndex(){ return Math.max(0, cards.length - perView()); }
   function cardStep(){
     var first=cards[0];
     if(!first) return viewport.clientWidth;
@@ -460,22 +551,52 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
     return first.getBoundingClientRect().width + gap;
   }
   function render(){
+    cards=[].slice.call(track.children);
     index=Math.max(0, Math.min(index, maxIndex()));
     track.style.transform='translate3d(' + (-index * cardStep()) + 'px,0,0)';
-    if(prev) prev.disabled = index<=0;
-    if(next) next.disabled = index>=maxIndex();
+    if(prev) prev.disabled = index<=0 || cards.length<=perView();
+    if(next) next.disabled = index>=maxIndex() || cards.length<=perView();
   }
-  function go(dir){
-    index += dir;
+  function go(dir){ index += dir; render(); }
+
+  function setItems(items){
+    if(!Array.isArray(items) || !items.length) return false;
+    cmsBound=true;
+    track.innerHTML=items.map(function(it,i){ return cardHtml(it,i,items.length); }).join('');
+    index=0;
     render();
+    return true;
   }
+
+  function unwrapPayload(data){
+    if(!data) return null;
+    if(Array.isArray(data)) return data;
+    if(Array.isArray(data.items)) return data.items;
+    if(data.payload && Array.isArray(data.payload.items)) return data.payload.items;
+    if(data.type==='ep-cms-cases' && Array.isArray(data.items)) return data.items;
+    return null;
+  }
+
+  window.addEventListener('message', function(e){
+    var items=unwrapPayload(e && e.data);
+    if(!items) return;
+    setItems(items);
+  });
+
+  function requestCases(){
+    try{ parent.postMessage({type:'ep-request-cases'}, '*'); }catch(err){}
+  }
+
   if(prev) prev.addEventListener('click', function(){ go(-1); });
   if(next) next.addEventListener('click', function(){ go(1); });
   window.addEventListener('resize', function(){ render(); });
-  if(window.ResizeObserver){
-    new ResizeObserver(function(){ render(); }).observe(viewport);
-  }
+  if(window.ResizeObserver){ new ResizeObserver(function(){ render(); }).observe(viewport); }
+
+  // Keep any baked-in cards as temporary fallback until CMS responds.
   render();
+  requestCases();
+  setTimeout(requestCases, 800);
+  setTimeout(requestCases, 2000);
 })();
 </script>
 <script id="ep-open-contact">
