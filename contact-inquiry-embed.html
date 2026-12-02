@@ -17,11 +17,10 @@
     --sans:Arial,Helvetica,sans-serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:transparent;font-family:var(--sans);color:var(--ink)}
+  html,body{margin:0;padding:0;background:var(--paper);font-family:var(--sans);color:var(--ink)}
   .ep-inquiry{
     background:var(--paper);
-    padding:28px 26px 24px;
-    border:1px solid #e4e7ea;
+    padding:28px 26px 20px;
     max-width:520px;
     margin:0 auto;
   }
@@ -34,7 +33,7 @@
     color:var(--navy);
   }
   .ep-inquiry .lead{
-    margin:0 0 18px;
+    margin:0 0 14px;
     font-size:13px;
     line-height:1.55;
     color:var(--muted);
@@ -44,7 +43,7 @@
     font-size:11px;
     font-weight:700;
     color:#425666;
-    margin:14px 0 6px;
+    margin:12px 0 6px;
     letter-spacing:.02em;
   }
   input,select,textarea{
@@ -58,11 +57,11 @@
     font-family:var(--sans);
     outline:none;
   }
-  textarea{min-height:96px;resize:vertical}
+  textarea{min-height:88px;resize:vertical}
   input:focus,select:focus,textarea:focus{border-color:var(--gold)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:520px){.row{grid-template-columns:1fr}}
-  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
   .btn{
     appearance:none;border:0;cursor:pointer;
     min-height:44px;padding:0 18px;
@@ -73,7 +72,7 @@
   .btn-primary:hover{background:var(--navy2)}
   .btn-primary[disabled]{opacity:.6;cursor:wait}
   .btn-ghost{background:transparent;color:var(--navy);text-decoration:underline;padding:0 4px}
-  .status{margin-top:12px;font-size:13px;line-height:1.45;min-height:1.2em}
+  .status{margin-top:10px;font-size:13px;line-height:1.45;min-height:1.2em}
   .status.ok{color:#1f6b3a}
   .status.err{color:#8a1f1f}
   .honeypot{position:absolute;left:-9999px;opacity:0;height:0;width:0;overflow:hidden}
@@ -129,6 +128,7 @@
   function setStatus(msg, kind){
     statusEl.textContent=msg||'';
     statusEl.className='status'+(kind?' '+kind:'');
+    reportHeight();
   }
 
   function notifyParent(type, payload){
@@ -136,11 +136,25 @@
     try{ parent.postMessage(msg, '*'); }catch(e){}
   }
 
+  function reportHeight(){
+    var h=Math.ceil(Math.max(
+      document.body?document.body.scrollHeight:0,
+      document.documentElement?document.documentElement.scrollHeight:0,
+      form?form.offsetHeight+8:0
+    ));
+    notifyParent('ep-inquiry-height', { height: h });
+  }
+
   if(closeBtn){
     closeBtn.addEventListener('click', function(){
       notifyParent('ep-close-contact');
     });
   }
+
+  reportHeight();
+  window.addEventListener('load', reportHeight);
+  setTimeout(reportHeight, 50);
+  setTimeout(reportHeight, 300);
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -165,42 +179,49 @@
     setStatus('Sending…');
 
     var payload={
+      name: fullName,
       fullName: fullName,
       email: email,
       phone: phone,
       enquiryType: enquiryType,
       message: message,
       _subject: 'Evans & Payne website enquiry — ' + enquiryType,
-      _template: 'table'
+      _template: 'table',
+      _captcha: 'false',
+      _honey: ''
     };
 
-    /* Prefer parent Wix bridge (Velo / custom code can email + close lightbox). */
     notifyParent('ep-contact-submit', { inquiry: payload });
 
-    /* Also deliver email via FormSubmit to the business inbox. */
+    // FormSubmit AJAX — FormData is more reliable than raw JSON for this endpoint.
+    var body=new FormData();
+    Object.keys(payload).forEach(function(k){ body.append(k, payload[k] == null ? '' : String(payload[k])); });
+
     fetch('https://formsubmit.co/ajax/info@evanspayne.com', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(payload)
+      headers: { 'Accept': 'application/json' },
+      body: body
     }).then(function(res){
-      return res.json().then(function(data){
-        return { ok: res.ok, data: data };
+      return res.text().then(function(text){
+        var data=null;
+        try{ data=text ? JSON.parse(text) : null; }catch(err){ data={ raw:text }; }
+        return { ok: res.ok, status: res.status, data: data };
       });
     }).then(function(result){
-      if(result.ok){
+      var success = result.ok || (result.data && (result.data.success === 'true' || result.data.success === true));
+      if(success){
         setStatus('Thank you. Your enquiry has been sent.', 'ok');
         form.reset();
         setTimeout(function(){ notifyParent('ep-close-contact'); }, 1200);
       } else {
-        setStatus('We could not send just now. Please email info@evanspayne.com.', 'err');
+        var detail = (result.data && (result.data.message || result.data.error)) || '';
+        setStatus(detail || 'We could not send just now. Please email info@evanspayne.com.', 'err');
       }
     }).catch(function(){
       setStatus('We could not send just now. Please email info@evanspayne.com.', 'err');
     }).finally(function(){
       submitBtn.disabled=false;
+      reportHeight();
     });
   });
 })();

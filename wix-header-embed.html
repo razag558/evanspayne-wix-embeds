@@ -116,6 +116,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
     if(!a) return;
     e.preventDefault();
     e.stopPropagation();
+    if(e.stopImmediatePropagation) e.stopImmediatePropagation();
     openContact();
   }, true);
   rewriteProdLinks(document);
@@ -127,6 +128,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   document.addEventListener('click', function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
     if(!a) return;
+    if(a.hasAttribute('data-ep-contact')) return;
     var href=a.getAttribute('href')||'';
     var mapped=mapHref(href)||href;
     if(mapped!==href) a.setAttribute('href', mapped);
