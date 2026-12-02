@@ -179,7 +179,7 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
 @media(min-width:768px){
   .ep-br-case-slider{grid-template-columns:52px minmax(0,1fr) 52px;gap:18px}
   .ep-br-case-nav{width:52px;height:52px}
-  .ep-br-case-card{flex-basis:calc((100% - 24px) / 2);max-width:calc((100% - 24px) / 2)}
+  .ep-br-case-card{flex-basis:calc((100% - 48px) / 3);max-width:calc((100% - 48px) / 3)}
 }
 @media(max-width:620px){
   .ep-br-case-slider{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px}
@@ -594,7 +594,7 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
 
   function perView(){
     var w=window.innerWidth||0;
-    if(w>=768) return Math.min(2, Math.max(cards.length,1));
+    if(w>=768) return Math.min(3, Math.max(cards.length,1));
     return 1;
   }
   function maxIndex(){ return Math.max(0, cards.length - perView()); }
