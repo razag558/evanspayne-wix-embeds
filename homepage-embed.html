@@ -1,17 +1,18 @@
 <!-- ep-build:inquiry6 -->
 <style id="ep-scroll-fix">
-html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
+html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:visible!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
-#contact{padding:40px 0 12px!important}
+#contact{padding:36px 0 8px!important}
+.hero{height:680px!important;min-height:680px!important;max-height:680px!important}
 </style>
 <style id="ep-bleed-fix">
-html,body{margin:0!important;padding:0!important;overflow-x:hidden;overflow-y:hidden;height:auto!important}
+html,body{margin:0!important;padding:0!important;overflow-x:hidden;overflow-y:visible;height:auto!important}
 main.w-full,.pt-24,.pt-25{padding-top:0!important}
 .-mt-24{margin-top:0!important}
 .pt-32,.sm\:pt-36{padding-top:0!important}
 .material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-smoothing:antialiased}
 </style>
-<style>html,body{margin:0;padding:0;overflow:hidden!important}</style>
+<style>html,body{margin:0;padding:0;overflow-x:hidden!important;overflow-y:visible!important;height:auto!important}</style>
 <!-- Home page content (no header/footer) -->
 <style>
 :root{--navy:#0a192b;--navy2:#142c43;--gold:#ba9359;--goldlight:#e5cba6;--ink:#14283a;--muted:#607080;--paper:#f7f7f4;--pale:#efefeb;--white:#fff;--serif:'Libre Baskerville',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
@@ -761,5 +762,24 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
     e.stopPropagation();
     openContact();
   }, true);
+})();
+</script>
+<script id="ep-embed-height">
+(function(){
+  function sendH(){
+    var h=Math.ceil(Math.max(
+      document.body?document.body.scrollHeight:0,
+      document.documentElement?document.documentElement.scrollHeight:0
+    ));
+    if(!(h>400)) return;
+    try{ parent.postMessage({type:'ep-embed-height',height:h,page:'home'},'*'); }catch(e){}
+  }
+  sendH();
+  window.addEventListener('load', sendH);
+  window.addEventListener('resize', sendH);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sendH).catch(function(){});
+  setTimeout(sendH, 200);
+  setTimeout(sendH, 800);
+  setTimeout(sendH, 1800);
 })();
 </script>
