@@ -71,6 +71,35 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 </div>
 <script>
 (function(){
+  /* Rewrite absolute production links to current site (Dev wixsite or live). */
+  function topLoc(){ try { return window.top.location; } catch(e) { return window.location; } }
+  function siteBase(){
+    var loc = topLoc();
+    var host = loc.hostname || '';
+    if (/\.wixsite\.com$/i.test(host)) {
+      var seg = (loc.pathname || '/').split('/').filter(Boolean)[0] || '';
+      return loc.origin + (seg ? '/' + seg : '');
+    }
+    return loc.origin;
+  }
+  function rewriteProdLinks(root){
+    var base = siteBase();
+    if (!base) return;
+    var links = (root || document).querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var href = a.getAttribute('href') || '';
+      var m = href.match(/^https?:\/\/(www\.)?evanspayne\.com(\/.*)?(?:\?.*)?(?:#.*)?$/i);
+      if (!m) continue;
+      var path = (m[2] || '/').split('?')[0].split('#')[0] || '/';
+      var q = href.indexOf('?') >= 0 ? href.slice(href.indexOf('?')) : '';
+      if (q.indexOf('#') >= 0) q = q.slice(0, q.indexOf('#'));
+      var hash = href.indexOf('#') >= 0 ? href.slice(href.indexOf('#')) : '';
+      a.setAttribute('href', base + path + q + hash);
+    }
+  }
+  rewriteProdLinks(document);
+
   var btn=document.getElementById('menuBtn');
   var menu=document.getElementById('mobileMenu');
   if(btn&&menu){

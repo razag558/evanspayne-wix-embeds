@@ -131,6 +131,24 @@
     <a class="all" target="_top" href="https://www.evanspayne.com/newsep">View all news</a>
   </aside>
   <script>
+    (function(){
+      function topLoc(){ try { return window.top.location; } catch(e){ return window.location; } }
+      function siteBase(){
+        var loc=topLoc(), host=loc.hostname||'';
+        if(/\.wixsite\.com$/i.test(host)){
+          var seg=(loc.pathname||'/').split('/').filter(Boolean)[0]||'';
+          return loc.origin+(seg?'/'+seg:'');
+        }
+        return loc.origin;
+      }
+      var base=siteBase();
+      document.querySelectorAll('a[href]').forEach(function(a){
+        var href=a.getAttribute('href')||'';
+        var m=href.match(/^https?:\/\/(www\.)?evanspayne\.com(\/[^?#]*)?([?#].*)?$/i);
+        if(!m) return;
+        a.setAttribute('href', base+(m[2]||'/')+(m[3]||''));
+      });
+    })();
     function sendH(){
       var h=Math.ceil(document.body.scrollHeight||document.documentElement.scrollHeight);
       try{parent.postMessage({type:'ep-embed-height',height:h},'*')}catch(e){}

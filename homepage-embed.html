@@ -717,3 +717,24 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
   setTimeout(tryPlay, 1200);
 })();
 </script>
+
+<script id="ep-dev-safe-links">
+(function(){
+  function topLoc(){ try { return window.top.location; } catch(e){ return window.location; } }
+  function siteBase(){
+    var loc=topLoc(), host=loc.hostname||'';
+    if(/\.wixsite\.com$/i.test(host)){
+      var seg=(loc.pathname||'/').split('/').filter(Boolean)[0]||'';
+      return loc.origin+(seg?'/'+seg:'');
+    }
+    return loc.origin;
+  }
+  var base=siteBase();
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var href=a.getAttribute('href')||'';
+    var m=href.match(/^https?:\/\/(www\.)?evanspayne\.com(\/[^?#]*)?([?#].*)?$/i);
+    if(!m) return;
+    a.setAttribute('href', base+(m[2]||'/')+(m[3]||''));
+  });
+})();
+</script>
