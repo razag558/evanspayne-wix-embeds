@@ -32,7 +32,7 @@
   if (document.readyState !== 'loading') sync();
   else sync();
 
-  var FORM_SRC = 'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?v=inquiry2';
+  var FORM_SRC = 'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?v=inquiry3';
   var fallbackTimer = null;
   var lightboxOpened = false;
   var savedScrollY = 0;
@@ -65,11 +65,10 @@
 
   function lockScroll() {
     if (scrollLocked) return;
-    savedScrollY = window.scrollY || window.pageYOffset || 0;
     scrollLocked = true;
     var body = document.body;
     body.style.position = 'fixed';
-    body.style.top = '-' + savedScrollY + 'px';
+    body.style.top = '-' + (savedScrollY || 0) + 'px';
     body.style.left = '0';
     body.style.right = '0';
     body.style.width = '100%';
@@ -78,13 +77,15 @@
   function unlockScroll() {
     if (!scrollLocked) return;
     scrollLocked = false;
+    var y = savedScrollY || 0;
     var body = document.body;
     body.style.position = '';
     body.style.top = '';
     body.style.left = '';
     body.style.right = '';
     body.style.width = '';
-    window.scrollTo(0, savedScrollY || 0);
+    window.scrollTo(0, y);
+    setTimeout(function () { window.scrollTo(0, y); }, 0);
   }
 
   function openFallback() {
@@ -121,14 +122,15 @@
       clearTimeout(fallbackTimer);
       fallbackTimer = null;
     }
-    // Preserve position immediately; lightbox open must not jump the page.
+    // Capture and lock scroll immediately so Wix/lightbox cannot jump the page.
     savedScrollY = window.scrollY || window.pageYOffset || 0;
+    lockScroll();
     // Give Velo masterPage a moment to open ContactInquiry lightbox.
     fallbackTimer = setTimeout(function () {
       fallbackTimer = null;
       if (lightboxOpened || lightboxVisible()) {
-        // Still lock scroll if Wix lightbox opened, and restore Y if it moved.
-        lockScroll();
+        var fb = document.getElementById('epContactFallback');
+        if (fb) fb.classList.remove('open');
         return;
       }
       openFallback();
@@ -183,8 +185,8 @@
 
     if (data.type === 'ep-lightbox-opened') {
       lightboxOpened = true;
-      // Keep page locked at the same scroll; close duplicate fallback if any.
-      lockScroll();
+      // Keep existing locked scroll; close duplicate fallback if any.
+      if (!scrollLocked) lockScroll();
       var fb = document.getElementById('epContactFallback');
       if (fb) fb.classList.remove('open');
       return;
