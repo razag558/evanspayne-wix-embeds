@@ -660,7 +660,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 </div>
 </section>
 <section class="contact" id="contact"><div class="wrap contact-layout"><div class="contact-left"><h2 class="section-title">Discuss your property with our surveyors.</h2><p class="bodycopy">Evans &amp; Payne is here to help. Speak to our surveyors about business rates, rent reviews or lease renewals.</p><div class="contact-actions">
-<a class="btn btn-dark" href="https://www.evanspayne.com/contact-us">Contact us <span aria-hidden="true">↗</span></a>
+<a class="btn btn-dark" href="https://www.evanspayne.com/contact-us" data-ep-contact="1">Contact us <span aria-hidden="true">↗</span></a>
 <a class="btn btn-dark-outline" href="https://www.evanspayne.com/let-us-check-html">Let us check your rates <span aria-hidden="true">↗</span></a>
 </div>
 </div></div></section>
@@ -744,6 +744,20 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
     if((a.getAttribute('target')||'')!=='_top' && a.target!=='_top') return;
     e.preventDefault();
     navigateTop(href);
+  }, true);
+})();
+</script>
+<script id="ep-open-contact">
+(function(){
+  function openContact(){
+    try{ parent.postMessage({type:'ep-open-contact'}, '*'); }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[data-ep-contact]'):null;
+    if(!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openContact();
   }, true);
 })();
 </script>
