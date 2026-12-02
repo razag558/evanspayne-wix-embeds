@@ -476,9 +476,17 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
     if(!img) return '';
     // wix:image://v1/<mediaId>/<filename>#originWidth=...
     var m=img.match(/^wix:image:\/\/v1\/([^\/#]+)/i);
-    if(m) return 'https://static.wixstatic.com/media/'+m[1];
+    if(m){
+      var id=m[1];
+      return 'https://images.wixstatic.com/media/'+id+'/v1/fill/w_800,h_500,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/'+id;
+    }
+    if(/^https?:\/\/static\.wixstatic\.com\/media\//i.test(img)){
+      return img.replace('://static.wixstatic.com/media/','://images.wixstatic.com/media/');
+    }
     if(/^https?:\/\//i.test(img)) return img;
-    if(/^[^\/]+\.(jpg|jpeg|png|webp|gif)/i.test(img)) return 'https://static.wixstatic.com/media/'+img;
+    if(/^[^\/]+\.(jpg|jpeg|png|webp|gif)/i.test(img)){
+      return 'https://images.wixstatic.com/media/'+img+'/v1/fill/w_800,h_500,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/'+img;
+    }
     return img;
   }
 
