@@ -181,7 +181,7 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
         
         
 
-        <div class="relative max-w-7xl mx-auto px-6 lg:px-12 w-full pt-48 sm:pt-56 lg:pt-60 pb-16 sm:pb-20"><div class="max-w-5xl space-y-6"><h1 class="font-display-hero evp-business-hero-heading text-on-primary tracking-tight font-bold hero-text-shadow leading-tight relative top-8 sm:top-10">Business Rates Advisors</h1><div class="pt-5 flex flex-wrap items-center gap-3"><a class="inline-flex w-auto max-w-full items-center justify-center px-5 py-3 bg-secondary text-on-primary hover:bg-gold-muted font-label-md text-sm tracking-wide uppercase rounded-lg shadow-lg transition-colors text-center font-bold" href="https://www.evanspayne.com/let-us-check-html" target="_top">Request a Business Rates Review</a><a class="inline-flex w-auto max-w-full items-center justify-center px-5 py-3 bg-primary/80 hover:bg-primary text-on-primary border border-white/30 backdrop-blur-sm font-label-md text-sm tracking-wide uppercase rounded-lg transition-colors text-center font-semibold" href="https://www.evanspayne.com/contact-us" target="_top">Speak to Our Surveyors</a></div></div></div>
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-12 w-full pt-48 sm:pt-56 lg:pt-60 pb-16 sm:pb-20"><div class="max-w-5xl space-y-6"><h1 class="font-display-hero evp-business-hero-heading text-on-primary tracking-tight font-bold hero-text-shadow leading-tight relative top-8 sm:top-10">Business Rates Advisors</h1><div class="pt-5 flex flex-wrap items-center gap-3"><a class="inline-flex w-auto max-w-full items-center justify-center px-5 py-3 bg-secondary text-on-primary hover:bg-gold-muted font-label-md text-sm tracking-wide uppercase rounded-lg shadow-lg transition-colors text-center font-bold" href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Request a Business Rates Review</a><a class="inline-flex w-auto max-w-full items-center justify-center px-5 py-3 bg-primary/80 hover:bg-primary text-on-primary border border-white/30 backdrop-blur-sm font-label-md text-sm tracking-wide uppercase rounded-lg transition-colors text-center font-semibold" href="https://www.evanspayne.com/contact-us" target="_top">Speak to Our Surveyors</a></div></div></div>
       </section>
 
       <!-- 2. SECTION: WHAT CHANGED FOR BUSINESS RATES 2026-27? (Eyebrow removed, small text enlarged to 16-18px) -->
@@ -549,3 +549,18 @@ section.relative.w-full.overflow-hidden.min-h-\[460px\]{min-height:460px!importa
 
 
 <script id="ep-shared-mobile-menu">(function(){const btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');if(!btn||!menu)return;function setOpen(open){menu.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Close':'Menu';}btn.addEventListener('click',()=>setOpen(!menu.classList.contains('open')));menu.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setOpen(false);btn.focus();}});matchMedia('(min-width:1101px)').addEventListener('change',e=>{if(e.matches)setOpen(false);});})();</script>
+
+<script id="ep-open-contact">
+(function(){
+  function openContact(){
+    try{ parent.postMessage({type:'ep-open-contact'}, '*'); }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[data-ep-contact]'):null;
+    if(!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openContact();
+  }, true);
+})();
+</script>
