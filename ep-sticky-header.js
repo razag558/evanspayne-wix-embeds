@@ -33,7 +33,7 @@
   if (document.readyState !== 'loading') sync();
   else sync();
 
-  var FORM_SRC = 'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?v=inquiryModern2';
+  var FORM_SRC = 'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?v=inquiryModern3';
   var fallbackTimer = null;
   var lightboxOpened = false;
   var savedScrollY = 0;
