@@ -587,6 +587,35 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 <div class="results-bottom"><a class="btn btn-dark" href="https://www.evanspayne.com/case-studies">View published case studies <span aria-hidden="true">↗</span></a></div></div></section>
 <!-- Full-width architectural image (no text overlays; responsive, uncropped) -->
 
+<style id="ep-testimonial-wider">
+/* Give testimonials a wider desktop stage so three cards read better. */
+#client-reviews > .wrap{
+  width:min(1340px,calc(100% - 48px));
+  max-width:1340px;
+}
+#client-reviews .client-review-slider{
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  gap:14px;
+}
+#client-reviews .client-review-nav{width:44px;height:44px}
+#client-reviews .client-review-nav span{font-size:28px}
+#client-reviews .client-review-track{gap:22px}
+#client-reviews .client-review-card{
+  flex-basis:calc((100% - 44px)/3);
+  padding:28px 30px 26px;
+  min-height:320px;
+}
+#client-reviews .client-review-highlight{font-size:clamp(20px,1.55vw,24px)}
+#client-reviews .client-review-body p{font-size:16px;line-height:1.65}
+@media(max-width:880px){
+  #client-reviews > .wrap{width:min(100% - 40px,1340px)}
+  #client-reviews .client-review-card{flex-basis:calc((100% - 20px)/2);min-height:360px}
+}
+@media(max-width:620px){
+  #client-reviews > .wrap{width:calc(100% - 28px)}
+  #client-reviews .client-review-card{flex-basis:100%;min-height:360px}
+}
+</style>
 <style id="ep-testimonial-side-nav">
 .client-review-controls{display:none!important}
 .client-review-slider{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:16px;align-items:center;position:relative}
