@@ -47,25 +47,25 @@ a{color:inherit;text-decoration:none;cursor:pointer}
       </a>
       <nav aria-label="Main navigation" class="ep-nav-links">
         <a href="https://www.evanspayne.com/home-html" target="_top">Home</a>
-        <a href="https://www.evanspayne.com/about-us" target="_top">About Us</a>
+        <a href="https://www.evanspayne.com/about-us-html" target="_top">About Us</a>
         <a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates</a>
         <a href="https://www.evanspayne.com/lease-advisory" target="_top">Lease Advisory</a>
         <a href="https://www.evanspayne.com/revaluation-html" target="_top">2026 Revaluation</a>
         <a href="https://www.evanspayne.com/client-testimonials" target="_top">Reviews</a>
         <a href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Contact Us</a>
       </nav>
-      <a class="ep-consultation" href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Consultation</a>
+      <a class="ep-consultation" href="tel:+442074869597">Call Us</a>
       <button aria-controls="mobileMenu" aria-expanded="false" class="ep-mobile-toggle" id="menuBtn" type="button">Menu</button>
     </div>
     <nav aria-label="Mobile navigation" class="ep-mobile-menu" id="mobileMenu">
       <a href="https://www.evanspayne.com/home-html" target="_top">Home</a>
-      <a href="https://www.evanspayne.com/about-us" target="_top">About Us</a>
+      <a href="https://www.evanspayne.com/about-us-html" target="_top">About Us</a>
       <a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates</a>
       <a href="https://www.evanspayne.com/lease-advisory" target="_top">Lease Advisory</a>
       <a href="https://www.evanspayne.com/revaluation-html" target="_top">2026 Revaluation</a>
       <a href="https://www.evanspayne.com/client-testimonials" target="_top">Reviews</a>
       <a href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Contact Us</a>
-      <a class="ep-mobile-consultation" href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Consultation</a>
+      <a class="ep-mobile-consultation" href="tel:+442074869597">Call Us</a>
     </nav>
   </header>
 </div>
@@ -130,6 +130,11 @@ a{color:inherit;text-decoration:none;cursor:pointer}
     if(!a) return;
     if(a.hasAttribute('data-ep-contact')) return;
     var href=a.getAttribute('href')||'';
+    if(/^tel:/i.test(href)){
+      e.preventDefault();
+      navigateTop(href);
+      return;
+    }
     var mapped=mapHref(href)||href;
     if(mapped!==href) a.setAttribute('href', mapped);
     if(!/^https?:\/\//i.test(mapped)) return;
