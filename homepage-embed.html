@@ -271,7 +271,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 .client-review-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;outline-offset:7px}
 .client-review-viewport::-webkit-scrollbar{display:none}
 .client-review-track{display:flex;gap:20px;align-items:stretch}
-.client-review-card{flex:0 0 calc((100% - 20px)/2);min-width:0;background:#f7f7f3;color:#172e43;padding:30px 32px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:350px;scroll-snap-align:start}
+.client-review-card{flex:0 0 calc((100% - 40px)/3);min-width:0;background:#f7f7f3;color:#172e43;padding:30px 32px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:350px;scroll-snap-align:start}
 .client-card-top{display:flex;align-items:center;gap:20px;justify-content:space-between;min-height:72px}
 .client-logo-holder{display:flex;align-items:center;min-width:0;min-height:54px}
 .client-logo-wordmark{display:flex;align-items:center;font-size:26px;font-family:var(--sans);font-weight:800;letter-spacing:-.06em;color:#19364d}
@@ -290,7 +290,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 .client-review-author strong{font-size:15px;color:#17394f}
 .client-review-author span{font-size:13px;line-height:1.5;color:#6c7b87}
 .testimonial-source{margin:24px 0 0;font-size:12px;line-height:1.65;color:#b3c1cd;max-width:950px}
-@media(max-width:880px){.testimonial-head{align-items:start;flex-direction:column}.client-review-card{padding:26px 25px;min-height:385px}.client-reviewed-label{display:none}}
+@media(max-width:880px){.testimonial-head{align-items:start;flex-direction:column}.client-review-card{flex-basis:calc((100% - 20px)/2);padding:26px 25px;min-height:385px}.client-reviewed-label{display:none}}
 @media(max-width:620px){.testimonial{padding:72px 0}.testimonial-head{gap:15px}.testimonial-head h2{font-size:35px}.testimonial-head p{font-size:16px}.client-review-card{flex-basis:100%;min-height:385px;padding:25px 23px}.client-review-body p{font-size:16px}.client-review-highlight{font-size:22px}.client-review-controls .client-carousel-label{font-size:10px}.client-review-buttons .quote-counter{font-size:11px;min-width:71px}}
 
 /* Final homepage updates: hero, case thumbnails and readable client brand marks. */
@@ -605,7 +605,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 <div class="testimonial-head"><div><h2 id="client-reviews-heading">Testimonials</h2>
 <p>Feedback from businesses that have worked with Evans &amp; Payne.</p></div>
 </div>
-<div class="client-review-slider"><button aria-label="Previous testimonials" class="client-review-nav" id="prevQuote" type="button"><span aria-hidden="true">‹</span></button><div aria-label="Five client testimonial summaries, scroll horizontally to read more" class="client-review-viewport" id="clientReviewViewport" tabindex="0"><div class="client-review-track" id="clientReviewTrack"><article aria-label="Client review 1 of 5" class="client-review-card" data-client-index="0" id="client-review-1" role="group">
+<div class="client-review-slider"><button aria-label="Previous testimonials" class="client-review-nav" id="prevQuote" type="button"><span aria-hidden="true">‹</span></button><div aria-label="Client testimonials, three visible on desktop, scroll horizontally to read more" class="client-review-viewport" id="clientReviewViewport" tabindex="0"><div class="client-review-track" id="clientReviewTrack"><article aria-label="Client review 1 of 5" class="client-review-card" data-client-index="0" id="client-review-1" role="group">
 <div class="client-card-top"><div class="client-logo-holder"><span class="client-logo-wordmark wpp-logo"><img alt="WPP logo" loading="eager" onerror="this.hidden=true" src="https://d3q27bh1u24u2o.cloudfront.net/news/WPP_rKP3tMJ.png"/><span class="brand-fallback">WPP</span></span></div><span class="client-reviewed-label">Published client feedback</span></div>
 <div class="client-review-body"><span class="client-review-highlight">"substantial savings"</span><p>WPP reports that Evans &amp; Payne has advised on its rating appeals for over 20 years. Its feedback describes savings, professional handling and clear communication throughout that relationship.</p></div>
 <div class="client-review-author"><strong>WPP</strong><span>M. Holliday · Director of Real Estate EMEA</span></div>
@@ -625,7 +625,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 <div class="client-card-top"><div class="client-logo-holder"><span class="client-logo-wordmark portobello-logo"><img alt="The Portobello Group logo" loading="eager" onerror="this.hidden=true" src="https://static.wixstatic.com/media/dcb981_d6de51f651ff4b8d8c2ba56c7c298b4e~mv2.png"/><span class="brand-fallback">PORTOBELLO GROUP</span></span></div><span class="client-reviewed-label">Published client feedback</span></div>
 <div class="client-review-body"><span class="client-review-highlight">"hands on approach"</span><p>Portobello describes good results across several retail sites in West London. Its testimonial highlights Evans &amp; Payne’s knowledge of the rates system and its practical, professional approach.</p></div>
 <div class="client-review-author"><strong>The Portobello Group</strong><span>Lee Clifford · Operations Manager</span></div>
-</article></div></div><button aria-label="Next testimonials" class="client-review-nav" id="nextQuote" type="button"><span aria-hidden="true">›</span></button><span class="quote-counter" id="quoteCount">01–02 / 05</span></div>
+</article></div></div><button aria-label="Next testimonials" class="client-review-nav" id="nextQuote" type="button"><span aria-hidden="true">›</span></button><span class="quote-counter" id="quoteCount">01–03 / 05</span></div>
 </div>
 </section>
 
@@ -676,7 +676,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
   const indicator=document.getElementById('quoteCount');
   if(!viewport||!items.length)return;
   let index=0;
-  function visible(){return window.innerWidth<=620?1:2;}
+  function visible(){var w=window.innerWidth||0;return w<=620?1:w<=880?2:3;}
   function update(){const ending=Math.min(items.length,index+visible());if(indicator)indicator.textContent=String(index+1).padStart(2,'0')+(visible()>1?'–'+String(ending).padStart(2,'0'):'')+' / '+String(items.length).padStart(2,'0');}
   function go(delta){index=(index+delta+items.length)%items.length;viewport.scrollTo({left:items[index].offsetLeft-items[0].offsetLeft,behavior:'smooth'});update();}
   document.getElementById('prevQuote')?.addEventListener('click',()=>go(-1));
