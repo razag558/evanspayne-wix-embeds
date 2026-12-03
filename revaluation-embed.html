@@ -15,26 +15,44 @@ section.bg-surface-warm{padding-top:48px!important;padding-bottom:48px!important
 .about-faq-spaced{padding-top:48px!important;padding-bottom:24px!important}
 </style>
 <style id="ep-reval-hero-offset">
-/* Pin hero copy to the lower-left of the image plane (site header sits outside the iframe). */
+/* Pin hero copy to the lower-left glass area of the photo. */
 section.relative.w-full.mt-0.pt-0{
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-end!important;
+  display:block!important;
+  position:relative!important;
   min-height:min(48vw,560px)!important;
 }
 section.relative.w-full.mt-0.pt-0 > .relative.z-20{
-  padding-top:12px!important;
-  padding-bottom:56px!important;
-  margin-right:auto!important;
+  position:absolute!important;
+  left:0!important;
+  right:auto!important;
+  bottom:52px!important;
+  top:auto!important;
+  width:auto!important;
+  max-width:min(92%,620px)!important;
+  margin:0!important;
+  padding:0 24px 0 24px!important;
   text-align:left!important;
+  align-items:flex-start!important;
+}
+@media(min-width:1024px){
+  section.relative.w-full.mt-0.pt-0 > .relative.z-20{
+    bottom:64px!important;
+    padding-left:48px!important;
+    max-width:min(55%,680px)!important;
+  }
 }
 @media(max-width:640px){
   section.relative.w-full.mt-0.pt-0{
     min-height:360px!important;
   }
   section.relative.w-full.mt-0.pt-0 > .relative.z-20{
-    padding-top:10px!important;
-    padding-bottom:36px!important;
+    bottom:28px!important;
+    padding-left:20px!important;
+    padding-right:20px!important;
+    max-width:92%!important;
+  }
+  section.relative.w-full.mt-0.pt-0 > .relative.z-20 h1{
+    white-space:normal!important;
   }
 }
 </style>
