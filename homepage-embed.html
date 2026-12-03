@@ -366,9 +366,36 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 .services .service-notes{font-size:18px;line-height:1.8}
 @media(max-width:620px){.services .service-notes{font-size:17px;line-height:1.8}}
 </style>
+<style id="ep-our-clients-white">
+/* Our Clients on white: cards keep definition with soft surface + border. */
+#our-clients{
+  background:#ffffff!important;
+  border-bottom:1px solid #e8edf2;
+}
+#our-clients .section-title,
+#our-clients .ep-logo-heading .section-title{
+  color:#10233d;
+}
+#our-clients .ep-logo-card{
+  background:#f4f6f8;
+  border:1px solid #d7dee6;
+  box-shadow:none;
+}
+@media (hover:hover){
+  #our-clients .ep-logo-card:hover{
+    background:#ffffff;
+    border-color:#10233d;
+    box-shadow:0 8px 18px rgba(16,35,61,.10);
+    transform:translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  #our-clients .ep-logo-card:hover{transform:none}
+}
+</style>
 <style id="ep-our-clients-carousel-styles">
 /* Only these two sections use the supplied light blue. */
-#contact,#our-clients{background:#E6EEFF}
+#contact{background:#E6EEFF}
 #our-clients{padding:78px 0 84px;border-bottom:1px solid rgba(20,44,67,.08)}
 .ep-logo-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:30px}
 .ep-logo-heading .section-title{margin:0}
