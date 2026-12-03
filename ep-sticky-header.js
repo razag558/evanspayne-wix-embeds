@@ -9,11 +9,12 @@
       '#SITE_HEADER{position:sticky!important;top:0!important;z-index:10000!important;background:#fff;transition:box-shadow .2s ease}' +
       '#SITE_HEADER.ep-header-stuck{box-shadow:0 10px 28px rgba(10,25,43,.14)}' +
       '#SITE_CONTAINER,#SITE_PAGES,.main_MF,#main_MF{overflow:visible!important}' +
-      '#epContactFallback{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,25,43,.55)}' +
+      '#epContactFallback{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,25,43,.48)}' +
       '#epContactFallback.open{display:flex}' +
-      '#epContactFallback .ep-shell{position:relative;width:min(520px,100%);height:auto;max-height:min(620px,92vh);background:#f4f4f1;box-shadow:0 24px 64px rgba(0,0,0,.28);overflow:hidden}' +
-      '#epContactFallback iframe{display:block;width:100%;height:548px;max-height:calc(92vh - 36px);border:0;background:#f4f4f1}' +
-      '#epContactFallback .ep-x{position:absolute;top:8px;right:10px;z-index:2;border:0;background:#0a192b;color:#fff;width:36px;height:36px;cursor:pointer;font-size:18px;line-height:1}';
+      '#epContactFallback .ep-shell{position:relative;width:min(560px,100%);height:auto;max-height:min(720px,92vh);background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(10,25,43,.28);overflow:hidden}' +
+      '#epContactFallback iframe{display:block;width:100%;height:620px;max-height:calc(92vh - 36px);border:0;background:#fff;border-radius:14px}' +
+      '#epContactFallback .ep-x{position:absolute;top:12px;right:12px;z-index:2;border:1px solid #d5dde5;background:#fff;color:#334155;width:32px;height:32px;border-radius:999px;cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(10,25,43,.08)}' +
+      '#epContactFallback .ep-x:hover{background:#f4f7fa;color:#0a192b}';
     (document.head || document.documentElement).appendChild(style);
   }
 
@@ -32,7 +33,7 @@
   if (document.readyState !== 'loading') sync();
   else sync();
 
-  var FORM_SRC = 'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?v=inquiry5';
+  var FORM_SRC = 'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?v=inquiryModern1';
   var fallbackTimer = null;
   var lightboxOpened = false;
   var savedScrollY = 0;
@@ -148,7 +149,7 @@
   function sizeFallbackFrame(height) {
     var h = Math.ceil(Number(height) || 0);
     if (!(h > 200)) return;
-    h = Math.min(Math.max(h, 520), Math.floor(window.innerHeight * 0.9));
+    h = Math.min(Math.max(h, 560), Math.floor(window.innerHeight * 0.9));
     var root = document.getElementById('epContactFallback');
     if (!root) return;
     var frame = root.querySelector('iframe');
