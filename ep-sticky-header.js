@@ -33,7 +33,21 @@
   if (document.readyState !== 'loading') sync();
   else sync();
 
-  var FORM_SRC = 'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?v=inquiryModern3';
+  function currentSiteBase() {
+    try {
+      var host = location.hostname || '';
+      if (/\.wixsite\.com$/i.test(host)) {
+        var seg = (location.pathname || '/').split('/').filter(Boolean)[0] || '';
+        return location.origin + (seg ? '/' + seg : '');
+      }
+      if (/(^|\.)evanspayne\.com$/i.test(host)) return location.origin;
+    } catch (e) {}
+    return 'https://an6119.wixsite.com/website';
+  }
+  var FORM_SRC =
+    'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?siteBase=' +
+    encodeURIComponent(currentSiteBase()) +
+    '&v=inquiryModern4';
   var fallbackTimer = null;
   var lightboxOpened = false;
   var savedScrollY = 0;
