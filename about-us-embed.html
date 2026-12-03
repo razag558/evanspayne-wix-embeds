@@ -159,6 +159,10 @@ section.faqs .faq-grid>div:nth-child(2){width:100%;min-width:0}
 .ep-leader .ep-harris-zoom-frame .harris-portrait{transform-origin:50% 30%;animation:ep-harris-zoom 10s ease-in-out infinite}
 @keyframes ep-harris-zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.065)}}
 
+/* FAQ bottom clearance so last items clear the site footer. */
+.section.faqs{padding-bottom:140px!important}
+.section.faqs .faq-grid{padding-bottom:24px}
+main{padding-bottom:48px}
 /* Accreditation cards: border-only hover (no fill). */
 @media (hover:hover){
 .about-story-tight .ep-accreditation-grid>div:hover{background:#f3f5f7;border-color:#10233d;box-shadow:0 8px 18px rgba(16,35,61,.10);transform:translateY(-2px)}
