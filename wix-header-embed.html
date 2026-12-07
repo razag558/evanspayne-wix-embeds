@@ -1,8 +1,9 @@
 <!-- EP HEADER — paste via Enter Code. Links use target=_top for Wix iframe. -->
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;max-width:none;background:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+html,body{margin:0;padding:0;width:100%;max-width:none;background:transparent;font-family:Arial,Helvetica,sans-serif;overflow:visible}
 a{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit}
 .ep-fixed-site-header{position:relative;z-index:50;background:#fff;width:100%;max-width:none;min-width:100%;transition:box-shadow .2s ease}
 .ep-fixed-site-header.is-stuck{box-shadow:0 10px 28px rgba(10,25,43,.14)}
 .ep-header-wrap{width:min(1240px,calc(100% - 48px));max-width:1240px;margin:0 auto}
@@ -12,12 +13,26 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .ep-header-logo img{display:block;width:156px;height:auto;max-width:156px;object-fit:contain}
 .ep-logo-fallback{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.15;color:#000d21}
 .ep-logo-fallback small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#977e4d;margin-top:4px}
-.ep-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.15vw,16px);flex-wrap:wrap}
-.ep-nav-links a{font-size:13px;font-weight:600;color:#000d21;white-space:nowrap}
-.ep-nav-links a:hover{color:#977e4d}
+.ep-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.1vw,18px);flex-wrap:nowrap}
+.ep-nav-links>a,.ep-dd-toggle{font-size:13px;font-weight:600;color:#000d21;white-space:nowrap}
+.ep-nav-links>a:hover,.ep-dd-toggle:hover,.ep-dd.open>.ep-dd-toggle{color:#977e4d}
+.ep-dd{position:relative}
+.ep-dd-toggle{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:8px 0;cursor:pointer}
+.ep-dd-toggle::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.7;margin-top:1px}
+.ep-dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:280px;padding:10px 0;background:#fff;border:1px solid #e8edf2;border-radius:8px;box-shadow:0 16px 36px rgba(10,25,43,.14);display:none;z-index:80}
+.ep-dd.open>.ep-dd-menu{display:block}
+.ep-dd-menu a{display:block;padding:12px 18px;font-size:13px;font-weight:600;color:#000d21;white-space:normal;line-height:1.35}
+.ep-dd-menu a:hover{background:#f6f8fb;color:#977e4d}
 .ep-consultation{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:#000d21;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border-radius:3px}
 .ep-mobile-toggle{display:none;border:0;background:#000d21;color:#fff;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;border-radius:4px;font-family:Arial,Helvetica,sans-serif}
 .ep-mobile-menu{display:none}
+.ep-mobile-group{border-bottom:1px solid #e6eaf0}
+.ep-mobile-group>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border:0;background:transparent;color:#1a2a3a;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
+.ep-mobile-group>button::after{content:"+";font-size:18px;line-height:1;color:#977e4d}
+.ep-mobile-group.open>button::after{content:"–"}
+.ep-mobile-sub{display:none;padding:0 0 12px 12px}
+.ep-mobile-group.open>.ep-mobile-sub{display:block}
+.ep-mobile-sub a{display:block;font-size:14px;font-weight:500;color:#334155;padding:10px 0;border:0}
 @media(max-width:960px){
   .ep-nav-links,.ep-consultation{display:none}
   .ep-mobile-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:40px;padding:8px 14px}
@@ -27,7 +42,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   .ep-logo-fallback{font-size:15px}
   .ep-logo-fallback small{font-size:9px;margin-top:3px}
   .ep-mobile-menu.open{display:flex;flex-direction:column;gap:0;padding:0 16px 20px;background:#fff;border-top:1px solid #e6eaf0}
-  .ep-mobile-menu a:not(.ep-mobile-consultation){display:block;font-size:15px;font-weight:500;color:#1a2a3a;padding:16px 0;border-bottom:1px solid #e6eaf0}
+  .ep-mobile-menu>a:not(.ep-mobile-consultation){display:block;font-size:15px;font-weight:500;color:#1a2a3a;padding:16px 0;border-bottom:1px solid #e6eaf0}
   .ep-mobile-consultation{display:flex;align-items:center;justify-content:center;margin-top:22px;background:#000d21;color:#fff!important;min-height:48px;padding:14px 16px;border-radius:3px;border-bottom:0!important;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 }
 @media(max-width:620px){
@@ -48,12 +63,25 @@ a{color:inherit;text-decoration:none;cursor:pointer}
       <nav aria-label="Main navigation" class="ep-nav-links">
         <a href="https://www.evanspayne.com/home-html" target="_top">Home</a>
         <a href="https://www.evanspayne.com/about-us-html" target="_top">About Us</a>
-        <a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates</a>
-        <a href="https://www.evanspayne.com/commercial-property-valuation-html" target="_top">Valuation</a>
-        <a href="https://www.evanspayne.com/service-charge-consultancy-html" target="_top">Service Charge</a>
-        <a href="https://www.evanspayne.com/business-rates-calculator-html" target="_top">Calculator</a>
-        <a href="https://www.evanspayne.com/revaluation-html" target="_top">2026 Revaluation</a>
-        <a href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Contact Us</a>
+
+        <div class="ep-dd" data-dd="business-rates">
+          <button type="button" class="ep-dd-toggle" aria-expanded="false" aria-controls="dd-business-rates">Business Rates</button>
+          <div class="ep-dd-menu" id="dd-business-rates" role="menu">
+            <a href="https://www.evanspayne.com/revaluation-html" target="_top" role="menuitem">Business Rates Revaluation 2026</a>
+            <a href="https://www.evanspayne.com/business-rates-html" target="_top" role="menuitem">Business Rates Appeal Specialists</a>
+          </div>
+        </div>
+
+        <div class="ep-dd" data-dd="lease-advisory">
+          <button type="button" class="ep-dd-toggle" aria-expanded="false" aria-controls="dd-lease-advisory">Lease Advisory</button>
+          <div class="ep-dd-menu" id="dd-lease-advisory" role="menu">
+            <a href="https://www.evanspayne.com/commercial-property-valuation-html" target="_top" role="menuitem">Commercial Property Valuation in the UK</a>
+            <a href="https://www.evanspayne.com/service-charge-consultancy-html" target="_top" role="menuitem">Service Charge Consultancy</a>
+          </div>
+        </div>
+
+        <a href="https://www.evanspayne.com/let-us-check-html" target="_top">Let us check</a>
+        <a href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Contact us</a>
       </nav>
       <a class="ep-consultation" href="tel:+442074869597">Call Us</a>
       <button aria-controls="mobileMenu" aria-expanded="false" class="ep-mobile-toggle" id="menuBtn" type="button">Menu</button>
@@ -61,20 +89,33 @@ a{color:inherit;text-decoration:none;cursor:pointer}
     <nav aria-label="Mobile navigation" class="ep-mobile-menu" id="mobileMenu">
       <a href="https://www.evanspayne.com/home-html" target="_top">Home</a>
       <a href="https://www.evanspayne.com/about-us-html" target="_top">About Us</a>
-      <a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates</a>
-      <a href="https://www.evanspayne.com/commercial-property-valuation-html" target="_top">Valuation</a>
-      <a href="https://www.evanspayne.com/service-charge-consultancy-html" target="_top">Service Charge</a>
-      <a href="https://www.evanspayne.com/business-rates-calculator-html" target="_top">Calculator</a>
-      <a href="https://www.evanspayne.com/revaluation-html" target="_top">2026 Revaluation</a>
-      <a href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Contact Us</a>
+
+      <div class="ep-mobile-group" data-mobile-group="business-rates">
+        <button type="button" aria-expanded="false">Business Rates</button>
+        <div class="ep-mobile-sub">
+          <a href="https://www.evanspayne.com/revaluation-html" target="_top">Business Rates Revaluation 2026</a>
+          <a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates Appeal Specialists</a>
+        </div>
+      </div>
+
+      <div class="ep-mobile-group" data-mobile-group="lease-advisory">
+        <button type="button" aria-expanded="false">Lease Advisory</button>
+        <div class="ep-mobile-sub">
+          <a href="https://www.evanspayne.com/commercial-property-valuation-html" target="_top">Commercial Property Valuation in the UK</a>
+          <a href="https://www.evanspayne.com/service-charge-consultancy-html" target="_top">Service Charge Consultancy</a>
+        </div>
+      </div>
+
+      <a href="https://www.evanspayne.com/let-us-check-html" target="_top">Let us check</a>
+      <a href="https://www.evanspayne.com/contact-us" target="_top" data-ep-contact="1">Contact us</a>
       <a class="ep-mobile-consultation" href="tel:+442074869597">Call Us</a>
     </nav>
   </header>
 </div>
 <script>
 (function(){
-  /* Map production absolute links onto the parent site (Dev wixsite or live).
-     GitHub Pages iframes cannot read top.location — use referrer instead. */
+  var BASE_H = 90;
+
   function fromUrl(href){
     try{
       var u=new URL(href);
@@ -113,6 +154,33 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   function openContact(){
     try{ parent.postMessage({type:'ep-open-contact'}, '*'); }catch(e){}
   }
+  function navigateTop(href){
+    if(!href) return;
+    try{ window.top.location.href=href; return; }catch(e){}
+    try{ parent.postMessage({type:'ep-navigate', href:href}, '*'); }catch(e){}
+  }
+  function reportHeaderHeight(){
+    var header=document.getElementById('epHeader');
+    var menu=document.getElementById('mobileMenu');
+    var h=BASE_H;
+    if(menu&&menu.classList.contains('open')){
+      h=Math.ceil(Math.max(
+        header?header.scrollHeight:0,
+        document.documentElement.scrollHeight||0,
+        document.body.scrollHeight||0,
+        BASE_H
+      ));
+    }else{
+      var openDd=document.querySelector('.ep-dd.open .ep-dd-menu');
+      if(openDd){
+        var rect=openDd.getBoundingClientRect();
+        h=Math.ceil(Math.max(BASE_H, rect.bottom + 16));
+      }
+    }
+    h=Math.max(BASE_H, Math.min(h, 720));
+    try{ parent.postMessage({type:'ep-header-height', height:h}, '*'); }catch(e){}
+  }
+
   document.addEventListener('click', function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[data-ep-contact]'):null;
     if(!a) return;
@@ -122,11 +190,6 @@ a{color:inherit;text-decoration:none;cursor:pointer}
     openContact();
   }, true);
   rewriteProdLinks(document);
-  function navigateTop(href){
-    if(!href) return;
-    try{ window.top.location.href=href; return; }catch(e){}
-    try{ parent.postMessage({type:'ep-navigate', href:href}, '*'); }catch(e){}
-  }
   document.addEventListener('click', function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
     if(!a) return;
@@ -145,6 +208,40 @@ a{color:inherit;text-decoration:none;cursor:pointer}
     navigateTop(mapped);
   }, true);
 
+  function closeDesktopDropdowns(){
+    var dds=document.querySelectorAll('.ep-dd.open');
+    for(var i=0;i<dds.length;i++){
+      dds[i].classList.remove('open');
+      var t=dds[i].querySelector('.ep-dd-toggle');
+      if(t) t.setAttribute('aria-expanded','false');
+    }
+  }
+
+  var dds=document.querySelectorAll('.ep-dd');
+  for(var i=0;i<dds.length;i++){
+    (function(dd){
+      var toggle=dd.querySelector('.ep-dd-toggle');
+      if(!toggle) return;
+      toggle.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        var willOpen=!dd.classList.contains('open');
+        closeDesktopDropdowns();
+        if(willOpen){
+          dd.classList.add('open');
+          toggle.setAttribute('aria-expanded','true');
+        }
+        reportHeaderHeight();
+      });
+    })(dds[i]);
+  }
+
+  document.addEventListener('click', function(e){
+    if(e.target&&e.target.closest&&e.target.closest('.ep-dd')) return;
+    closeDesktopDropdowns();
+    reportHeaderHeight();
+  });
+
   var btn=document.getElementById('menuBtn');
   var menu=document.getElementById('mobileMenu');
   if(btn&&menu){
@@ -152,9 +249,41 @@ a{color:inherit;text-decoration:none;cursor:pointer}
       var open=menu.classList.toggle('open');
       btn.setAttribute('aria-expanded',open?'true':'false');
       btn.textContent=open?'Close':'Menu';
-      document.documentElement.style.overflow=open?'auto':'hidden';
-      document.body.style.overflow=open?'auto':'hidden';
+      if(!open){
+        var groups=menu.querySelectorAll('.ep-mobile-group.open');
+        for(var g=0;g<groups.length;g++){
+          groups[g].classList.remove('open');
+          var gb=groups[g].querySelector('button');
+          if(gb) gb.setAttribute('aria-expanded','false');
+        }
+      }
+      reportHeaderHeight();
     });
   }
+
+  var groups=document.querySelectorAll('.ep-mobile-group');
+  for(var j=0;j<groups.length;j++){
+    (function(group){
+      var gbtn=group.querySelector('button');
+      if(!gbtn) return;
+      gbtn.addEventListener('click', function(){
+        var willOpen=!group.classList.contains('open');
+        var others=document.querySelectorAll('.ep-mobile-group.open');
+        for(var k=0;k<others.length;k++){
+          others[k].classList.remove('open');
+          var ob=others[k].querySelector('button');
+          if(ob) ob.setAttribute('aria-expanded','false');
+        }
+        if(willOpen){
+          group.classList.add('open');
+          gbtn.setAttribute('aria-expanded','true');
+        }
+        reportHeaderHeight();
+      });
+    })(groups[j]);
+  }
+
+  reportHeaderHeight();
+  window.addEventListener('resize', reportHeaderHeight);
 })();
 </script>
