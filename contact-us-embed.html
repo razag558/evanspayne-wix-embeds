@@ -1,0 +1,436 @@
+<!-- ep-build:contactFinal1 -->
+<style id="ep-scroll-fix">
+html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
+*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+</style>
+<style id="ep-bleed-fix">
+html,body{margin:0!important;padding:0!important;overflow-x:hidden;overflow-y:hidden;height:auto!important}
+.topbar,.nav,.mobile-nav,header,footer,.ep-fixed-site-header,.ep-topbar,.ep-mainnav,.ep-mobile-menu,.site-footer-ref{display:none!important}
+main.w-full,main{padding-top:0!important;margin-top:0!important}
+</style>
+<script id="ep-wheel-bridge">
+(function(){
+  function forwardWheel(e){
+    try{ parent.postMessage({type:'ep-wheel',deltaY:e.deltaY||0,deltaX:e.deltaX||0},'*'); }catch(err){}
+  }
+  window.addEventListener('wheel',forwardWheel,{passive:true,capture:true});
+  var lastY=null;
+  window.addEventListener('touchstart',function(e){
+    if(!e.touches||!e.touches.length) return;
+    lastY=e.touches[0].clientY;
+  },{passive:true,capture:true});
+  window.addEventListener('touchmove',function(e){
+    if(lastY==null||!e.touches||!e.touches.length) return;
+    var y=e.touches[0].clientY;
+    var dy=lastY-y;
+    lastY=y;
+    if(!dy) return;
+    try{ parent.postMessage({type:'ep-wheel',deltaY:dy,deltaX:0},'*'); }catch(err){}
+  },{passive:true,capture:true});
+})();
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Contact Us | Evans &amp; Payne LLP</title>
+<meta name="description" content="Contact Evans &amp; Payne LLP in Mayfair, London. Call 020 7486 9597 or send a message to our business rates specialists."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#07182a;
+  --deep:#030f20;
+  --blue:#142c43;
+  --gold:#b38c56;
+  --pale:#f6f5f1;
+  --ink:#172b3c;
+  --muted:#536575;
+  --line:#dce1e2;
+  --send:#c86567;
+  --serif:'Libre Baskerville',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:400 18px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+button,input,textarea{font:inherit}
+.wrap{width:min(1180px,calc(100% - 80px));margin:auto}
+.contact-hero{
+  background:linear-gradient(135deg,#07182a 0%,#142c43 58%,#1b3a55 100%);
+  color:#fff;
+  padding:72px 0 64px;
+}
+.contact-hero .eyebrow{
+  color:#e5cba6;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.contact-hero h1{
+  font:400 clamp(36px,4.2vw,56px)/1.18 var(--serif);
+  letter-spacing:-.035em;
+  max-width:720px;
+  margin-bottom:16px;
+}
+.contact-hero p{
+  color:#d5dee6;
+  font-size:19px;
+  line-height:1.65;
+  max-width:620px;
+}
+.contact-main{padding:72px 0 28px;background:#fff}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:54px;
+  align-items:start;
+}
+.intro{
+  font-size:20px;
+  line-height:1.65;
+  color:var(--muted);
+  margin-bottom:28px;
+  max-width:520px;
+}
+.phone{
+  display:inline-block;
+  font:700 clamp(34px,3.4vw,48px)/1.1 var(--sans);
+  color:var(--navy);
+  letter-spacing:-.02em;
+  margin-bottom:22px;
+}
+.phone:hover{color:var(--blue)}
+.address,.meta{
+  font-size:18px;
+  line-height:1.7;
+  color:var(--ink);
+}
+.address{margin-bottom:18px}
+.meta{color:var(--muted);margin-bottom:28px}
+.specialist{
+  font:700 22px/1.35 var(--sans);
+  color:var(--navy);
+  margin-top:8px;
+}
+.rics{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:22px;
+  color:var(--navy);
+  font-size:14px;
+  font-weight:600;
+}
+.rics img{width:120px;height:auto}
+.form-card{
+  background:#fff;
+  border:1px solid var(--line);
+  padding:34px 32px 30px;
+  box-shadow:0 18px 40px rgba(7,24,42,.06);
+}
+.form-card h2{
+  font:400 30px/1.25 var(--serif);
+  color:var(--navy);
+  letter-spacing:-.025em;
+  margin-bottom:22px;
+}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{min-width:0}
+.field.full{grid-column:1 / -1}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:#26384b;
+  margin-bottom:8px;
+}
+.field input,.field textarea{
+  width:100%;
+  border:1px solid #cfd8de;
+  border-radius:2px;
+  background:#fff;
+  color:#1a2e41;
+  padding:0 14px;
+  outline:0;
+  transition:border-color .15s,box-shadow .15s;
+}
+.field input{height:52px}
+.field textarea{
+  min-height:140px;
+  padding:14px;
+  resize:vertical;
+}
+.field input:focus,.field textarea:focus{
+  border-color:#b79058;
+  box-shadow:0 0 0 3px rgba(183,144,88,.18);
+}
+.actions{margin-top:18px}
+.btn-send{
+  width:100%;
+  min-height:52px;
+  border:0;
+  background:var(--send);
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .15s,transform .15s;
+}
+.btn-send:hover{background:#b85557;transform:translateY(-1px)}
+.btn-send:disabled{opacity:.7;cursor:wait;transform:none}
+.status{
+  margin-top:12px;
+  font-size:14px;
+  line-height:1.5;
+  min-height:1.5em;
+}
+.status.ok{color:#1f6b3a}
+.status.err{color:#9b2c2c}
+.map-section{padding:36px 0 0;background:#fff}
+.map-frame{
+  width:100%;
+  height:min(520px,62vw);
+  min-height:320px;
+  border:0;
+  display:block;
+  background:#e8eef2;
+}
+.note{
+  width:min(1180px,calc(100% - 80px));
+  margin:18px auto 64px;
+  color:var(--muted);
+  font-size:14px;
+}
+@media(max-width:900px){
+  .wrap,.note{width:calc(100% - 40px)}
+  .contact-hero{padding:56px 0 48px}
+  .contact-main{padding:48px 0 20px}
+  .contact-grid{grid-template-columns:1fr;gap:34px}
+  .fields{grid-template-columns:1fr}
+  .form-card{padding:28px 22px 24px}
+  .intro{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn-send{transition:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="contact-hero" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">Evans &amp; Payne LLP · Mayfair</p>
+      <h1 id="contact-title">Contact Us</h1>
+      <p>Speak with our Chartered Surveyors about business rates, lease advisory or a free rates check.</p>
+    </div>
+  </section>
+
+  <section class="contact-main" aria-label="Contact details and message form">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="intro">For any enquiries, please call or email us. Alternatively you can fill in the following contact form.</p>
+        <a class="phone" href="tel:+442074869597">020 7486 9597</a>
+        <p class="address">
+          2nd Flr, Berkeley Square House,<br/>
+          Berkeley Square, Mayfair,<br/>
+          London, W1J 6BD
+        </p>
+        <p class="meta">
+          Company Reg. No: OC404567<br/>
+          VAT No: 333 2485 71
+        </p>
+        <p class="specialist">Your Business Rates Specialist</p>
+        <a class="rics" href="https://www.ricsfirms.com/office/633070/Evans-and-Payne" target="_top" rel="noopener">
+          <img alt="Regulated by RICS" src="https://static.wixstatic.com/media/dcb981_4110d2606da243d8a66fac0f801762ad~mv2.png/v1/fill/w_271,h_150,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Regulated_by_RICS_Logo_edi"/>
+          <span>Regulated by RICS</span>
+        </a>
+      </div>
+
+      <div class="form-card">
+        <h2>Send Us A Message</h2>
+        <form id="contactForm" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" required placeholder="Email *" autocomplete="email"/>
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Subject" autocomplete="off"/>
+            </div>
+            <div class="field full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required placeholder="Message"></textarea>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn-send" id="submitBtn" type="submit">Send</button>
+            <div class="status" id="formStatus" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section" aria-label="Office location map">
+    <iframe
+      class="map-frame"
+      title="Evans &amp; Payne LLP Main Office map"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Evans+%26+Payne+LLP,+Berkeley+Square+House,+Berkeley+Square,+London+W1J+6BD&amp;output=embed">
+    </iframe>
+    <p class="note">Evans &amp; Payne LLP Main Office · Berkeley Square House, Mayfair, London</p>
+  </section>
+</main>
+
+<script id="ep-contact-form">
+(function(){
+  var form=document.getElementById('contactForm');
+  var btn=document.getElementById('submitBtn');
+  var status=document.getElementById('formStatus');
+  if(!form) return;
+  function setStatus(msg, kind){
+    status.textContent=msg||'';
+    status.className='status'+(kind?' '+kind:'');
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email=(document.getElementById('email').value||'').trim();
+    var subject=(document.getElementById('subject').value||'').trim();
+    var message=(document.getElementById('message').value||'').trim();
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      setStatus('Please enter a valid email address.', 'err');
+      return;
+    }
+    if(!message){
+      setStatus('Please enter a message.', 'err');
+      return;
+    }
+    btn.disabled=true;
+    setStatus('Sending…', '');
+    var payload={
+      email: email,
+      subject: subject || 'Website contact form',
+      message: message,
+      _subject: 'Evans & Payne Contact Us — ' + (subject || 'Website enquiry'),
+      _template: 'table',
+      _captcha: 'false'
+    };
+    fetch('https://formsubmit.co/ajax/info@evanspayne.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res){ return res.json().then(function(data){ return {ok:res.ok, data:data}; }); })
+      .then(function(result){
+        if(result.ok){
+          setStatus('Thank you. Your message has been sent.', 'ok');
+          form.reset();
+        }else{
+          var detail=(result.data && (result.data.message||result.data.error))||'';
+          if(/activate|confirm/i.test(detail)){
+            setStatus('Please check info@evanspayne.com and confirm FormSubmit activation, then try again.', 'err');
+          }else{
+            setStatus(detail || 'We could not send just now. Please email info@evanspayne.com.', 'err');
+          }
+        }
+      })
+      .catch(function(){
+        setStatus('We could not send just now. Please email info@evanspayne.com.', 'err');
+      })
+      .finally(function(){ btn.disabled=false; });
+  });
+})();
+</script>
+<script id="ep-dev-safe-links">
+(function(){
+  function fromUrl(href){
+    try{
+      var u=new URL(href);
+      var host=u.hostname||'';
+      if(/\.wixsite\.com$/i.test(host)){
+        var seg=(u.pathname||'/').split('/').filter(Boolean)[0]||'';
+        return u.origin+(seg?'/'+seg:'');
+      }
+      if(/(^|\.)evanspayne\.com$/i.test(host)) return u.origin;
+    }catch(e){}
+    return null;
+  }
+  function siteBase(){
+    try{
+      var q=new URLSearchParams(window.location.search||'').get('siteBase');
+      if(q) return String(q).replace(/\/$/, '');
+    }catch(e){}
+    try{ if(document.referrer){ var r=fromUrl(document.referrer); if(r) return r; } }catch(e){}
+    return null;
+  }
+  function mapHref(href){
+    var m=(href||'').match(/^https?:\/\/(www\.)?evanspayne\.com(\/[^?#]*)?([?#][\s\S]*)?$/i);
+    if(!m) return null;
+    var base=siteBase();
+    if(!base) return null;
+    return base+(m[2]||'/')+(m[3]||'');
+  }
+  function rewrite(){
+    var links=document.querySelectorAll('a[href]');
+    for(var i=0;i<links.length;i++){
+      var mapped=mapHref(links[i].getAttribute('href')||'');
+      if(mapped){
+        links[i].setAttribute('href', mapped);
+        links[i].setAttribute('target','_top');
+      }
+    }
+  }
+  rewrite();
+  document.addEventListener('click', function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    if(/^tel:/i.test(href)){
+      e.preventDefault();
+      try{ window.top.location.href=href; }catch(err){ parent.postMessage({type:'ep-navigate', href:href}, '*'); }
+      return;
+    }
+    var mapped=mapHref(href)||href;
+    if(mapped!==href) a.setAttribute('href', mapped);
+    if((a.getAttribute('target')||'')==='_top' || a.target==='_top'){
+      e.preventDefault();
+      try{ window.top.location.href=mapped; }catch(err){
+        try{ parent.postMessage({type:'ep-navigate', href:mapped}, '*'); }catch(e2){}
+      }
+    }
+  }, true);
+})();
+</script>
+<script id="ep-embed-height">
+(function(){
+  function postH(){
+    try{
+      var h=Math.ceil(Math.max(
+        document.documentElement.scrollHeight||0,
+        document.body.scrollHeight||0,
+        (document.querySelector('main')||{}).scrollHeight||0
+      ));
+      parent.postMessage({type:'ep-embed-height', height:h, page:document.title||''}, '*');
+    }catch(e){}
+  }
+  postH();
+  window.addEventListener('load', postH);
+  setTimeout(postH, 300);
+  setTimeout(postH, 1200);
+  setTimeout(postH, 2500);
+})();
+</script>
+</body>
+</html>
