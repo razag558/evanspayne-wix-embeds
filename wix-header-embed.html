@@ -44,6 +44,11 @@ html.ep-compact .ep-mobile-consultation{display:flex;align-items:center;justify-
 html.ep-compact.ep-compact-sm .ep-header-wrap{padding:0 14px}
 html.ep-compact.ep-compact-sm .ep-header-logo img{width:100px;max-width:100px}
 html.ep-compact.ep-compact-sm .ep-nav-inner{min-height:70px}
+/* Wix mobile often keeps the HtmlComponent iframe ~1000px+ while clipping to the phone.
+   Pin chrome to the visible device width so logo + hamburger stay on-screen. */
+html.ep-clipped,html.ep-clipped body{width:var(--ep-visible-w,100vw)!important;max-width:var(--ep-visible-w,100vw)!important;overflow-x:hidden}
+html.ep-clipped .ep-fixed-site-header,html.ep-clipped .ep-mainnav,html.ep-clipped .ep-header-wrap,html.ep-clipped .ep-mobile-menu{width:var(--ep-visible-w,100vw)!important;max-width:var(--ep-visible-w,100vw)!important}
+html.ep-clipped .ep-nav-inner{width:100%;max-width:100%}
 .ep-mobile-group{border-bottom:1px solid #e6eaf0}
 .ep-mobile-group>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border:0;background:transparent;color:#1a2a3a;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
 .ep-mobile-group>button::after{content:"+";font-size:18px;line-height:1;color:#977e4d}
@@ -267,15 +272,31 @@ html.ep-compact.ep-compact-sm .ep-nav-inner{min-height:70px}
   });
 
   function parentWidth(){
-    try{ if(window.top && window.top.innerWidth) return window.top.innerWidth; }catch(e){}
-    try{ if(window.parent && window.parent.innerWidth) return window.parent.innerWidth; }catch(e){}
-    return window.innerWidth || document.documentElement.clientWidth || 1200;
+    try{
+      if(window.top && window.top!==window && window.top.innerWidth) return window.top.innerWidth;
+    }catch(e){}
+    try{
+      if(window.parent && window.parent!==window && window.parent.innerWidth) return window.parent.innerWidth;
+    }catch(e){}
+    var selfW=window.innerWidth || document.documentElement.clientWidth || 1200;
+    var screenW=(window.screen && (screen.width || screen.availWidth)) || selfW;
+    // Cross-origin Wix iframe: document width stays desktop-sized while the phone clips it.
+    if(selfW > screenW + 40) return Math.min(screenW, 960);
+    return selfW;
   }
   function syncCompact(){
     var w=parentWidth();
+    var selfW=window.innerWidth || document.documentElement.clientWidth || 1200;
     var compact=w<=960;
+    var clipped=compact && selfW > w + 40;
     document.documentElement.classList.toggle('ep-compact', compact);
     document.documentElement.classList.toggle('ep-compact-sm', w<=620);
+    document.documentElement.classList.toggle('ep-clipped', clipped);
+    if(clipped){
+      document.documentElement.style.setProperty('--ep-visible-w', Math.round(w) + 'px');
+    }else{
+      document.documentElement.style.removeProperty('--ep-visible-w');
+    }
     if(!compact){
       var menuEl=document.getElementById('mobileMenu');
       var menuBtn=document.getElementById('menuBtn');
