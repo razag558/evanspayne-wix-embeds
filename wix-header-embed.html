@@ -24,8 +24,26 @@ button{font:inherit}
 .ep-dd-menu a{display:block;padding:12px 18px;font-size:13px;font-weight:600;color:#000d21;white-space:normal;line-height:1.35}
 .ep-dd-menu a:hover{background:#f6f8fb;color:#977e4d}
 .ep-consultation{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:#000d21;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border-radius:3px}
-.ep-mobile-toggle{display:none;border:0;background:#000d21;color:#fff;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;border-radius:4px;font-family:Arial,Helvetica,sans-serif}
+.ep-mobile-toggle{display:none;border:0;background:#000d21;color:#fff;width:44px;height:40px;padding:0;cursor:pointer;border-radius:4px;align-items:center;justify-content:center;flex:none}
+.ep-mobile-toggle .ep-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:18px}
+.ep-mobile-toggle .ep-burger i{display:block;height:2px;width:100%;background:#fff;border-radius:1px}
+.ep-mobile-toggle.is-open .ep-burger{gap:0;position:relative;height:14px}
+.ep-mobile-toggle.is-open .ep-burger i:nth-child(1){position:absolute;top:6px;transform:rotate(45deg)}
+.ep-mobile-toggle.is-open .ep-burger i:nth-child(2){opacity:0}
+.ep-mobile-toggle.is-open .ep-burger i:nth-child(3){position:absolute;top:6px;transform:rotate(-45deg)}
 .ep-mobile-menu{display:none}
+/* Compact mode: driven by parent viewport JS (Wix mobile iframes can stay >960px wide). */
+html.ep-compact .ep-nav-links,html.ep-compact .ep-consultation{display:none!important}
+html.ep-compact .ep-mobile-toggle{display:inline-flex!important}
+html.ep-compact .ep-header-wrap{width:100%;max-width:100%;padding:0 16px;margin:0}
+html.ep-compact .ep-nav-inner{grid-template-columns:1fr auto;min-height:72px;gap:12px}
+html.ep-compact .ep-header-logo img{width:110px;max-width:110px}
+html.ep-compact .ep-mobile-menu.open{display:flex;flex-direction:column;gap:0;padding:0 16px 20px;background:#fff;border-top:1px solid #e6eaf0}
+html.ep-compact .ep-mobile-menu>a:not(.ep-mobile-consultation){display:block;font-size:15px;font-weight:500;color:#1a2a3a;padding:16px 0;border-bottom:1px solid #e6eaf0}
+html.ep-compact .ep-mobile-consultation{display:flex;align-items:center;justify-content:center;margin-top:22px;background:#000d21;color:#fff!important;min-height:48px;padding:14px 16px;border-radius:3px;border-bottom:0!important;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+html.ep-compact.ep-compact-sm .ep-header-wrap{padding:0 14px}
+html.ep-compact.ep-compact-sm .ep-header-logo img{width:100px;max-width:100px}
+html.ep-compact.ep-compact-sm .ep-nav-inner{min-height:70px}
 .ep-mobile-group{border-bottom:1px solid #e6eaf0}
 .ep-mobile-group>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border:0;background:transparent;color:#1a2a3a;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
 .ep-mobile-group>button::after{content:"+";font-size:18px;line-height:1;color:#977e4d}
@@ -86,7 +104,9 @@ button{font:inherit}
         <a href="https://www.evanspayne.com/contact-us-html" target="_top">Contact us</a>
       </nav>
       <a class="ep-consultation" href="tel:+442074869597">Call Us</a>
-      <button aria-controls="mobileMenu" aria-expanded="false" class="ep-mobile-toggle" id="menuBtn" type="button">Menu</button>
+      <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="ep-mobile-toggle" id="menuBtn" type="button">
+        <span class="ep-burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
     </div>
     <nav aria-label="Mobile navigation" class="ep-mobile-menu" id="mobileMenu">
       <a href="https://www.evanspayne.com/home-html" target="_top">Home</a>
@@ -246,13 +266,37 @@ button{font:inherit}
     reportHeaderHeight();
   });
 
+  function parentWidth(){
+    try{ if(window.top && window.top.innerWidth) return window.top.innerWidth; }catch(e){}
+    try{ if(window.parent && window.parent.innerWidth) return window.parent.innerWidth; }catch(e){}
+    return window.innerWidth || document.documentElement.clientWidth || 1200;
+  }
+  function syncCompact(){
+    var w=parentWidth();
+    var compact=w<=960;
+    document.documentElement.classList.toggle('ep-compact', compact);
+    document.documentElement.classList.toggle('ep-compact-sm', w<=620);
+    if(!compact){
+      var menuEl=document.getElementById('mobileMenu');
+      var menuBtn=document.getElementById('menuBtn');
+      if(menuEl) menuEl.classList.remove('open');
+      if(menuBtn){
+        menuBtn.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.setAttribute('aria-label','Open menu');
+      }
+    }
+    reportHeaderHeight();
+  }
+
   var btn=document.getElementById('menuBtn');
   var menu=document.getElementById('mobileMenu');
   if(btn&&menu){
     btn.addEventListener('click',function(){
       var open=menu.classList.toggle('open');
+      btn.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded',open?'true':'false');
-      btn.textContent=open?'Close':'Menu';
+      btn.setAttribute('aria-label', open?'Close menu':'Open menu');
       if(!open){
         var groups=menu.querySelectorAll('.ep-mobile-group.open');
         for(var g=0;g<groups.length;g++){
@@ -264,6 +308,12 @@ button{font:inherit}
       reportHeaderHeight();
     });
   }
+
+  syncCompact();
+  window.addEventListener('resize', syncCompact);
+  try{ window.top.addEventListener('resize', syncCompact); }catch(e){}
+  try{ window.parent.addEventListener('resize', syncCompact); }catch(e){}
+  setInterval(syncCompact, 1200);
 
   var groups=document.querySelectorAll('.ep-mobile-group');
   for(var j=0;j<groups.length;j++){
