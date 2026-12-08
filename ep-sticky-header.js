@@ -254,6 +254,15 @@
       sizeHeaderFrame(data.height);
       return;
     }
+
+    /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
+    if (data.type === 'ep-wheel') {
+      var dy = Number(data.deltaY) || 0;
+      var dx = Number(data.deltaX) || 0;
+      if (!dy && !dx) return;
+      try { window.scrollBy(dx, dy); } catch (err) {}
+      return;
+    }
   });
 
   function sizeHeaderFrame(height) {
