@@ -55,9 +55,50 @@
     header.style.setProperty('overflow', 'visible', 'important');
   }
 
+  function viewportWidth() {
+    return (
+      window.innerWidth ||
+      document.documentElement.clientWidth ||
+      (window.visualViewport && visualViewport.width) ||
+      1200
+    );
+  }
+
+  /* Wix often sizes the header HtmlComponent ~1000px+ on mobile and clips it.
+     Force the iframe (and wrappers) to the real viewport so hamburger media/JS work. */
+  function fitHeaderFrameWidth() {
+    var frame = findHeaderFrame();
+    if (!frame) return;
+    var w = Math.round(viewportWidth());
+    if (!(w > 0)) return;
+    frame.style.setProperty('width', w + 'px', 'important');
+    frame.style.setProperty('max-width', '100%', 'important');
+    frame.style.setProperty('left', '0', 'important');
+    frame.setAttribute('width', String(w));
+    var node = frame.parentElement;
+    var depth = 0;
+    while (node && depth < 6) {
+      var id = node.id || '';
+      if (id === 'SITE_HEADER' || id === 'SITE_CONTAINER') break;
+      if (node.style) {
+        node.style.setProperty('width', w + 'px', 'important');
+        node.style.setProperty('max-width', '100%', 'important');
+        node.style.setProperty('left', '0', 'important');
+        node.style.setProperty('overflow', 'visible', 'important');
+      }
+      if (/^comp-/i.test(id)) break;
+      node = node.parentElement;
+      depth++;
+    }
+    try {
+      frame.contentWindow.postMessage({ type: 'ep-viewport', width: w }, '*');
+    } catch (e) {}
+  }
+
   function sync() {
     var header = document.getElementById('SITE_HEADER');
     if (!header) return;
+    fitHeaderFrameWidth();
     reserveHeaderSpace();
     header.classList.toggle('ep-header-stuck', (window.scrollY || window.pageYOffset || 0) > 6);
   }
@@ -70,6 +111,7 @@
   else sync();
   setTimeout(sync, 300);
   setTimeout(sync, 1200);
+  setInterval(fitHeaderFrameWidth, 1500);
 
   function currentSiteBase() {
     try {

@@ -271,6 +271,9 @@ html.ep-clipped .ep-nav-inner{width:100%;max-width:100%}
     reportHeaderHeight();
   });
 
+  function inIframe(){
+    try{ return window.self!==window.top; }catch(e){ return true; }
+  }
   function parentWidth(){
     try{
       if(window.top && window.top!==window && window.top.innerWidth) return window.top.innerWidth;
@@ -280,12 +283,34 @@ html.ep-clipped .ep-nav-inner{width:100%;max-width:100%}
     }catch(e){}
     var selfW=window.innerWidth || document.documentElement.clientWidth || 1200;
     var screenW=(window.screen && (screen.width || screen.availWidth)) || selfW;
-    // Cross-origin Wix iframe: document width stays desktop-sized while the phone clips it.
-    if(selfW > screenW + 40) return Math.min(screenW, 960);
+    var outerW=window.outerWidth || 0;
+    // Query override for forced mobile chrome (Wix HtmlComponent URL)
+    try{
+      var q=new URLSearchParams(window.location.search);
+      var forced=parseInt(q.get('epW')||q.get('epMobile')||'',10);
+      if(forced>0) return forced;
+    }catch(e){}
+    // Cross-origin Wix iframes often stay ~1000px+ while the phone only shows a slice.
+    // Prefer the smallest credible viewport signal.
+    if(inIframe()){
+      var candidates=[selfW, screenW];
+      if(outerW>0) candidates.push(outerW);
+      return Math.min.apply(null, candidates);
+    }
     return selfW;
   }
+  var postedViewportW=0;
+  window.addEventListener('message', function(e){
+    var data=e&&e.data;
+    if(!data||data.type!=='ep-viewport') return;
+    var nw=Number(data.width)||0;
+    if(!(nw>0)) return;
+    postedViewportW=nw;
+    syncCompact();
+  });
+
   function syncCompact(){
-    var w=parentWidth();
+    var w=postedViewportW>0 ? Math.min(postedViewportW, parentWidth()) : parentWidth();
     var selfW=window.innerWidth || document.documentElement.clientWidth || 1200;
     var compact=w<=960;
     var clipped=compact && selfW > w + 40;
