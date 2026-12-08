@@ -33,11 +33,13 @@
     return null;
   }
 
+  var headerMenuOpen = false;
+
   function closedHeaderHeight() {
     var frame = findHeaderFrame();
     if (!frame) return HEADER_BASE_H;
     var h = Math.ceil(frame.getBoundingClientRect().height || 0);
-    /* Ignore expanded dropdown iframe heights; keep layout reservation at closed bar size. */
+    /* Closed bar only — ignore tall open-menu iframe heights for the default reservation. */
     if (h >= 70 && h <= 120) return h;
     return HEADER_BASE_H;
   }
@@ -45,7 +47,16 @@
   function reserveHeaderSpace() {
     var header = document.getElementById('SITE_HEADER');
     if (!header) return;
-    var h = closedHeaderHeight();
+    /* While the mobile menu is open the iframe is tall; keep SITE_HEADER matched so items aren't clipped. */
+    var h = headerMenuOpen
+      ? Math.min(
+          720,
+          Math.max(
+            HEADER_BASE_H,
+            Math.ceil((findHeaderFrame() && findHeaderFrame().getBoundingClientRect().height) || HEADER_BASE_H)
+          )
+        )
+      : closedHeaderHeight();
     header.style.setProperty('position', 'sticky', 'important');
     header.style.setProperty('top', '0', 'important');
     header.style.setProperty('z-index', '10000', 'important');
@@ -53,6 +64,7 @@
     header.style.setProperty('min-height', h + 'px', 'important');
     header.style.setProperty('height', h + 'px', 'important');
     header.style.setProperty('overflow', 'visible', 'important');
+    header.classList.toggle('ep-header-open', !!headerMenuOpen);
   }
 
   function viewportWidth() {
@@ -311,17 +323,28 @@
     var h = Math.ceil(Number(height) || 0);
     if (!isFinite(h) || h < 70) h = HEADER_BASE_H;
     if (h > 720) h = 720;
+    headerMenuOpen = h > HEADER_BASE_H + 24;
     var frame = findHeaderFrame();
     if (!frame) return;
     frame.style.setProperty('height', h + 'px', 'important');
-    frame.style.setProperty('min-height', h + 'px', 'important');
+    frame.style.setProperty('min-height', (headerMenuOpen ? h : HEADER_BASE_H) + 'px', 'important');
     frame.setAttribute('height', String(h));
-    var wrap = frame.closest('[id^="comp-"], .STYLE_T5NEE, .VcSBOW, .MV6XW0') || frame.parentElement;
-    if (wrap && wrap.style) {
-      /* Expand iframe/wrapper for open menus, but keep site header layout height closed. */
-      wrap.style.setProperty('height', Math.max(h, HEADER_BASE_H) + 'px', 'important');
-      wrap.style.setProperty('min-height', HEADER_BASE_H + 'px', 'important');
-      wrap.style.setProperty('overflow', 'visible', 'important');
+    var node = frame.parentElement;
+    var depth = 0;
+    while (node && depth < 8) {
+      var id = node.id || '';
+      if (node.style) {
+        node.style.setProperty('height', Math.max(h, HEADER_BASE_H) + 'px', 'important');
+        node.style.setProperty('min-height', (headerMenuOpen ? h : HEADER_BASE_H) + 'px', 'important');
+        node.style.setProperty('overflow', 'visible', 'important');
+        node.style.setProperty('z-index', headerMenuOpen ? '10001' : '', 'important');
+      }
+      if (id === 'SITE_HEADER' || id === 'SITE_CONTAINER') break;
+      if (/^comp-/i.test(id)) {
+        /* Keep walking one more level for Wix mesh wrappers above the HtmlComponent. */
+      }
+      node = node.parentElement;
+      depth++;
     }
     reserveHeaderSpace();
   }

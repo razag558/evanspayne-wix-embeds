@@ -46,9 +46,10 @@ html.ep-compact.ep-compact-sm .ep-header-logo img{width:100px;max-width:100px}
 html.ep-compact.ep-compact-sm .ep-nav-inner{min-height:70px}
 /* Wix mobile often keeps the HtmlComponent iframe ~1000px+ while clipping to the phone.
    Pin chrome to the visible device width so logo + hamburger stay on-screen. */
-html.ep-clipped,html.ep-clipped body{width:var(--ep-visible-w,100vw)!important;max-width:var(--ep-visible-w,100vw)!important;overflow-x:hidden}
+html.ep-clipped,html.ep-clipped body{width:var(--ep-visible-w,100vw)!important;max-width:var(--ep-visible-w,100vw)!important;overflow-x:hidden;overflow-y:visible}
 html.ep-clipped .ep-fixed-site-header,html.ep-clipped .ep-mainnav,html.ep-clipped .ep-header-wrap,html.ep-clipped .ep-mobile-menu{width:var(--ep-visible-w,100vw)!important;max-width:var(--ep-visible-w,100vw)!important}
 html.ep-clipped .ep-nav-inner{width:100%;max-width:100%}
+html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{display:flex!important;flex-direction:column;gap:0;padding:0 16px 20px;background:#fff;border-top:1px solid #e6eaf0}
 .ep-mobile-group{border-bottom:1px solid #e6eaf0}
 .ep-mobile-group>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border:0;background:transparent;color:#1a2a3a;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
 .ep-mobile-group>button::after{content:"+";font-size:18px;line-height:1;color:#977e4d}
@@ -338,7 +339,9 @@ html.ep-clipped .ep-nav-inner{width:100%;max-width:100%}
   var btn=document.getElementById('menuBtn');
   var menu=document.getElementById('mobileMenu');
   if(btn&&menu){
-    btn.addEventListener('click',function(){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      e.stopPropagation();
       var open=menu.classList.toggle('open');
       btn.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded',open?'true':'false');
@@ -352,6 +355,11 @@ html.ep-clipped .ep-nav-inner{width:100%;max-width:100%}
         }
       }
       reportHeaderHeight();
+      requestAnimationFrame(function(){
+        reportHeaderHeight();
+        setTimeout(reportHeaderHeight, 50);
+        setTimeout(reportHeaderHeight, 200);
+      });
     });
   }
 
