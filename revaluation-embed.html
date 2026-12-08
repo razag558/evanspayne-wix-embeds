@@ -191,25 +191,25 @@ main.w-full{padding-top:132px}
 /* End mobile header overrides. */
 }
 
-/* Assessment cards: smooth theme-blue hover on desktop and pointer devices. */
+/* Assessment cards: border-only hover (no full-color fill). */
 .reval-change-card {
-  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+  background-color: #ffffff !important;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
 }
 .reval-change-card .reval-card-text {
   font-size: 1.18rem;
   line-height: 1.35;
-  transition: color .3s ease;
 }
 .reval-change-card .material-symbols-outlined { transition: color .3s ease; }
 @media (hover: hover) {
   .reval-change-card:hover {
-    background-color: #18354e !important;
-    border-color: #b49a6b !important;
-    box-shadow: 0 10px 22px rgba(0,13,33,.18);
-    transform: translateY(-3px);
+    background-color: #ffffff !important;
+    border-color: #10233d !important;
+    box-shadow: 0 8px 18px rgba(16,35,61,.10);
+    transform: translateY(-2px);
   }
-  .reval-change-card:hover .reval-card-text { color: #ffffff !important; }
-  .reval-change-card:hover .material-symbols-outlined { color: #ffdea3 !important; }
+  .reval-change-card:hover .reval-card-text { color: #10233d !important; }
+  .reval-change-card:hover .material-symbols-outlined { color: #10233d !important; }
 }
 @media (max-width: 767px) { .reval-change-card .reval-card-text { font-size: 1.06rem; } }
 @media (prefers-reduced-motion: reduce) {

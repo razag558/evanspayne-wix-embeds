@@ -159,12 +159,20 @@ section.faqs .faq-grid>div:nth-child(2){width:100%;min-width:0}
 .ep-leader .ep-harris-zoom-frame .harris-portrait{transform-origin:50% 30%;animation:ep-harris-zoom 10s ease-in-out infinite}
 @keyframes ep-harris-zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.065)}}
 
-/* Theme-matched colour transitions for both accreditation cards. */
-.about-story-tight .ep-accreditation-grid>div{transition:background-color .35s ease,box-shadow .35s ease}
-.about-story-tight .ep-accreditation-grid>div:hover{background-color:#d6e4fa;box-shadow:inset 0 0 0 1px #a7bddb}
+/* Keep Harris portrait reduced-motion rule. */
 @media(prefers-reduced-motion:reduce){
   .ep-leader .ep-harris-zoom-frame .harris-portrait{animation:none;transform:none}
-  .about-story-tight .ep-accreditation-grid>div{transition:none}
+}
+/* Accreditation cards: border-only hover (no fill). */
+.about-story-tight .ep-accreditation-grid>div{background:#f3f5f7;border:1px solid #e2e8f0;border-radius:2px;padding:16px;min-width:0;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+@media (hover:hover){
+.about-story-tight .ep-accreditation-grid>div:hover{background:#f3f5f7;border-color:#10233d;box-shadow:0 8px 18px rgba(16,35,61,.10);transform:translateY(-2px)}
+.about-story-tight .ep-accreditation-grid>div:hover h4{color:#10233d}
+.about-story-tight .ep-accreditation-grid>div:hover .material-symbols-outlined{color:#10233d}
+}
+@media (prefers-reduced-motion:reduce){
+.about-story-tight .ep-accreditation-grid>div{transition:none}
+.about-story-tight .ep-accreditation-grid>div:hover{transform:none}
 }
 </style>
 

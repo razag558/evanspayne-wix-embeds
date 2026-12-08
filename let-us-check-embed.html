@@ -295,17 +295,33 @@ main.w-full{padding-top:131px}
 </style>
 
 <style id="ep-why-choose-hover">
-/* Only the six Why Choose cards and their icons. */
-.ep-why-card { transition: background-color .3s ease, color .3s ease, box-shadow .3s ease, transform .3s ease; }
-.ep-why-card h3,.ep-why-card p,.ep-why-card .font-caption-caps,.ep-why-card .border-t,.ep-why-card .w-12 { transition: color .3s ease, background-color .3s ease, border-color .3s ease; }
-.ep-why-card .w-12 .material-symbols-outlined { font-size: 34px !important; line-height: 1; }
-.ep-why-card .ep-rics-lion-card { width: 42px; height: 46px; object-fit: contain; }
+/* Why Choose cards: border-only hover + larger icons. */
+.ep-why-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+.ep-why-card h3,.ep-why-card p,.ep-why-card .font-caption-caps,.ep-why-card .border-t,.ep-why-card .w-12 {
+  transition: border-color .3s ease, color .3s ease;
+}
+.ep-why-card .w-12 {
+  width: 3.5rem !important;
+  height: 3.5rem !important;
+}
+.ep-why-card .w-12 .material-symbols-outlined { font-size: 42px !important; line-height: 1; }
+.ep-why-card .ep-rics-lion-card { width: 48px; height: 52px; object-fit: contain; }
 @media (hover: hover) {
-  .ep-why-card:hover { background-color: #18354e !important; transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,13,33,.19); }
-  .ep-why-card:hover h3,.ep-why-card:hover p { color: #fff !important; }
-  .ep-why-card:hover .font-caption-caps { color: #f3d59b !important; }
-  .ep-why-card:hover .border-t { border-color: rgba(255,255,255,.25) !important; }
-  .ep-why-card:hover .w-12 { background-color: rgba(255,255,255,.12) !important; color: #f3d59b !important; }
+  .ep-why-card:hover {
+    background-color: #ffffff !important;
+    border-color: #10233d !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(16,35,61,.12);
+  }
+  .ep-why-card:hover h3 { color: #10233d !important; }
+  .ep-why-card:hover p { color: #44474d !important; }
+  .ep-why-card:hover .font-caption-caps { color: #735b28 !important; }
+  .ep-why-card:hover .border-t { border-color: rgba(16,35,61,.18) !important; }
+  .ep-why-card:hover .w-12 { background-color: #eff4ff !important; color: #10233d !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ep-why-card,.ep-why-card * { transition: none !important; }
