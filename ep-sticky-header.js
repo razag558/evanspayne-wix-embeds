@@ -355,7 +355,7 @@
   /* Embeds (overflow:hidden iframes) forward wheel/touch deltas here. We ease them over a few frames
      for smooth motion, add a short fling after a touch drag, and stand down if the browser scrolls
      the page natively (so it never double-scrolls). */
-  var epSF = { pend: 0, v: 0, fv: 0, raf: 0, last: 0, flung: false, touchish: false, expect: null, native: false };
+  var epSF = { pend: 0, v: 0, fv: 0, raf: 0, last: 0, flung: false, touchish: false, expect: null, native: false, hits: 0, dir: 0 };
   function epScrollForward(dx, dy) {
     var s = epSF;
     if (s.native || (!dx && !dy)) return;
@@ -367,6 +367,7 @@
       s.fv = dt < 80 ? s.fv * 0.6 + inst * 0.4 : inst * 0.5;
       s.touchish = Math.abs(dy) < 50;
       s.pend += dy;
+      s.dir = dy > 0 ? 1 : -1;
     }
     s.last = now; s.flung = false; s.v = 0;
     if (!s.raf) s.raf = window.requestAnimationFrame(epScrollStep);
@@ -375,7 +376,12 @@
     var s = epSF;
     s.raf = 0;
     var y = window.scrollY || window.pageYOffset || 0;
-    if (s.expect !== null && Math.abs(y - s.expect) > 3) { s.native = true; s.pend = 0; s.v = 0; return; }
+    if (s.expect !== null) {
+      var mv = y - s.expect;
+      if (Math.abs(mv) > 3 && mv * s.dir > 0) {
+        if (++s.hits >= 5) { s.native = true; s.pend = 0; s.v = 0; return; }
+      } else s.hits = 0;
+    }
     var step = 0;
     var age = Date.now() - s.last;
     if (Math.abs(s.pend) > 0.5) {
