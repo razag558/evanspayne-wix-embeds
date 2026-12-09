@@ -361,16 +361,18 @@
   }
 
   function epBuildChain(frame) {
+    /* Every ancestor up to the page container keeps a constant offset from the iframe
+       (section padding, sibling sections, ...). Record it once, before we resize anything. */
     var base = Math.round(frame.getBoundingClientRect().height);
     var chain = [];
     var node = frame.parentElement;
     var depth = 0;
-    while (node && depth < 14) {
+    while (node && depth < 24) {
       var id = node.id || '';
-      if (id === 'SITE_CONTAINER' || id === 'SITE_PAGES' || id === 'PAGES_CONTAINER' || id === 'masterPage' || node === document.body) break;
+      if (id === 'SITE_CONTAINER' || id === 'masterPage' || node === document.body) break;
       var h = Math.round(node.getBoundingClientRect().height);
-      if (Math.abs(h - base) > 3) break;
-      chain.push(node);
+      chain.push({ el: node, off: Math.max(0, h - base) });
+      if (id === 'PAGES_CONTAINER') break;
       node = node.parentElement;
       depth++;
     }
@@ -386,13 +388,15 @@
     frame.setAttribute('height', String(rec.h));
     var chain = rec.chain || [];
     for (var i = 0; i < chain.length; i++) {
-      var el = chain[i];
+      var el = chain[i].el;
+      var v = (rec.h + chain[i].off) + 'px';
       var cs = window.getComputedStyle(el);
-      if (cs.display === 'grid' && /px/.test(cs.gridTemplateRows || '')) {
-        el.style.setProperty('grid-template-rows', px, 'important');
+      var rows = String(cs.gridTemplateRows || '').trim();
+      if (cs.display === 'grid' && /^[\d.]+px$/.test(rows)) {
+        el.style.setProperty('grid-template-rows', v, 'important');
       }
-      el.style.setProperty('height', px, 'important');
-      el.style.setProperty('min-height', px, 'important');
+      el.style.setProperty('height', v, 'important');
+      el.style.setProperty('min-height', v, 'important');
       el.style.setProperty('max-height', 'none', 'important');
     }
   }
