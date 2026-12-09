@@ -57,9 +57,9 @@ html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{displa
 .ep-mobile-sub{display:none;padding:0 0 12px 12px}
 .ep-mobile-group.open>.ep-mobile-sub{display:block}
 .ep-mobile-sub a{display:block;font-size:14px;font-weight:500;color:#334155;padding:10px 0;border:0}
-@media(max-width:960px){
-  .ep-nav-links,.ep-consultation{display:none}
-  .ep-mobile-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:40px;padding:8px 14px}
+@media(max-width:960px),(max-device-width:960px){
+  .ep-nav-links,.ep-consultation{display:none!important}
+  .ep-mobile-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;width:44px;height:40px;padding:0}
   .ep-header-wrap{width:100%;max-width:100%;padding:0 16px;margin:0}
   .ep-nav-inner{grid-template-columns:1fr auto;min-height:72px;gap:12px}
   .ep-header-logo img{width:110px;max-width:110px}
@@ -69,10 +69,10 @@ html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{displa
   .ep-mobile-menu>a:not(.ep-mobile-consultation){display:block;font-size:15px;font-weight:500;color:#1a2a3a;padding:16px 0;border-bottom:1px solid #e6eaf0}
   .ep-mobile-consultation{display:flex;align-items:center;justify-content:center;margin-top:22px;background:#000d21;color:#fff!important;min-height:48px;padding:14px 16px;border-radius:3px;border-bottom:0!important;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 }
-@media(max-width:620px){
+@media(max-width:620px),(max-device-width:680px){
   .ep-header-wrap{padding:0 14px}
-  .ep-header-logo img{width:100px;max-width:100px}
-  .ep-nav-inner{min-height:70px}
+  .ep-header-logo img{width:96px;max-width:96px}
+  .ep-nav-inner{min-height:68px}
 }
 </style>
 <div class="ep-fixed-site-header" id="epHeader">
@@ -296,6 +296,11 @@ html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{displa
     if(inIframe()){
       var candidates=[selfW, screenW];
       if(outerW>0) candidates.push(outerW);
+      try{
+        if(window.matchMedia && window.matchMedia('(max-device-width: 960px)').matches){
+          candidates.push(Math.min(screenW, 960));
+        }
+      }catch(e2){}
       return Math.min.apply(null, candidates);
     }
     return selfW;

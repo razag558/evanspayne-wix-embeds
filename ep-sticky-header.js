@@ -76,22 +76,17 @@
     );
   }
 
-  /* Wix often sizes the header HtmlComponent ~1000px+ on mobile and clips it.
-     Force the iframe (and wrappers) to the real viewport so hamburger media/JS work. */
-  function fitHeaderFrameWidth() {
-    var frame = findHeaderFrame();
-    if (!frame) return;
-    var w = Math.round(viewportWidth());
-    if (!(w > 0)) return;
+  function fitEmbedFrame(frame, w) {
+    if (!frame || !(w > 0)) return;
     frame.style.setProperty('width', w + 'px', 'important');
     frame.style.setProperty('max-width', '100%', 'important');
     frame.style.setProperty('left', '0', 'important');
     frame.setAttribute('width', String(w));
     var node = frame.parentElement;
     var depth = 0;
-    while (node && depth < 6) {
+    while (node && depth < 8) {
       var id = node.id || '';
-      if (id === 'SITE_HEADER' || id === 'SITE_CONTAINER') break;
+      if (id === 'SITE_HEADER' || id === 'SITE_CONTAINER' || id === 'SITE_PAGES') break;
       if (node.style) {
         node.style.setProperty('width', w + 'px', 'important');
         node.style.setProperty('max-width', '100%', 'important');
@@ -105,6 +100,19 @@
     try {
       frame.contentWindow.postMessage({ type: 'ep-viewport', width: w }, '*');
     } catch (e) {}
+  }
+
+  /* Wix often sizes HtmlComponents ~1000px+ on mobile and clips them. */
+  function fitHeaderFrameWidth() {
+    var w = Math.round(viewportWidth());
+    if (!(w > 0)) return;
+    /* Only constrain on phone/tablet widths — leave desktop embeds alone. */
+    if (w > 960) return;
+    var frames = document.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      var src = frames[i].getAttribute('src') || '';
+      if (/evanspayne-wix-embeds/i.test(src)) fitEmbedFrame(frames[i], w);
+    }
   }
 
   function sync() {

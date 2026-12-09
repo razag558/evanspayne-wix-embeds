@@ -1,17 +1,22 @@
-<!-- ep-build:mobileHomePad1 -->
+<!-- ep-build:mobileHomeFix2 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:visible!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 #contact{padding:32px 0 22px!important}
 #contact .contact-actions{margin-top:18px!important;margin-bottom:0!important;padding-bottom:0!important}
-.hero{height:680px!important;min-height:680px!important;max-height:680px!important}
+/* Desktop hero height only — do not lock mobile to 680px. */
+@media(min-width:881px){
+  .hero{height:680px!important;min-height:680px!important;max-height:680px!important}
+}
 </style>
 <style id="ep-mobile-home-pad">
-/* Full-bleed Wix HtmlComponent on mobile needs clearer side gutters + stacked CTAs. */
-@media(max-width:880px){
+/* Use max-device-width too: Wix mobile iframes often stay >960px wide. */
+@media(max-width:880px), (max-device-width:900px){
   .wrap{width:calc(100% - 48px)!important;max-width:none!important}
   .ep-header-wrap,.ep-footer-wrap,#client-reviews>.wrap{width:calc(100% - 48px)!important}
-  .hero-content>div,.hero .hero-content>div{max-width:100%}
+  .hero{height:520px!important;min-height:520px!important;max-height:520px!important}
+  .hero .hero-content{align-items:flex-end!important}
+  .hero-content>div,.hero .hero-content>div{max-width:100%;padding-bottom:48px!important}
   .contact{padding:52px 0 40px!important}
   .contact .section-title{font-size:clamp(28px,7.2vw,36px);line-height:1.28;margin:0 0 14px}
   .contact-left .bodycopy,.contact .bodycopy{font-size:16px;line-height:1.7;margin:0}
@@ -19,18 +24,18 @@ html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;ove
   .contact-actions .btn{width:100%!important;max-width:100%!important;min-width:0!important}
   .testimonial{padding:72px 0}
   .client-review-card{padding:24px 22px!important}
-  .intro,.services,.results,.why{padding-left:0;padding-right:0}
   .service-text{padding:28px 22px!important}
 }
-@media(max-width:620px){
+@media(max-width:620px), (max-device-width:680px){
   .wrap{width:calc(100% - 40px)!important}
   .ep-header-wrap,.ep-footer-wrap,#client-reviews>.wrap{width:calc(100% - 40px)!important}
-  .hero{height:auto!important;min-height:560px!important;max-height:none!important}
-  .hero-content>div,.hero .hero-content>div{padding-bottom:72px!important}
-  .hero h1{font-size:clamp(40px,11vw,56px)!important;line-height:1.12!important;margin:0 0 18px!important}
-  .hero-description{font-size:15px!important;line-height:1.65!important;margin-bottom:22px!important}
+  .hero{height:420px!important;min-height:420px!important;max-height:440px!important}
+  .hero .hero-content{align-items:flex-end!important}
+  .hero-content>div,.hero .hero-content>div{padding:0 0 36px!important}
+  .hero h1{font-size:clamp(34px,9.5vw,46px)!important;line-height:1.12!important;margin:0 0 12px!important;max-width:100%!important}
+  .hero-description{font-size:14px!important;line-height:1.55!important;margin-bottom:16px!important;max-width:100%!important}
   .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
-  .hero-actions .btn{width:100%!important;max-width:100%!important}
+  .hero-actions .btn{width:100%!important;max-width:100%!important;min-height:46px}
   .cred-grid{padding:22px 0!important}
   .section-title{font-size:clamp(26px,7vw,34px)!important}
   .contact{padding:44px 0 36px!important}
