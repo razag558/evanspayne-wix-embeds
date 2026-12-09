@@ -15,9 +15,11 @@ button{font:inherit}
 .ep-logo-fallback small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#977e4d;margin-top:4px}
 .ep-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.1vw,18px);flex-wrap:nowrap}
 .ep-nav-links>a,.ep-dd-toggle{font-size:13px;font-weight:600;color:#000d21;white-space:nowrap}
-.ep-nav-links>a:hover,.ep-dd-toggle:hover,.ep-dd.open>.ep-dd-toggle{color:#977e4d}
-.ep-dd{position:relative}
-.ep-dd-toggle{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:8px 0;cursor:pointer}
+.ep-nav-links>a:hover,.ep-dd-link:hover,.ep-dd-toggle:hover,.ep-dd.open>.ep-dd-toggle,.ep-dd.open>.ep-dd-link{color:#977e4d}
+.ep-dd{position:relative;display:inline-flex;align-items:center;gap:2px}
+.ep-dd-link{font-size:13px;font-weight:600;color:#000d21;white-space:nowrap;padding:8px 0}
+.ep-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.ep-dd-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;padding:8px 5px;min-width:22px;cursor:pointer}
 .ep-dd-toggle::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.7;margin-top:1px}
 .ep-dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:280px;padding:10px 0;background:#fff;border:1px solid #e8edf2;border-radius:8px;box-shadow:0 16px 36px rgba(10,25,43,.14);display:none;z-index:80}
 .ep-dd.open>.ep-dd-menu{display:block}
@@ -51,9 +53,11 @@ html.ep-clipped .ep-fixed-site-header,html.ep-clipped .ep-mainnav,html.ep-clippe
 html.ep-clipped .ep-nav-inner{width:100%;max-width:100%}
 html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{display:flex!important;flex-direction:column;gap:0;padding:0 16px 20px;background:#fff;border-top:1px solid #e6eaf0}
 .ep-mobile-group{border-bottom:1px solid #e6eaf0}
-.ep-mobile-group>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border:0;background:transparent;color:#1a2a3a;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
-.ep-mobile-group>button::after{content:"+";font-size:18px;line-height:1;color:#977e4d}
-.ep-mobile-group.open>button::after{content:"–"}
+.ep-mobile-row{display:flex;align-items:stretch;justify-content:space-between}
+html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-weight:500;color:#1a2a3a;padding:16px 0;border:0}
+.ep-mobile-row>button{display:flex;align-items:center;justify-content:center;width:56px;border:0;background:transparent;cursor:pointer;color:#977e4d}
+.ep-mobile-row>button::after{content:"+";font-size:22px;line-height:1;color:#977e4d}
+.ep-mobile-group.open .ep-mobile-row>button::after{content:"–"}
 .ep-mobile-sub{display:none;padding:0 0 12px 12px}
 .ep-mobile-group.open>.ep-mobile-sub{display:block}
 .ep-mobile-sub a{display:block;font-size:14px;font-weight:500;color:#334155;padding:10px 0;border:0}
@@ -89,7 +93,8 @@ html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{displa
         <a href="https://www.evanspayne.com/about-us-html" target="_top">About Us</a>
 
         <div class="ep-dd" data-dd="business-rates">
-          <button type="button" class="ep-dd-toggle" aria-expanded="false" aria-controls="dd-business-rates">Business Rates</button>
+          <a class="ep-dd-link" href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates</a>
+          <button type="button" class="ep-dd-toggle" aria-expanded="false" aria-controls="dd-business-rates" aria-label="Show Business Rates pages"></button>
           <div class="ep-dd-menu" id="dd-business-rates" role="menu">
             <a href="https://www.evanspayne.com/revaluation-html" target="_top" role="menuitem">Business Rates Revaluation 2026</a>
             <a href="https://www.evanspayne.com/business-rates-html" target="_top" role="menuitem">Business Rates Appeal Specialists</a>
@@ -98,7 +103,8 @@ html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{displa
         </div>
 
         <div class="ep-dd" data-dd="lease-advisory">
-          <button type="button" class="ep-dd-toggle" aria-expanded="false" aria-controls="dd-lease-advisory">Lease Advisory</button>
+          <a class="ep-dd-link" href="https://www.evanspayne.com/commercial-lease-advisory-html" target="_top">Lease Advisory</a>
+          <button type="button" class="ep-dd-toggle" aria-expanded="false" aria-controls="dd-lease-advisory" aria-label="Show Lease Advisory pages"></button>
           <div class="ep-dd-menu" id="dd-lease-advisory" role="menu">
             <a href="https://www.evanspayne.com/commercial-lease-advisory-html" target="_top" role="menuitem">Commercial Lease Advisory</a>
             <a href="https://www.evanspayne.com/commercial-property-valuation-html" target="_top" role="menuitem">Commercial Property Valuation in the UK</a>
@@ -119,7 +125,7 @@ html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{displa
       <a href="https://www.evanspayne.com/about-us-html" target="_top">About Us</a>
 
       <div class="ep-mobile-group" data-mobile-group="business-rates">
-        <button type="button" aria-expanded="false">Business Rates</button>
+        <div class="ep-mobile-row"><a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates</a><button type="button" aria-expanded="false" aria-label="Show Business Rates pages"></button></div>
         <div class="ep-mobile-sub">
           <a href="https://www.evanspayne.com/revaluation-html" target="_top">Business Rates Revaluation 2026</a>
           <a href="https://www.evanspayne.com/business-rates-html" target="_top">Business Rates Appeal Specialists</a>
@@ -128,7 +134,7 @@ html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{displa
       </div>
 
       <div class="ep-mobile-group" data-mobile-group="lease-advisory">
-        <button type="button" aria-expanded="false">Lease Advisory</button>
+        <div class="ep-mobile-row"><a href="https://www.evanspayne.com/commercial-lease-advisory-html" target="_top">Lease Advisory</a><button type="button" aria-expanded="false" aria-label="Show Lease Advisory pages"></button></div>
         <div class="ep-mobile-sub">
           <a href="https://www.evanspayne.com/commercial-lease-advisory-html" target="_top">Commercial Lease Advisory</a>
           <a href="https://www.evanspayne.com/commercial-property-valuation-html" target="_top">Commercial Property Valuation in the UK</a>
@@ -263,6 +269,27 @@ html.ep-compact .ep-mobile-menu.open,html.ep-clipped .ep-mobile-menu.open{displa
         }
         reportHeaderHeight();
       });
+      var canHover=false, closeTimer=null;
+      try{ canHover=window.matchMedia('(hover: hover) and (pointer: fine)').matches; }catch(e){}
+      if(canHover){
+        dd.addEventListener('mouseenter', function(){
+          if(closeTimer){ clearTimeout(closeTimer); closeTimer=null; }
+          if(dd.classList.contains('open')) return;
+          closeDesktopDropdowns();
+          dd.classList.add('open');
+          toggle.setAttribute('aria-expanded','true');
+          reportHeaderHeight();
+        });
+        dd.addEventListener('mouseleave', function(){
+          if(closeTimer) clearTimeout(closeTimer);
+          closeTimer=setTimeout(function(){
+            closeTimer=null;
+            dd.classList.remove('open');
+            toggle.setAttribute('aria-expanded','false');
+            reportHeaderHeight();
+          }, 350);
+        });
+      }
     })(dds[i]);
   }
 
