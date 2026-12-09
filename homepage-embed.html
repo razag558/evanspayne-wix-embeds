@@ -37,7 +37,8 @@ html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;ove
   .contact .section-title{font-size:clamp(26px,7.4vw,32px)!important}
   .quote-line{font-size:22px!important;min-height:0!important;line-height:1.4!important}
   .client-review-card{min-height:0!important;padding:22px 18px!important}
-  .quote-controls{margin-top:18px}
+  .client-review-nav,.quote-controls .quote-btn{display:none!important}
+  .client-review-slider{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
 <style id="ep-bleed-fix">
@@ -673,8 +674,10 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
   #client-reviews .client-review-card{flex-basis:calc((100% - 20px)/2);min-height:360px}
 }
 @media(max-width:620px){
-  #client-reviews > .wrap{width:calc(100% - 28px)}
-  #client-reviews .client-review-card{flex-basis:100%;min-height:360px}
+  #client-reviews > .wrap{width:calc(100% - 40px)}
+  #client-reviews .client-review-slider{grid-template-columns:minmax(0,1fr)!important}
+  #client-reviews .client-review-nav{display:none!important}
+  #client-reviews .client-review-card{flex-basis:100%;width:100%;min-height:0;padding:24px 20px}
 }
 </style>
 <style id="ep-testimonial-side-nav">
@@ -687,7 +690,24 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 .client-review-slider .client-review-viewport{min-width:0}
 .client-review-slider .quote-counter{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:880px){.client-review-slider{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px}.client-review-nav{width:44px;height:44px}.client-review-nav span{font-size:26px}}
-@media(max-width:620px){.client-review-slider{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px}.client-review-nav{width:40px;height:40px}}
+/* Mobile: hide side chevrons; swipe / scroll-snap only. */
+@media(max-width:620px){
+  .client-review-slider{grid-template-columns:minmax(0,1fr);gap:0}
+  .client-review-nav{display:none!important}
+  .client-review-viewport{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;
+  }
+  .client-review-card{
+    flex-basis:100%;
+    width:100%;
+    scroll-snap-align:center;
+    scroll-snap-stop:always;
+  }
+}
 </style>
 
 <section aria-labelledby="client-reviews-heading" class="testimonial" id="client-reviews">
