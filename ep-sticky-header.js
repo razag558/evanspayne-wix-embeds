@@ -123,7 +123,25 @@
     header.classList.toggle('ep-header-stuck', (window.scrollY || window.pageYOffset || 0) > 6);
   }
 
-  window.addEventListener('scroll', sync, { passive: true });
+  /* Scrolling must stay cheap: only toggle the shadow class (rAF-throttled).
+     Layout work (sync) runs on resize/load, never per scroll event. */
+  var scrollTick = false;
+  var lastStuck = null;
+  function onScrollLight() {
+    if (scrollTick) return;
+    scrollTick = true;
+    window.requestAnimationFrame(function () {
+      scrollTick = false;
+      var header = document.getElementById('SITE_HEADER');
+      if (!header) return;
+      var stuck = (window.scrollY || window.pageYOffset || 0) > 6;
+      if (stuck !== lastStuck) {
+        lastStuck = stuck;
+        header.classList.toggle('ep-header-stuck', stuck);
+      }
+    });
+  }
+  window.addEventListener('scroll', onScrollLight, { passive: true });
   window.addEventListener('resize', sync);
   window.addEventListener('load', sync);
   document.addEventListener('DOMContentLoaded', sync);
@@ -329,6 +347,12 @@
 
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
     if (data.type === 'ep-wheel') {
+      /* Auto-fitted embeds are full height now: the browser already chains wheel/touch
+         scrolling to the page natively. Forwarding as well would double-scroll and stutter. */
+      var wf = document.querySelectorAll('iframe[data-ep-fit]');
+      for (var wi = 0; wi < wf.length; wi++) {
+        try { if (wf[wi].contentWindow === e.source) return; } catch (err) {}
+      }
       var dy = Number(data.deltaY) || 0;
       var dx = Number(data.deltaX) || 0;
       if (!dy && !dx) return;
@@ -363,15 +387,42 @@
   function epBuildChain(frame) {
     /* Every ancestor up to the page container keeps a constant offset from the iframe
        (section padding, sibling sections, ...). Record it once, before we resize anything. */
-    var base = Math.round(frame.getBoundingClientRect().height);
+    var fr = frame.getBoundingClientRect();
+    var fTop = fr.top + window.pageYOffset;
+    var fBottom = fr.bottom + window.pageYOffset;
+    /* Native content that really sits below the embed (if any) must keep its room;
+       an empty, oversized Wix section must not. */
+    var below = 0;
+    var lowestEl = null;
+    var pages = document.getElementById('PAGES_CONTAINER');
+    if (pages && pages.contains(frame)) {
+      var wrapper = frame.parentElement;
+      while (wrapper && !/^comp-/.test(wrapper.id || '') && wrapper !== pages) wrapper = wrapper.parentElement;
+      var all = pages.getElementsByTagName('*');
+      var lowest = fBottom;
+      for (var k = 0; k < all.length; k++) {
+        var el0 = all[k];
+        if (el0.children.length || (wrapper && wrapper.contains(el0))) continue;
+        var tn = el0.tagName;
+        if (tn === 'SCRIPT' || tn === 'STYLE' || tn === 'LINK' || tn === 'NOSCRIPT' || tn === 'TEMPLATE') continue;
+        var visual = /^(IMG|IFRAME|VIDEO|CANVAS|svg|INPUT|BUTTON|SELECT|TEXTAREA|WIX-IFRAME)$/i.test(tn) || /\S/.test(el0.textContent || '');
+        if (!visual) continue;
+        var r0 = el0.getBoundingClientRect();
+        if (r0.width < 2 || r0.height < 2) continue;
+        var bot = r0.bottom + window.pageYOffset;
+        if (bot > lowest) { lowest = bot; lowestEl = el0; }
+      }
+      below = Math.max(0, Math.round(lowest - fBottom));
+    }
     var chain = [];
     var node = frame.parentElement;
     var depth = 0;
     while (node && depth < 24) {
       var id = node.id || '';
       if (id === 'SITE_CONTAINER' || id === 'masterPage' || node === document.body) break;
-      var h = Math.round(node.getBoundingClientRect().height);
-      chain.push({ el: node, off: Math.max(0, h - base) });
+      var nr = node.getBoundingClientRect();
+      var above = Math.max(0, Math.round(fTop - (nr.top + window.pageYOffset)));
+      chain.push({ el: node, off: above + (lowestEl && node.contains(lowestEl) ? below : 0) });
       if (id === 'PAGES_CONTAINER') break;
       node = node.parentElement;
       depth++;
@@ -386,6 +437,7 @@
     frame.style.setProperty('min-height', px, 'important');
     frame.style.setProperty('max-height', 'none', 'important');
     frame.setAttribute('height', String(rec.h));
+    frame.setAttribute('data-ep-fit', '1');
     var chain = rec.chain || [];
     for (var i = 0; i < chain.length; i++) {
       var el = chain[i].el;
