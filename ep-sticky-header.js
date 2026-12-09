@@ -347,16 +347,23 @@
 
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
     if (data.type === 'ep-wheel') {
-      /* Auto-fitted embeds are full height now: the browser already chains wheel/touch
-         scrolling to the page natively. Forwarding as well would double-scroll and stutter. */
-      var wf = document.querySelectorAll('iframe[data-ep-fit]');
-      for (var wi = 0; wi < wf.length; wi++) {
-        try { if (wf[wi].contentWindow === e.source) return; } catch (err) {}
-      }
+      /* Forward only if the browser did not already scroll the page natively (avoids double scrolling). */
       var dy = Number(data.deltaY) || 0;
       var dx = Number(data.deltaX) || 0;
       if (!dy && !dx) return;
-      try { window.scrollBy(dx, dy); } catch (err) {}
+      var w = window.__epWheel || (window.__epWheel = { self: 0 });
+      var y0 = window.scrollY || window.pageYOffset || 0;
+      var s0 = w.self;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          var y1 = window.scrollY || window.pageYOffset || 0;
+          if (Math.abs((y1 - y0) - (w.self - s0)) > 0.5) return;
+          try {
+            window.scrollBy({ left: dx, top: dy, behavior: 'instant' });
+            w.self += (window.scrollY || window.pageYOffset || 0) - y1;
+          } catch (err) {}
+        });
+      });
       return;
     }
   });
