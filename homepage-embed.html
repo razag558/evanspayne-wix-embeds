@@ -620,82 +620,265 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
 <style id="ep-results-cards">
-.results{padding:125px 0 114px;background:#fff}
+.results{padding:125px 0 114px;background:#f6f8fa}
 .results-heading{margin-bottom:45px}
-.ep-home-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch}
-.ep-home-case{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(16,35,61,.06);display:flex;flex-direction:column;justify-content:space-between;transition:box-shadow .3s ease,transform .3s ease}
-.ep-home-case:hover{box-shadow:0 18px 40px rgba(16,35,61,.12)}
-.ep-home-case-media{position:relative;width:100%;height:224px;overflow:hidden;background:#eff4ff}
-.ep-home-case-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s ease}
-.ep-home-case:hover .ep-home-case-media img{transform:scale(1.05)}
-.ep-home-case-badge{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(10,25,43,.9);color:#fff;backdrop-filter:blur(8px);border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.ep-home-case-badge .material-symbols-outlined{font-size:16px;color:#e5cba6;line-height:1}
-.ep-home-case-body{padding:28px;display:grid;gap:16px}
-.ep-home-case-loc{display:block;color:#ba9359;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.ep-home-case-body h3{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25;letter-spacing:-.03em;color:var(--navy)}
-.ep-home-case-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;background:#f6f8fa;border:1px solid rgba(226,232,240,.7);border-radius:12px}
-.ep-home-case-stats .ep-stat-label{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#607180}
-.ep-home-case-stats .ep-stat-value{display:block;margin-top:2px;font-size:18px;font-weight:700;color:var(--navy);text-decoration:line-through;text-decoration-color:rgba(186,26,26,.45)}
-.ep-home-case-stats .ep-stat-note{display:block;margin-top:2px;font-size:11px;color:#607180}
-.ep-home-case-stats .ep-stat-agreed{border-left:1px solid #e2e8f0;padding-left:12px}
-.ep-home-case-stats .ep-stat-agreed .ep-stat-label{color:#ba9359}
-.ep-home-case-stats .ep-stat-agreed .ep-stat-value{font-size:26px;color:#ba9359;text-decoration:none}
-.ep-home-case-stats .ep-stat-agreed .ep-stat-note{color:#ba9359;font-weight:600}
-.ep-home-case-body p{margin:0;font-size:14px;line-height:1.65;color:#607180}
-.ep-home-case-foot{padding:12px 28px 24px;border-top:1px solid rgba(226,232,240,.7);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
-.ep-home-case-foot .ep-foot-left{display:inline-flex;align-items:center;gap:8px;color:#ba9359;font-weight:700}
-.ep-home-case-foot .ep-foot-dot{width:8px;height:8px;border-radius:50%;background:#ba9359;flex:0 0 auto}
-.ep-home-case-foot .ep-foot-right{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#607180;text-align:right}
+.ep-br-case-slider{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;align-items:stretch}
+.ep-br-case-nav{align-self:center;width:48px;height:48px;border:1px solid rgba(16,35,61,.18);border-radius:999px;background:#fff;color:#10233d;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;box-shadow:0 8px 18px rgba(16,35,61,.08)}
+.ep-br-case-nav:hover,.ep-br-case-nav:focus-visible{background:#10233d;border-color:#10233d;color:#fff;transform:translateY(-1px)}
+.ep-br-case-nav:focus-visible{outline:2px solid #ba9359;outline-offset:3px}
+.ep-br-case-nav:disabled{opacity:.35;cursor:default;transform:none;pointer-events:none}
+.ep-br-case-nav .material-symbols-outlined{font-size:28px;line-height:1}
+.ep-br-case-viewport{min-width:0;overflow:hidden}
+.ep-br-case-track{display:flex;gap:24px;transition:transform .45s ease;will-change:transform}
+.ep-br-case-card{flex:0 0 100%;max-width:100%;min-width:0}
+.ep-case-inner{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(16,35,61,.06);display:flex;flex-direction:column;justify-content:space-between;height:100%;transition:box-shadow .3s ease}
+.ep-case-inner:hover{box-shadow:0 18px 40px rgba(16,35,61,.12)}
+.ep-case-media{position:relative;width:100%;height:224px;overflow:hidden;background:#eff4ff}
+.ep-case-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.ep-case-inner:hover .ep-case-media img{transform:scale(1.05)}
+.ep-case-media .ep-ph{width:100%;height:100%;background:#f6f8fa}
+.ep-case-badge{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(10,25,43,.9);color:#fff;backdrop-filter:blur(8px);border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.ep-case-badge .material-symbols-outlined{font-size:16px;color:#e5cba6;line-height:1}
+.ep-case-body{padding:28px;display:grid;gap:16px}
+.ep-case-body h3{margin:0;font-family:var(--sans);font-size:20px;font-weight:700;color:var(--navy);line-height:1.3}
+.ep-case-sub{padding:16px;background:#f6f8fa;border:1px solid rgba(226,232,240,.7);border-radius:12px;color:#ba9359;font-size:14px;font-weight:700;line-height:1.4}
+.ep-case-body p{margin:0;font-size:14px;line-height:1.65;color:#607180}
+.ep-case-foot{padding:12px 28px 24px;border-top:1px solid rgba(226,232,240,.7);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.ep-case-foot-left{display:inline-flex;align-items:center;gap:8px;color:#ba9359;font-weight:700}
+.ep-case-foot-dot{width:8px;height:8px;border-radius:50%;background:#ba9359}
+.ep-case-foot-right{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#607180}
 .results-bottom{margin-top:40px;display:flex;justify-content:center}
-@media(max-width:980px){.ep-home-cases{grid-template-columns:1fr;max-width:520px;margin:0 auto}.ep-home-case-body h3{font-size:20px}.ep-home-case-stats .ep-stat-agreed .ep-stat-value{font-size:22px}}
-@media(max-width:620px){.results{padding:86px 0}.ep-home-case-media{height:200px}.ep-home-case-body{padding:22px}.ep-home-case-foot{padding:12px 22px 20px;flex-wrap:wrap}}
+@media(min-width:768px){
+  .ep-br-case-slider{grid-template-columns:52px minmax(0,1fr) 52px;gap:18px}
+  .ep-br-case-nav{width:52px;height:52px}
+  .ep-br-case-card{flex-basis:calc((100% - 48px) / 3);max-width:calc((100% - 48px) / 3)}
+}
+@media(max-width:620px){
+  .results{padding:86px 0}
+  .ep-br-case-slider{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px}
+  .ep-br-case-nav{width:40px;height:40px}
+  .ep-br-case-nav .material-symbols-outlined{font-size:24px}
+  .ep-case-media{height:200px}
+  .ep-case-body{padding:22px}
+  .ep-case-foot{padding:12px 22px 20px}
+}
+@media(prefers-reduced-motion:reduce){.ep-br-case-track{transition:none}}
 </style>
 <section class="results" id="case-studies"><div class="wrap"><div class="results-heading"><div><h2 class="section-title">Results from our work.</h2></div></div>
-<div class="ep-home-cases" aria-label="Featured case studies">
-<article class="ep-home-case">
-<div>
-<div class="ep-home-case-media"><img alt="Modern dental practice and commercial healthcare premises in Richmond Surrey" loading="eager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfP904yz_Y879UFbXIqrwxuJAt_girlJnFRtKOfWSv05Sx5tYOE8PpwpPsmL5S5IC5DOlD30nRXv7kbl1MFMvIIYMJQ00tbdB-3CMu1FtcGh1Sz6TtEqSR7XnVdqJf4hEBBuP09fChNOd5Gm5LcswOOK3qHBknWM1aefptZfsKTUIHj8EO735bp15SlsmkT0P0SadL1o0421hk5Riyj1SzTIhTAomQLiHBnghHt-xR"/><div class="ep-home-case-badge"><span class="material-symbols-outlined" aria-hidden="true">medical_services</span><span>Healthcare Sector</span></div></div>
-<div class="ep-home-case-body">
-<div><span class="ep-home-case-loc">Richmond, Surrey</span><h3>Richmond Dental Surgery</h3></div>
-<div class="ep-home-case-stats">
-<div><span class="ep-stat-label">Original RV</span><span class="ep-stat-value">£52,000</span><span class="ep-stat-note">Rateable Value</span></div>
-<div class="ep-stat-agreed"><span class="ep-stat-label">Agreed RV</span><span class="ep-stat-value">£0</span><span class="ep-stat-note">Full List Deletion</span></div>
+<div class="ep-br-case-slider" id="epBrCaseSlider" aria-label="Business rates case studies">
+<button type="button" class="ep-br-case-nav" data-ep-br-prev aria-label="Previous case studies"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+<div class="ep-br-case-viewport"><div class="ep-br-case-track"></div></div>
+<button type="button" class="ep-br-case-nav" data-ep-br-next aria-label="Next case studies"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
 </div>
-<p>The dental practice occupied the ground floor and acquired two upper floors for conversion into additional surgery space. Evans &amp; Payne secured the deletion of the rateable value assessment for the duration of the conversion works.</p>
-</div>
-</div>
-<div class="ep-home-case-foot"><span class="ep-foot-left"><span class="ep-foot-dot" aria-hidden="true"></span>Works Void Relief</span><span class="ep-foot-right">VOA List Deletion</span></div>
-</article>
-<article class="ep-home-case">
-<div>
-<div class="ep-home-case-media"><img alt="Industrial commercial workshop and manufacturing premises in Watford" loading="eager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu0FYSR7_AyZU2fcRz9jhYY-UON_FHLPZ2JcjhXeQKY_WBMbzMk-cG6ZEWANMTmZNN9eD_y1Dc9BV6zn3__VP9zSnUToxWj0-zr3BbpdJHYWxBqoxpw0usgAcjpcO-lhkunC3ED4ZdJr5dHBieQkYjY22rY5Yj7Q4WS3l8jb_pDKszXKzoUjWruzGpJC9uc7woYnFAs1jcy2OahlBTKAwVA8YfHKVHZ1fz6CfMP8s"/><div class="ep-home-case-badge"><span class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</span><span>Industrial Sector</span></div></div>
-<div class="ep-home-case-body">
-<div><span class="ep-home-case-loc">Watford</span><h3>Watford Workshop</h3></div>
-<div class="ep-home-case-stats">
-<div><span class="ep-stat-label">Original RV</span><span class="ep-stat-value">£282,500</span><span class="ep-stat-note">Rateable Value</span></div>
-<div class="ep-stat-agreed"><span class="ep-stat-label">Agreed RV</span><span class="ep-stat-value">£220,000</span><span class="ep-stat-note">Agreed Rateable Value</span></div>
-</div>
-<p>Evans &amp; Payne secured a reduction in the workshop's rateable value from £282,500 to £220,000 following detailed surveyor inspection and technical representation before the Valuation Office Agency.</p>
-</div>
-</div>
-<div class="ep-home-case-foot"><span class="ep-foot-left"><span class="ep-foot-dot" aria-hidden="true"></span>-£62,500 RV Recalibration</span><span class="ep-foot-right">Industrial Tone Audit</span></div>
-</article>
-<article class="ep-home-case">
-<div>
-<div class="ep-home-case-media"><img alt="Modern London commercial office building in Camden" loading="eager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrGOYDfs0e21YcH59bQoWaKGghwujjAPqf9vdGLNFkn0d5CngFeys5rQnEfkFmFSSAEHDcfBNqSjxh6GwFmqr1fpkA7jQsXrpGPLOHIhN52hr7u1ZLnWf58VqBpwksOr80gVKhY3Wegs2TdOe6yqkoGEA-pzWjBXFRSXXRgik__Nx9qKYZZTgisDL6qKCt4Alv37-nexkLTz65MRKIveU1W-ktshrKvkJEwG9ltLk"/><div class="ep-home-case-badge"><span class="material-symbols-outlined" aria-hidden="true">corporate_fare</span><span>Commercial Office Sector</span></div></div>
-<div class="ep-home-case-body">
-<div><span class="ep-home-case-loc">Camden, London</span><h3>Camden Offices</h3></div>
-<div class="ep-home-case-stats">
-<div><span class="ep-stat-label">Original RV</span><span class="ep-stat-value">£2,820,000</span><span class="ep-stat-note">Rateable Value</span></div>
-<div class="ep-stat-agreed"><span class="ep-stat-label">Agreed RV</span><span class="ep-stat-value">£2,350,000</span><span class="ep-stat-note">Agreed Rateable Value</span></div>
-</div>
-<p>Representing the corporate occupiers of major office premises in Camden, Evans &amp; Payne negotiated a substantial reduction from £2,820,000 to £2,350,000, delivering significant recurrent savings.</p>
-</div>
-</div>
-<div class="ep-home-case-foot"><span class="ep-foot-left"><span class="ep-foot-dot" aria-hidden="true"></span>-£470,000 RV Reduction</span><span class="ep-foot-right">Office Tone Review</span></div>
-</article>
-</div>
-<div class="results-bottom"><a class="btn btn-dark" href="https://www.evanspayne.com/case-studies">View published case studies <span aria-hidden="true">↗</span></a></div></div></section>
+<div class="results-bottom"><a class="btn btn-dark" href="https://www.evanspayne.com/case-studies">Review our Case Studies <span aria-hidden="true">→</span></a></div></div></section>
+<script id="ep-br-case-slider-script">
+(function(){
+  var root=document.getElementById('epBrCaseSlider');
+  if(!root) return;
+  var viewport=root.querySelector('.ep-br-case-viewport');
+  var track=root.querySelector('.ep-br-case-track');
+  var prev=root.querySelector('[data-ep-br-prev]');
+  var next=root.querySelector('[data-ep-br-next]');
+  if(!viewport||!track) return;
+
+  var index=0;
+  var cards=[];
+  var cmsBound=false;
+
+  var FEATURED_CASES = [
+    {
+      title: 'Richmond Dental Surgery',
+      subtitle: 'RV Reduction: £52,000 to £0',
+      description: 'Property Type: Surgery - Richmond, Surrey. The dental practice occupied the ground floor and acquired two upper floors for conversion into additional surgery space. Evans & Payne secured the deletion of the rateable value assessment for the duration of the conversion works.',
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCfP904yz_Y879UFbXIqrwxuJAt_girlJnFRtKOfWSv05Sx5tYOE8PpwpPsmL5S5IC5DOlD30nRXv7kbl1MFMvIIYMJQ00tbdB-3CMu1FtcGh1Sz6TtEqSR7XnVdqJf4hEBBuP09fChNOd5Gm5LcswOOK3qHBknWM1aefptZfsKTUIHj8EO735bp15SlsmkT0P0SadL1o0421hk5Riyj1SzTIhTAomQLiHBnghHt-xR'
+    },
+    {
+      title: 'Watford Workshop',
+      subtitle: 'RV Reduction: £282,500 to £220,000',
+      description: 'Property Type: Workshop - Watford. Evans & Payne secured a reduction in the workshop\'s rateable value from £282,500 to £220,000 following detailed surveyor inspection and technical representation before the Valuation Office Agency.',
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBu0FYSR7_AyZU2fcRz9jhYY-UON_FHLPZ2JcjhXeQKY_WBMbzMk-cG6ZEWANMTmZNN9eD_y1Dc9BV6zn3__VP9zSnUToxWj0-zr3BbpdJHYWxBqoxpw0usgAcjpcO-lhkunC3ED4ZdJr5dHBieQkYjY22rY5Yj7Q4WS3l8jb_pDKszXKzoUjWruzGpJC9uc7woYnFAs1jcy2OahlBTKAwVA8YfHKVHZ1fz6CfMP8s'
+    },
+    {
+      title: 'Camden Offices',
+      subtitle: 'RV Reduction: £2,820,000 to £2,350,000',
+      description: 'Property Type: Office - Camden, London. Representing the corporate occupiers of major office premises in Camden, Evans & Payne negotiated a substantial reduction from £2,820,000 to £2,350,000, delivering significant recurrent savings.',
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCrGOYDfs0e21YcH59bQoWaKGghwujjAPqf9vdGLNFkn0d5CngFeys5rQnEfkFmFSSAEHDcfBNqSjxh6GwFmqr1fpkA7jQsXrpGPLOHIhN52hr7u1ZLnWf58VqBpwksOr80gVKhY3Wegs2TdOe6yqkoGEA-pzWjBXFRSXXRgik__Nx9qKYZZTgisDL6qKCt4Alv37-nexkLTz65MRKIveU1W-ktshrKvkJEwG9ltLk'
+    }
+  ];
+
+  function normKey(v){ return String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+  function isFeaturedDuplicate(item){
+    var title=normKey(item && (item.title || item.name));
+    var desc=normKey(item && (item.description || item.body || ''));
+    if(/richmond dental|watford workshop|camden offices/.test(title)) return true;
+    if(/richmond/.test(title) && /dental|surgery/.test(title+desc)) return true;
+    if(/watford/.test(title) && /workshop|industrial/.test(title+desc)) return true;
+    if(/camden/.test(title) && /office/.test(title+desc)) return true;
+    return FEATURED_CASES.some(function(f){ return normKey(f.title)===title; });
+  }
+  function mergeCases(cmsItems){
+    var rest=(Array.isArray(cmsItems)?cmsItems:[]).filter(function(it){ return !isFeaturedDuplicate(it); });
+    return FEATURED_CASES.concat(rest);
+  }
+
+  function esc(v){
+    return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function stripHtml(html){
+    return String(html==null?'':html).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();
+  }
+  function imgUrl(img){
+    if(!img) return '';
+    if(typeof img==='object') img = img.src || img.url || img.fileUrl || '';
+    img = String(img||'');
+    if(!img) return '';
+    var m=img.match(/^wix:image:\/\/v1\/([^\/#]+)/i);
+    if(m) return 'https://images.wixstatic.com/media/'+m[1]+'/v1/fill/w_800,h_500,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/'+m[1];
+    if(/^https?:\/\/static\.wixstatic\.com\/media\//i.test(img)) return img.replace('://static.wixstatic.com/media/','://images.wixstatic.com/media/');
+    if(/^https?:\/\//i.test(img)) return img;
+    if(/^[^\/]+\.(jpg|jpeg|png|webp|gif)/i.test(img)) return 'https://images.wixstatic.com/media/'+img+'/v1/fill/w_800,h_500,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/'+img;
+    return img;
+  }
+  function decodeEntities(v){
+    return String(v==null?'':v).replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&quot;/gi,'"').replace(/&#39;/g,"'").trim();
+  }
+  function normalizeCase(item){
+    if(!item || typeof item!=='object') return item;
+    var title=decodeEntities(item.title || item.name || '');
+    var subtitle=decodeEntities(item.subtitle || item.subTitle || item.Strng_sTxt1 || item.string_sTxt1 || '');
+    var description=item.description || item.body || '';
+    if(!description && (item.wxRchTxt_sTxt0 || item.richtext_sTxt0)) description=stripHtml(item.wxRchTxt_sTxt0 || item.richtext_sTxt0);
+    else description=decodeEntities(description);
+    return Object.assign({}, item, { title:title, subtitle:subtitle, description:description, image:item.image || item.photo || item.cover || '' });
+  }
+  function propertyType(desc){
+    var m=String(desc||'').match(/Property Type:\s*([^\n\-]+)/i);
+    if(!m) return 'Case Study';
+    var t=m[1].trim();
+    if(/office/i.test(t)) return 'Office';
+    if(/surg|dental|health|clinic/i.test(t)) return 'Healthcare';
+    if(/shop|retail/i.test(t)) return 'Retail';
+    if(/indust|workshop|warehouse|factory/i.test(t)) return 'Industrial';
+    if(/car park/i.test(t)) return 'Car Park';
+    return t.split(/[-–]/)[0].trim() || 'Case Study';
+  }
+  function sectorIcon(label){
+    if(/health|surg|dental/i.test(label)) return 'medical_services';
+    if(/indust|workshop|warehouse|factory/i.test(label)) return 'precision_manufacturing';
+    if(/office/i.test(label)) return 'corporate_fare';
+    if(/retail|shop/i.test(label)) return 'storefront';
+    if(/car park/i.test(label)) return 'local_parking';
+    return 'gavel';
+  }
+  function cardHtml(raw, i, total){
+    var item=normalizeCase(raw);
+    var title=item.title || 'Case study';
+    var subtitle=item.subtitle || '';
+    var description=item.description || '';
+    var image=imgUrl(item.image);
+    var sector=propertyType(description);
+    var icon=sectorIcon(sector);
+    var media=image
+      ? '<img alt="'+esc(title)+'" loading="lazy" src="'+esc(image)+'">'
+      : '<div class="ep-ph"></div>';
+    return ''+
+      '<div class="ep-br-case-card" role="group" aria-label="Case study '+(i+1)+' of '+total+'">'+
+        '<div class="ep-case-inner">'+
+          '<div><div class="ep-case-media">'+media+
+            '<div class="ep-case-badge"><span class="material-symbols-outlined" aria-hidden="true">'+icon+'</span><span>'+esc(sector)+'</span></div>'+
+          '</div>'+
+          '<div class="ep-case-body">'+
+            '<h3>'+esc(title)+'</h3>'+
+            (subtitle ? '<div class="ep-case-sub">'+esc(subtitle)+'</div>' : '')+
+            (description ? '<p>'+esc(description)+'</p>' : '')+
+          '</div></div>'+
+          '<div class="ep-case-foot"><span class="ep-case-foot-left"><span class="ep-case-foot-dot" aria-hidden="true"></span>Valuation Tribunal Case</span><span class="ep-case-foot-right">'+(i+1)+' / '+total+'</span></div>'+
+        '</div>'+
+      '</div>';
+  }
+
+  function perView(){ return (window.innerWidth||0)>=768 ? Math.min(3, Math.max(cards.length,1)) : 1; }
+  function maxIndex(){ return Math.max(0, cards.length - perView()); }
+  function cardStep(){
+    var first=cards[0];
+    if(!first) return viewport.clientWidth;
+    var style=window.getComputedStyle(track);
+    var gap=parseFloat(style.columnGap||style.gap)||0;
+    return first.getBoundingClientRect().width + gap;
+  }
+  function render(){
+    cards=[].slice.call(track.children);
+    index=Math.max(0, Math.min(index, maxIndex()));
+    track.style.transform='translate3d(' + (-index * cardStep()) + 'px,0,0)';
+    if(prev) prev.disabled = index<=0 || cards.length<=perView();
+    if(next) next.disabled = index>=maxIndex() || cards.length<=perView();
+  }
+  function go(dir){ index += dir; render(); }
+  function setItems(items, fromCms){
+    var merged=mergeCases(items);
+    if(!merged.length) return false;
+    if(fromCms) cmsBound=true;
+    track.innerHTML=merged.map(function(it,i){ return cardHtml(it,i,merged.length); }).join('');
+    index=0;
+    render();
+    return true;
+  }
+  function unwrapPayload(data){
+    if(!data) return null;
+    if(Array.isArray(data)) return data;
+    if(Array.isArray(data.items)) return data.items;
+    if(data.payload && Array.isArray(data.payload.items)) return data.payload.items;
+    if(data.type==='ep-cms-cases' && Array.isArray(data.items)) return data.items;
+    return null;
+  }
+
+  window.addEventListener('message', function(e){
+    var items=unwrapPayload(e && e.data);
+    if(!items) return;
+    setItems(items, true);
+  });
+  function requestCases(){ try{ parent.postMessage({type:'ep-request-cases'}, '*'); }catch(err){} }
+  if(prev) prev.addEventListener('click', function(){ go(-1); });
+  if(next) next.addEventListener('click', function(){ go(1); });
+  window.addEventListener('resize', function(){ render(); });
+  if(window.ResizeObserver){ new ResizeObserver(function(){ render(); }).observe(viewport); }
+
+  setItems([], false);
+  function fetchCmsCases(){
+    var bases=[];
+    try{
+      var u=new URL(location.href);
+      var sb=u.searchParams.get('siteBase');
+      if(sb) bases.push(String(sb).replace(/\/$/,''));
+    }catch(e){}
+    try{
+      if(document.referrer){
+        var r=new URL(document.referrer);
+        var seg=(r.pathname||'/').split('/').filter(Boolean)[0]||'';
+        bases.push(r.origin+(seg?'/'+seg:''));
+      }
+    }catch(e){}
+    bases.push('https://an6119.wixsite.com/website');
+    bases=bases.filter(function(b,i,a){ return b && a.indexOf(b)===i; });
+    (function nextBase(i){
+      if(i>=bases.length) return;
+      fetch(bases[i]+'/_functions/cases',{credentials:'omit',cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+        .then(function(data){
+          var items=(data&&data.items)||[];
+          if(items.length) setItems(items, true);
+          else nextBase(i+1);
+        })
+        .catch(function(){ nextBase(i+1); });
+    })(0);
+  }
+  requestCases();
+  fetchCmsCases();
+  setTimeout(requestCases, 800);
+  setTimeout(fetchCmsCases, 900);
+  setTimeout(requestCases, 2000);
+})();
+</script>
 <!-- Full-width architectural image (no text overlays; responsive, uncropped) -->
 
 <style id="ep-testimonial-wider">
