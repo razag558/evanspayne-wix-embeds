@@ -322,7 +322,7 @@
       return;
     }
 
-    if (data.type === 'ep-embed-height' && typeof data.height === 'number') {
+    if (data.type === 'ep-embed-height' && data.autofit === 1 && typeof data.height === 'number') {
       fitEmbedToContent(e.source, data.height);
       return;
     }

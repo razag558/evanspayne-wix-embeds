@@ -169,7 +169,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
       if(!h) return;
       if(!force && Math.abs(h-last)<3) return;
       last=h;
-      parent.postMessage({type:'ep-embed-height', height:h, page:document.title||''}, '*');
+      parent.postMessage({type:'ep-embed-height', autofit:1, height:h, page:document.title||''}, '*');
     }catch(e){}
   }
   post(true);
