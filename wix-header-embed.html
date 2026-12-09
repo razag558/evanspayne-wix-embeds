@@ -198,7 +198,7 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
   function reportHeaderHeight(){
     var header=document.getElementById('epHeader');
     var menu=document.getElementById('mobileMenu');
-    var h=BASE_H;
+    var h=BASE_H, overlay=0, dd=null;
     if(menu&&menu.classList.contains('open')){
       h=Math.ceil(Math.max(
         header?header.scrollHeight:0,
@@ -210,11 +210,13 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
       var openDd=document.querySelector('.ep-dd.open .ep-dd-menu');
       if(openDd){
         var rect=openDd.getBoundingClientRect();
-        h=Math.ceil(Math.max(BASE_H, rect.bottom + 16));
+        h=Math.ceil(Math.max(BASE_H, rect.bottom + 24));
+        overlay=1;
+        dd={l:Math.floor(rect.left),r:Math.ceil(rect.right)};
       }
     }
     h=Math.max(BASE_H, Math.min(h, 720));
-    try{ parent.postMessage({type:'ep-header-height', height:h}, '*'); }catch(e){}
+    try{ parent.postMessage({type:'ep-header-height', height:h, overlay:overlay, dd:dd}, '*'); }catch(e){}
   }
 
   document.addEventListener('click', function(e){

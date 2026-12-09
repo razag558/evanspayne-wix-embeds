@@ -331,7 +331,7 @@
     }
 
     if (data.type === 'ep-header-height' && typeof data.height === 'number') {
-      sizeHeaderFrame(data.height);
+      sizeHeaderFrame(data.height, data.overlay === 1, data.dd);
       return;
     }
 
@@ -549,30 +549,39 @@
     }
   }
 
-  function sizeHeaderFrame(height) {
+  function sizeHeaderFrame(height, overlay, dd) {
     var h = Math.ceil(Number(height) || 0);
     if (!isFinite(h) || h < 70) h = HEADER_BASE_H;
     if (h > 720) h = 720;
-    headerMenuOpen = h > HEADER_BASE_H + 24;
+    /* overlay = desktop dropdown: the iframe grows over the page but the header row keeps its height. */
+    var open = h > HEADER_BASE_H + 24;
+    headerMenuOpen = open && !overlay;
     var frame = findHeaderFrame();
     if (!frame) return;
     frame.style.setProperty('height', h + 'px', 'important');
     frame.style.setProperty('min-height', (headerMenuOpen ? h : HEADER_BASE_H) + 'px', 'important');
     frame.setAttribute('height', String(h));
+    if (open && overlay && dd) {
+      var w = Math.round(frame.getBoundingClientRect().width) || viewportWidth();
+      var l = Math.max(0, Math.floor(Number(dd.l) || 0) - 24);
+      var r = Math.min(w, Math.ceil(Number(dd.r) || 0) + 24);
+      var B = HEADER_BASE_H + 'px';
+      frame.style.setProperty('clip-path', 'polygon(0px 0px,' + w + 'px 0px,' + w + 'px ' + B + ',' + r + 'px ' + B + ',' + r + 'px ' + h + 'px,' + l + 'px ' + h + 'px,' + l + 'px ' + B + ',0px ' + B + ')', 'important');
+    } else {
+      frame.style.removeProperty('clip-path');
+    }
+    var keep = open && overlay ? HEADER_BASE_H : Math.max(h, HEADER_BASE_H);
     var node = frame.parentElement;
     var depth = 0;
     while (node && depth < 8) {
       var id = node.id || '';
       if (node.style) {
-        node.style.setProperty('height', Math.max(h, HEADER_BASE_H) + 'px', 'important');
+        node.style.setProperty('height', keep + 'px', 'important');
         node.style.setProperty('min-height', (headerMenuOpen ? h : HEADER_BASE_H) + 'px', 'important');
         node.style.setProperty('overflow', 'visible', 'important');
-        node.style.setProperty('z-index', headerMenuOpen ? '10001' : '', 'important');
+        node.style.setProperty('z-index', open ? '10001' : '', 'important');
       }
       if (id === 'SITE_HEADER' || id === 'SITE_CONTAINER') break;
-      if (/^comp-/i.test(id)) {
-        /* Keep walking one more level for Wix mesh wrappers above the HtmlComponent. */
-      }
       node = node.parentElement;
       depth++;
     }
