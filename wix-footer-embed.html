@@ -128,23 +128,6 @@ a{color:inherit;text-decoration:none;cursor:pointer}
     navigateTop(href);
   }, true);
 
-  function reportFooterHeight(){
-    var el=document.getElementById('epFooter')||document.body;
-    var h=Math.ceil(Math.max(
-      el?el.scrollHeight:0,
-      document.documentElement.scrollHeight||0,
-      document.body.scrollHeight||0,
-      360
-    ));
-    h=Math.max(320, Math.min(h+8, 1600));
-    try{ parent.postMessage({type:'ep-footer-height', height:h}, '*'); }catch(e){}
-  }
-  reportFooterHeight();
-  window.addEventListener('resize', reportFooterHeight);
-  window.addEventListener('load', reportFooterHeight);
-  setTimeout(reportFooterHeight, 200);
-  setTimeout(reportFooterHeight, 800);
-  setInterval(reportFooterHeight, 2000);
 })();
 </script>
 <script id="ep-autofit-report">
