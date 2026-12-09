@@ -1,10 +1,44 @@
-<!-- ep-build:contactPad1 -->
+<!-- ep-build:mobileHomePad1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:visible!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 #contact{padding:32px 0 22px!important}
 #contact .contact-actions{margin-top:18px!important;margin-bottom:0!important;padding-bottom:0!important}
 .hero{height:680px!important;min-height:680px!important;max-height:680px!important}
+</style>
+<style id="ep-mobile-home-pad">
+/* Full-bleed Wix HtmlComponent on mobile needs clearer side gutters + stacked CTAs. */
+@media(max-width:880px){
+  .wrap{width:calc(100% - 48px)!important;max-width:none!important}
+  .ep-header-wrap,.ep-footer-wrap,#client-reviews>.wrap{width:calc(100% - 48px)!important}
+  .hero-content>div,.hero .hero-content>div{max-width:100%}
+  .contact{padding:52px 0 40px!important}
+  .contact .section-title{font-size:clamp(28px,7.2vw,36px);line-height:1.28;margin:0 0 14px}
+  .contact-left .bodycopy,.contact .bodycopy{font-size:16px;line-height:1.7;margin:0}
+  .contact-actions{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:22px!important}
+  .contact-actions .btn{width:100%!important;max-width:100%!important;min-width:0!important}
+  .testimonial{padding:72px 0}
+  .client-review-card{padding:24px 22px!important}
+  .intro,.services,.results,.why{padding-left:0;padding-right:0}
+  .service-text{padding:28px 22px!important}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 40px)!important}
+  .ep-header-wrap,.ep-footer-wrap,#client-reviews>.wrap{width:calc(100% - 40px)!important}
+  .hero{height:auto!important;min-height:560px!important;max-height:none!important}
+  .hero-content>div,.hero .hero-content>div{padding-bottom:72px!important}
+  .hero h1{font-size:clamp(40px,11vw,56px)!important;line-height:1.12!important;margin:0 0 18px!important}
+  .hero-description{font-size:15px!important;line-height:1.65!important;margin-bottom:22px!important}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
+  .hero-actions .btn{width:100%!important;max-width:100%!important}
+  .cred-grid{padding:22px 0!important}
+  .section-title{font-size:clamp(26px,7vw,34px)!important}
+  .contact{padding:44px 0 36px!important}
+  .contact .section-title{font-size:clamp(26px,7.4vw,32px)!important}
+  .quote-line{font-size:22px!important;min-height:0!important;line-height:1.4!important}
+  .client-review-card{min-height:0!important;padding:22px 18px!important}
+  .quote-controls{margin-top:18px}
+}
 </style>
 <style id="ep-bleed-fix">
 html,body{margin:0!important;padding:0!important;overflow-x:hidden;overflow-y:visible;height:auto!important}
