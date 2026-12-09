@@ -1,9 +1,9 @@
 <!-- EP FOOTER — paste via Enter Code. Links use target=_top for Wix iframe. -->
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;min-height:100%;height:100%;background:#000d21!important;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+html,body{margin:0;padding:0;width:100%;min-height:0;height:auto;background:#000d21!important;font-family:Arial,Helvetica,sans-serif;overflow:visible}
 a{color:inherit;text-decoration:none;cursor:pointer}
-.site-footer-ref{background:#000d21;color:#fff;padding:48px 0 20px;width:100%;min-height:100%}
+.site-footer-ref{background:#000d21;color:#fff;padding:48px 0 20px;width:100%;min-height:0}
 .site-footer-wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
 .site-footer-grid{display:grid;grid-template-columns:1.13fr 1fr 1.13fr .83fr;gap:40px;align-items:start}
 .site-footer-logo-link{display:inline-block}
@@ -20,16 +20,22 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .site-footer-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:20px;color:#f3f6f9;font-size:12px}
 .site-footer-bottom-links{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
 .site-footer-bottom-links a{color:#f3f6f9;font-size:12px}
-@media(max-width:960px){
-  .site-footer-wrap{width:calc(100% - 40px)}
+@media(max-width:960px),(max-device-width:960px){
+  .site-footer-wrap{width:calc(100% - 40px);max-width:none}
   .site-footer-grid{grid-template-columns:1fr 1fr;gap:28px}
-  .site-footer-bottom{flex-direction:column}
-  .site-footer-bottom-links{justify-content:flex-start}
+  .site-footer-bottom{flex-direction:column;gap:14px;margin-top:40px}
+  .site-footer-bottom-links{justify-content:flex-start;gap:18px}
 }
-@media(max-width:620px){
-  .site-footer-ref{padding:48px 0 24px}
-  .site-footer-grid{grid-template-columns:1fr;gap:32px}
-  .site-footer-logo{width:140px}
+@media(max-width:620px),(max-device-width:680px){
+  .site-footer-ref{padding:40px 0 28px}
+  .site-footer-wrap{width:calc(100% - 36px)}
+  .site-footer-grid{grid-template-columns:1fr;gap:28px}
+  .site-footer-logo{width:132px}
+  .site-footer-brand-copy{max-width:100%;margin-top:18px;font-size:14px}
+  .site-footer-col h3{margin:0 0 14px}
+  .site-footer-col ul{gap:12px}
+  .site-footer-bottom{margin-top:32px;padding-top:18px;font-size:11px}
+  .site-footer-bottom-links a{font-size:11px}
 }
 </style>
 <footer class="site-footer-ref" id="epFooter">
@@ -121,5 +127,23 @@ a{color:inherit;text-decoration:none;cursor:pointer}
     e.preventDefault();
     navigateTop(href);
   }, true);
+
+  function reportFooterHeight(){
+    var el=document.getElementById('epFooter')||document.body;
+    var h=Math.ceil(Math.max(
+      el?el.scrollHeight:0,
+      document.documentElement.scrollHeight||0,
+      document.body.scrollHeight||0,
+      360
+    ));
+    h=Math.max(320, Math.min(h+8, 1600));
+    try{ parent.postMessage({type:'ep-footer-height', height:h}, '*'); }catch(e){}
+  }
+  reportFooterHeight();
+  window.addEventListener('resize', reportFooterHeight);
+  window.addEventListener('load', reportFooterHeight);
+  setTimeout(reportFooterHeight, 200);
+  setTimeout(reportFooterHeight, 800);
+  setInterval(reportFooterHeight, 2000);
 })();
 </script>

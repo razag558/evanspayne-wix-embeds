@@ -317,6 +317,11 @@
       return;
     }
 
+    if (data.type === 'ep-footer-height' && typeof data.height === 'number') {
+      sizeFooterFrame(data.height);
+      return;
+    }
+
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
     if (data.type === 'ep-wheel') {
       var dy = Number(data.deltaY) || 0;
@@ -326,6 +331,43 @@
       return;
     }
   });
+
+  function findFooterFrame() {
+    var frames = document.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      if (/wix-footer-embed\.html/i.test(frames[i].getAttribute('src') || '')) return frames[i];
+    }
+    return null;
+  }
+
+  function sizeFooterFrame(height) {
+    var h = Math.ceil(Number(height) || 0);
+    if (!isFinite(h) || h < 280) return;
+    if (h > 1600) h = 1600;
+    var frame = findFooterFrame();
+    if (!frame) return;
+    frame.style.setProperty('height', h + 'px', 'important');
+    frame.style.setProperty('min-height', h + 'px', 'important');
+    frame.setAttribute('height', String(h));
+    var node = frame.parentElement;
+    var depth = 0;
+    while (node && depth < 8) {
+      var id = node.id || '';
+      if (node.style) {
+        node.style.setProperty('height', h + 'px', 'important');
+        node.style.setProperty('min-height', h + 'px', 'important');
+        node.style.setProperty('overflow', 'visible', 'important');
+      }
+      if (id === 'SITE_FOOTER') {
+        node.style.setProperty('height', h + 'px', 'important');
+        node.style.setProperty('min-height', h + 'px', 'important');
+        break;
+      }
+      if (id === 'SITE_CONTAINER') break;
+      node = node.parentElement;
+      depth++;
+    }
+  }
 
   function sizeHeaderFrame(height) {
     var h = Math.ceil(Number(height) || 0);
