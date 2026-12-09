@@ -322,6 +322,11 @@
       return;
     }
 
+    if (data.type === 'ep-embed-height' && typeof data.height === 'number') {
+      fitEmbedToContent(e.source, data.height);
+      return;
+    }
+
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
     if (data.type === 'ep-wheel') {
       var dy = Number(data.deltaY) || 0;
@@ -331,6 +336,90 @@
       return;
     }
   });
+
+  /* ---------- Auto-fit: size every page/footer HTML embed to its real content ----------
+     Embeds post {type:'ep-embed-height', height}. We find the iframe that sent it, then set the
+     height on the iframe and on every Wix wrapper that exactly wraps it (grid rows or height),
+     so the page flows straight into the footer with no clipping and no dead space. */
+  var EP_FIT_MIN = 120;
+  var EP_FIT_MAX = 30000;
+  var fitFrames = [];
+
+  function epFindFrameBySource(src) {
+    var frames = document.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      try { if (frames[i].contentWindow === src) return frames[i]; } catch (err) {}
+    }
+    return null;
+  }
+
+  function epFitRecord(frame) {
+    for (var i = 0; i < fitFrames.length; i++) if (fitFrames[i].frame === frame) return fitFrames[i];
+    var rec = { frame: frame, chain: null, h: 0 };
+    fitFrames.push(rec);
+    return rec;
+  }
+
+  function epBuildChain(frame) {
+    var base = Math.round(frame.getBoundingClientRect().height);
+    var chain = [];
+    var node = frame.parentElement;
+    var depth = 0;
+    while (node && depth < 14) {
+      var id = node.id || '';
+      if (id === 'SITE_CONTAINER' || id === 'SITE_PAGES' || id === 'PAGES_CONTAINER' || id === 'masterPage' || node === document.body) break;
+      var h = Math.round(node.getBoundingClientRect().height);
+      if (Math.abs(h - base) > 3) break;
+      chain.push(node);
+      node = node.parentElement;
+      depth++;
+    }
+    return chain;
+  }
+
+  function epApplyFit(rec) {
+    var px = rec.h + 'px';
+    var frame = rec.frame;
+    frame.style.setProperty('height', px, 'important');
+    frame.style.setProperty('min-height', px, 'important');
+    frame.style.setProperty('max-height', 'none', 'important');
+    frame.setAttribute('height', String(rec.h));
+    var chain = rec.chain || [];
+    for (var i = 0; i < chain.length; i++) {
+      var el = chain[i];
+      var cs = window.getComputedStyle(el);
+      if (cs.display === 'grid' && /px/.test(cs.gridTemplateRows || '')) {
+        el.style.setProperty('grid-template-rows', px, 'important');
+      }
+      el.style.setProperty('height', px, 'important');
+      el.style.setProperty('min-height', px, 'important');
+      el.style.setProperty('max-height', 'none', 'important');
+    }
+  }
+
+  function fitEmbedToContent(src, height) {
+    var frame = epFindFrameBySource(src);
+    if (!frame) return;
+    /* Header has its own sizing (menu open/closed); never auto-fit it here. */
+    if (/wix-header-embed\.html/i.test(frame.getAttribute('src') || '')) return;
+    var h = Math.ceil(Number(height) || 0);
+    if (!isFinite(h) || h < EP_FIT_MIN) return;
+    if (h > EP_FIT_MAX) h = EP_FIT_MAX;
+    var rec = epFitRecord(frame);
+    if (!rec.chain) rec.chain = epBuildChain(frame);
+    if (Math.abs(h - rec.h) < 4) return;
+    rec.h = h;
+    epApplyFit(rec);
+  }
+
+  /* Wix can re-render and reset inline styles; keep the fitted sizes applied. */
+  setInterval(function () {
+    for (var i = 0; i < fitFrames.length; i++) {
+      var rec = fitFrames[i];
+      if (!rec.h || !document.contains(rec.frame)) continue;
+      if (Math.abs(Math.round(rec.frame.getBoundingClientRect().height) - rec.h) > 3) epApplyFit(rec);
+    }
+  }, 1000);
 
   function findFooterFrame() {
     var frames = document.querySelectorAll('iframe');

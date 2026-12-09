@@ -147,22 +147,42 @@ footer{background:var(--deep);color:#f3f5f8;padding:70px 0 32px}.foot-grid{displ
   }, true);
 })();
 </script>
-<script id="ep-embed-height">
+<script id="ep-autofit-report">
 (function(){
-  function postH(){
+  var last=0;
+  function contentHeight(){
+    var max=0, nodes=document.body?document.body.children:[];
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i], tag=el.tagName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='LINK'||tag==='NOSCRIPT'||tag==='TEMPLATE') continue;
+      var cs=getComputedStyle(el);
+      if(cs.display==='none'||cs.position==='fixed') continue;
+      var r=el.getBoundingClientRect();
+      var bottom=r.bottom+(window.pageYOffset||0)+(parseFloat(cs.marginBottom)||0);
+      if(bottom>max) max=bottom;
+    }
+    return Math.ceil(max);
+  }
+  function post(force){
     try{
-      var h=Math.ceil(Math.max(
-        document.documentElement.scrollHeight||0,
-        document.body.scrollHeight||0,
-        (document.querySelector('main')||{}).scrollHeight||0
-      ));
+      var h=contentHeight();
+      if(!h) return;
+      if(!force && Math.abs(h-last)<3) return;
+      last=h;
       parent.postMessage({type:'ep-embed-height', height:h, page:document.title||''}, '*');
     }catch(e){}
   }
-  postH();
-  window.addEventListener('load', postH);
-  setTimeout(postH, 300);
-  setTimeout(postH, 1200);
-  setTimeout(postH, 2500);
+  post(true);
+  window.addEventListener('load', function(){ post(true); });
+  window.addEventListener('resize', function(){ post(false); });
+  [150,500,1200,2500,5000].forEach(function(t){ setTimeout(function(){ post(false); }, t); });
+  setInterval(function(){ post(false); }, 900);
+  try{
+    if(window.ResizeObserver){
+      var ro=new ResizeObserver(function(){ post(false); });
+      ro.observe(document.body);
+    }
+  }catch(e){}
+  document.addEventListener('load', function(ev){ if(ev.target&&ev.target.tagName==='IMG') post(false); }, true);
 })();
 </script>
