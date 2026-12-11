@@ -1,4 +1,4 @@
-<!-- ep-build:revalAutofit2 -->
+<!-- ep-build:revalAutofit3 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -782,6 +782,7 @@ main.w-full{padding-top:131px}
         }
       })();
     </script>
+<div id="ep-content-end" aria-hidden="true" style="height:0;width:0;margin:0;padding:0;overflow:hidden;pointer-events:none"></div>
 </main>
 <!-- FOOTER (Exact Match with Homepage & Cleaned Links, Copyright © 2027 Evans & Payne LLP) -->
 
@@ -880,29 +881,34 @@ main.w-full{padding-top:131px}
 (function(){
   var last=0;
   function contentHeight(){
-    var max=0, nodes=document.body?document.body.children:[];
+    var y=(window.pageYOffset||0);
+    /* Prefer a sentinel at the real end of content. Measuring main/body/scrollHeight
+       inside an oversized Wix iframe falsely locks autofit to the iframe height. */
+    var end=document.getElementById('ep-content-end');
+    if(end){
+      var er=end.getBoundingClientRect();
+      var eh=Math.ceil(er.top+y+12);
+      if(eh>120) return eh;
+    }
+    var max=0;
+    var root=document.querySelector('main')||document.body;
+    var nodes=root?root.children:[];
     for(var i=0;i<nodes.length;i++){
-      var el=nodes[i], tag=el.tagName;
+      var el=nodes[i];
+      if(el.id==='ep-content-end') continue;
+      var tag=el.tagName;
       if(tag==='SCRIPT'||tag==='STYLE'||tag==='LINK'||tag==='NOSCRIPT'||tag==='TEMPLATE') continue;
       var cs=getComputedStyle(el);
       if(cs.display==='none'||cs.position==='fixed') continue;
       var r=el.getBoundingClientRect();
-      var bottom=r.bottom+(window.pageYOffset||0)+(parseFloat(cs.marginBottom)||0);
+      var bottom=r.bottom+y+(parseFloat(cs.marginBottom)||0);
       if(bottom>max) max=bottom;
     }
     var faq=document.getElementById('faq-accordion');
     if(faq){
       var fr=faq.getBoundingClientRect();
-      var fBottom=fr.bottom+(window.pageYOffset||0)+24;
+      var fBottom=fr.bottom+y+24;
       if(fBottom>max) max=fBottom;
-    }
-    /* Do not use document/body scrollHeight: inside a tall Wix iframe it equals the
-       iframe viewport and locks autofit at the wrong (oversized) height. */
-    var main=document.querySelector('main');
-    if(main){
-      var mr=main.getBoundingClientRect();
-      var mBottom=mr.bottom+(window.pageYOffset||0)+(parseFloat(getComputedStyle(main).marginBottom)||0);
-      if(mBottom>max) max=mBottom;
     }
     return Math.ceil(max);
   }
