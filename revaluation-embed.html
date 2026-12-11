@@ -1,6 +1,6 @@
-<!-- ep-build:revalFactorsLine1 -->
+<!-- ep-build:revalScrollFix1 -->
 <style id="ep-scroll-fix">
-html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
+html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:none!important;overscroll-behavior:none!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 main.w-full,main,main.min-h-\[calc\(100vh-28rem\)\]{min-height:0!important;height:auto!important}
 </style>
@@ -13,11 +13,12 @@ main.w-full,main{padding-top:0!important;margin-top:0!important;min-height:0!imp
 (function(){
   function forwardWheel(e){
     try{
+      if(e.cancelable) e.preventDefault();
       parent.postMessage({type:'ep-wheel',deltaY:e.deltaY||0,deltaX:e.deltaX||0},'*');
     }catch(err){}
   }
-  window.addEventListener('wheel',forwardWheel,{passive:true,capture:true});
-  document.addEventListener('wheel',forwardWheel,{passive:true,capture:true});
+  window.addEventListener('wheel',forwardWheel,{passive:false,capture:true});
+  document.addEventListener('wheel',forwardWheel,{passive:false,capture:true});
   var lastY=null;
   function onTouchStart(e){
     if(!e.touches||!e.touches.length) return;
@@ -29,12 +30,15 @@ main.w-full,main{padding-top:0!important;margin-top:0!important;min-height:0!imp
     var dy=lastY-y;
     lastY=y;
     if(!dy) return;
-    try{ parent.postMessage({type:'ep-wheel',deltaY:dy,deltaX:0},'*'); }catch(err){}
+    try{
+      if(e.cancelable) e.preventDefault();
+      parent.postMessage({type:'ep-wheel',deltaY:dy,deltaX:0},'*');
+    }catch(err){}
   }
   window.addEventListener('touchstart',onTouchStart,{passive:true,capture:true});
-  window.addEventListener('touchmove',onTouchMove,{passive:true,capture:true});
+  window.addEventListener('touchmove',onTouchMove,{passive:false,capture:true});
   document.addEventListener('touchstart',onTouchStart,{passive:true,capture:true});
-  document.addEventListener('touchmove',onTouchMove,{passive:true,capture:true});
+  document.addEventListener('touchmove',onTouchMove,{passive:false,capture:true});
 })();
 </script>
 <title>Business Rates Revaluation 2026 | Evans &amp; Payne LLP</title>

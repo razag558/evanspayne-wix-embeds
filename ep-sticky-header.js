@@ -348,61 +348,12 @@
 
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
     if(data.type==='ep-scroll-to'&&typeof data.y==='number'){var _fs=document.querySelectorAll('iframe'),_f=null;for(var _i=0;_i<_fs.length;_i++){try{if(_fs[_i].contentWindow===e.source){_f=_fs[_i];break}}catch(_e){}}if(!_f)return;var _r=_f.getBoundingClientRect(),_o=typeof data.offset==='number'?data.offset:90,_t=(window.scrollY||window.pageYOffset||0)+_r.top+Number(data.y)-_o-8;try{window.scrollTo({top:Math.max(0,_t),behavior:'smooth'})}catch(_e2){window.scrollTo(0,Math.max(0,_t))}return;}
-if (data.type === 'ep-wheel') {
-      epScrollForward(Number(data.deltaX) || 0, Number(data.deltaY) || 0);
+    if (data.type === 'ep-wheel') {
+      var dx = Number(data.deltaX) || 0, dy = Number(data.deltaY) || 0;
+      if (dx || dy) { try { window.scrollBy(dx, dy); } catch (err) {} }
       return;
     }
   });
-
-  /* Embeds (overflow:hidden iframes) forward wheel/touch deltas here. We ease them over a few frames
-     for smooth motion, add a short fling after a touch drag, and stand down if the browser scrolls
-     the page natively (so it never double-scrolls). */
-  var epSF = { pend: 0, v: 0, fv: 0, raf: 0, last: 0, flung: false, touchish: false, expect: null, native: false, hits: 0, dir: 0 };
-  function epScrollForward(dx, dy) {
-    var s = epSF;
-    if (s.native || (!dx && !dy)) return;
-    var now = Date.now();
-    var dt = now - s.last;
-    if (dx) { try { window.scrollBy({ left: dx, top: 0, behavior: 'instant' }); } catch (err) {} }
-    if (dy) {
-      var inst = dt > 0 && dt < 80 ? (dy / dt) * 16 : dy;
-      s.fv = dt < 80 ? s.fv * 0.6 + inst * 0.4 : inst * 0.5;
-      s.touchish = Math.abs(dy) < 50;
-      s.pend += dy;
-      s.dir = dy > 0 ? 1 : -1;
-    }
-    s.last = now; s.flung = false; s.v = 0;
-    if (!s.raf) s.raf = window.requestAnimationFrame(epScrollStep);
-  }
-  function epScrollStep() {
-    var s = epSF;
-    s.raf = 0;
-    var y = window.scrollY || window.pageYOffset || 0;
-    if (s.expect !== null) {
-      var mv = y - s.expect;
-      if (Math.abs(mv) > 3 && mv * s.dir > 0) {
-        if (++s.hits >= 5) { s.native = true; s.pend = 0; s.v = 0; return; }
-      } else s.hits = 0;
-    }
-    var step = 0;
-    var age = Date.now() - s.last;
-    if (Math.abs(s.pend) > 0.5) {
-      step = s.pend * 0.5;
-      s.pend -= step;
-    } else if (!s.flung && s.touchish && age > 30 && age < 160 && Math.abs(s.fv) > 6) {
-      s.flung = true;
-      s.v = Math.max(-60, Math.min(60, s.fv));
-    }
-    if (!step && s.flung) {
-      s.v *= 0.94;
-      if (Math.abs(s.v) < 0.5) { s.flung = false; s.v = 0; }
-      else step = s.v;
-    }
-    if (!step) { s.pend = 0; s.expect = null; return; }
-    try { window.scrollBy({ left: 0, top: step, behavior: 'instant' }); } catch (err) {}
-    s.expect = window.scrollY || window.pageYOffset || 0;
-    s.raf = window.requestAnimationFrame(epScrollStep);
-  }
 
   /* ---------- Auto-fit: size every page/footer HTML embed to its real content ----------
      Embeds post {type:'ep-embed-height', height}. We find the iframe that sent it, then set the
