@@ -244,11 +244,9 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
     if(!a) return;
     if(a.hasAttribute('data-ep-contact')) return;
     var href=a.getAttribute('href')||'';
-    if(/^tel:/i.test(href)){
-      e.preventDefault();
-      navigateTop(href);
-      return;
-    }
+    /* tel:/mailto: must stay native — Wix iframes block top navigation, and
+       the parent ep-navigate handler previously ignored non-http(s) URLs. */
+    if(/^(tel:|mailto:)/i.test(href)) return;
     var mapped=mapHref(href)||href;
     if(mapped!==href) a.setAttribute('href', mapped);
     if(!/^https?:\/\//i.test(mapped)) return;

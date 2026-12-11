@@ -301,7 +301,8 @@
 
     if (data.type === 'ep-navigate') {
       var href = data.href;
-      if (typeof href !== 'string' || !/^https?:\/\//i.test(href)) return;
+      if (typeof href !== 'string') return;
+      if (!/^(https?:\/\/|tel:|mailto:)/i.test(href)) return;
       try { window.location.assign(href); } catch (err) {}
       return;
     }
