@@ -1,4 +1,4 @@
-<!-- ep-build:revalScrollFaqs1 -->
+<!-- ep-build:revalContactPage1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -649,7 +649,7 @@ main.w-full{padding-top:131px}
 
 
 <div class="flex flex-wrap items-center gap-4 pt-4">
-<a class="inline-flex items-center gap-2 bg-secondary text-on-secondary px-8 py-3.5 rounded text-label-md font-label-md tracking-wider uppercase hover:bg-on-secondary-container transition-colors shadow font-bold" href="https://www.evanspayne.com/contact-us" rel="noopener noreferrer" target="_blank" data-ep-contact="1">
+<a class="inline-flex items-center gap-2 bg-secondary text-on-secondary px-8 py-3.5 rounded text-label-md font-label-md tracking-wider uppercase hover:bg-on-secondary-container transition-colors shadow font-bold" href="https://www.evanspayne.com/contact-us-html" target="_top" rel="noopener">
 <span>Contact us</span>
 <span class="material-symbols-outlined text-[18px]">east</span>
 </a>
@@ -793,10 +793,8 @@ main.w-full{padding-top:131px}
     try{ parent.postMessage({type:'ep-open-contact'}, '*'); }catch(e){}
   }
   document.addEventListener('click', function(e){
-    var a=e.target&&e.target.closest?e.target.closest('a[data-ep-contact],a[href*="contact-us"],a[href*="contact_us"]'):null;
+    var a=e.target&&e.target.closest?e.target.closest('a[data-ep-contact]'):null;
     if(!a) return;
-    var href=(a.getAttribute('href')||'');
-    if(/tel:/i.test(href)) return;
     e.preventDefault();
     e.stopPropagation();
     openContact();
