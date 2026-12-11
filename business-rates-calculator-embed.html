@@ -1,4 +1,4 @@
-<!-- ep-build:calcFinal1 -->
+<!-- ep-build:calcLive1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -165,9 +165,10 @@ f.addEventListener('submit',e=>{e.preventDefault();if(el('postcode').value.trim(
 loc.addEventListener('change',()=>{use.value='other';refresh();lookupLink()});rv.addEventListener('input',refresh);use.addEventListener('change',refresh);sbr.addEventListener('change',refresh);ssbr.addEventListener('change',refresh);council.addEventListener('change',refresh);
 el('reset').addEventListener('click',()=>{lookupToken++;HTMLFormElement.prototype.reset.call(f);loc.value='';rv.value='';el('postcode').value='';use.value='other';sbr.checked=false;ssbr.checked=false;council.value='belfast';el('extras').open=false;el('lookup-status').hidden=true;el('lookup-fallback').hidden=true;el('property-results').hidden=true;el('find-property').disabled=false;properties=[];refresh()});
 el('copy-result').addEventListener('click',async()=>{if(!latest)return;const msg=`Evans & Payne 2026–27 business rates estimate\n${latest.desc}${el('postcode').value ? ' · '+el('postcode').value : ''}\nRateable value / NAV: ${gbp(latest.val)}\nMultiplier: ${(latest.multiplier*100).toFixed(4)}p\nAnnual estimate: ${prec(latest.amount)}\nMonthly average: ${prec(latest.monthly)}\nIllustrative only; confirm with the billing authority.`;try{await navigator.clipboard.writeText(msg);el('copy-result').textContent='Copied ✓';setTimeout(()=>el('copy-result').textContent='Copy estimate ↗',1800)}catch(e){el('copy-result').textContent='Select and copy the figures above'}});
-const t=document.querySelector('.menu-toggle'),menu=el('mobile-nav');t.addEventListener('click',()=>{const state=menu.classList.toggle('open');t.setAttribute('aria-expanded',String(state));t.textContent=state?'✕':'☰'});
-// Property search: optionally connected to a same-origin, licensed rating-list service.
-// Standalone HTML uses official search links and manual entry; no fabricated property records.
+const t=document.querySelector('.menu-toggle'),menu=el('mobile-nav');
+if(t&&menu){t.addEventListener('click',()=>{const state=menu.classList.toggle('open');t.setAttribute('aria-expanded',String(state));t.textContent=state?'✕':'☰'});}
+// Property search: postcodes.io sets the nation/region; official VOA/SAA links help users find RV.
+// Optional same-origin /api/business-rates/properties can fill RV when available. No fabricated records.
 let lookupToken=0,properties=[];const pc=el('postcode'),status=el('lookup-status'),fallback=el('lookup-fallback'),select=el('property-select');
 function normalise(raw){const x=raw.toUpperCase().replace(/\s+/g,'');if(!/^(GIR0AA|[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2})$/.test(x))return '';return x.slice(0,-3)+' '+x.slice(-3)}
 function say(text){status.textContent=text;status.hidden=false}
