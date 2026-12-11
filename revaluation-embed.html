@@ -1,4 +1,4 @@
-<!-- ep-build:revalAutofit3 -->
+<!-- ep-build:revalCardBorder1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -221,29 +221,30 @@ main.w-full{padding-top:132px}
 /* End mobile header overrides. */
 }
 
-/* Assessment cards: smooth theme-blue hover on desktop and pointer devices. */
+/* Assessment cards: border-only hover (no full fill). */
 .reval-change-card {
-  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+  background-color: #fff !important;
+  border: 2px solid #dce1e2 !important;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
 }
 .reval-change-card .reval-card-text {
   font-size: 1.18rem;
   line-height: 1.35;
-  transition: color .3s ease;
 }
 .reval-change-card .material-symbols-outlined { transition: color .3s ease; }
 @media (hover: hover) {
   .reval-change-card:hover {
-    background-color: #18354e !important;
-    border-color: #b49a6b !important;
-    box-shadow: 0 10px 22px rgba(0,13,33,.18);
-    transform: translateY(-3px);
+    background-color: #fff !important;
+    border-color: #18354e !important;
+    box-shadow: none;
+    transform: translateY(-2px);
   }
-  .reval-change-card:hover .reval-card-text { color: #ffffff !important; }
-  .reval-change-card:hover .material-symbols-outlined { color: #ffdea3 !important; }
+  .reval-change-card:hover .reval-card-text { color: inherit !important; }
+  .reval-change-card:hover .material-symbols-outlined { color: #18354e !important; }
 }
 @media (max-width: 767px) { .reval-change-card .reval-card-text { font-size: 1.06rem; } }
 @media (prefers-reduced-motion: reduce) {
-  .reval-change-card, .reval-change-card .reval-card-text, .reval-change-card .material-symbols-outlined { transition: none !important; }
+  .reval-change-card, .reval-change-card .material-symbols-outlined { transition: none !important; }
   .reval-change-card:hover { transform: none !important; }
 }
 </style>
