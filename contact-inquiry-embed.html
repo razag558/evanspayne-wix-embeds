@@ -90,18 +90,6 @@
   .phone-field{
     position:relative;
   }
-  .phone-float{
-    position:absolute;
-    top:-8px;
-    left:12px;
-    z-index:2;
-    background:#fff;
-    padding:0 5px;
-    font-size:11px;
-    font-weight:600;
-    color:#5b6b7c;
-    line-height:1;
-  }
   .phone-wrap{
     display:flex;
     align-items:stretch;
@@ -200,7 +188,7 @@
 </style>
 </head>
 <body>
-  <!-- ep-build:inquiryFullName2 -->
+  <!-- ep-build:inquiryNoPhoneLabel1 -->
   <form class="ep-inquiry" id="epInquiryForm" novalidate>
     <h2>Send an enquiry</h2>
 
@@ -215,7 +203,6 @@
         <input id="companyName" name="companyName" type="text" autocomplete="organization" placeholder="Company" />
       </div>
       <div class="field phone-field">
-        <span class="phone-float">Phone</span>
         <label class="sr-only" for="phone">Phone</label>
         <div class="phone-wrap">
           <span class="phone-flag" aria-hidden="true">

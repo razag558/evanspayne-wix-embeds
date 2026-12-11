@@ -165,7 +165,7 @@
   var FORM_SRC =
     'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?siteBase=' +
     encodeURIComponent(currentSiteBase()) +
-    '&v=inquiryFullName2';
+    '&v=inquiryNoPhoneLabel1';
   var fallbackTimer = null;
   var lightboxOpened = false;
   var savedScrollY = 0;
