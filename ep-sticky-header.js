@@ -19,7 +19,7 @@
       '#epContactFallback{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,25,43,.48)}' +
       '#epContactFallback.open{display:flex}' +
       '#epContactFallback .ep-shell{position:relative;width:min(560px,100%);height:auto;max-height:min(780px,94vh);background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(10,25,43,.28);overflow:hidden}' +
-      '#epContactFallback iframe{display:block;width:100%;height:680px;max-height:calc(94vh - 28px);border:0;background:#fff;border-radius:14px}' +
+      '#epContactFallback iframe{display:block;width:100%;height:540px;max-height:calc(94vh - 28px);border:0;background:#fff;border-radius:14px}' +
       '#epContactFallback .ep-x{position:absolute;top:12px;right:12px;z-index:2;border:1px solid #d5dde5;background:#fff;color:#334155;width:32px;height:32px;border-radius:999px;cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(10,25,43,.08)}' +
       '#epContactFallback .ep-x:hover{background:#f4f7fa;color:#0a192b}';
     (document.head || document.documentElement).appendChild(style);
@@ -165,7 +165,7 @@
   var FORM_SRC =
     'https://razag558.github.io/evanspayne-wix-embeds/contact-inquiry-embed.html?siteBase=' +
     encodeURIComponent(currentSiteBase()) +
-    '&v=inquiryModern4';
+    '&v=inquiryFullName1';
   var fallbackTimer = null;
   var lightboxOpened = false;
   var savedScrollY = 0;
@@ -281,7 +281,7 @@
   function sizeFallbackFrame(height) {
     var h = Math.ceil(Number(height) || 0);
     if (!(h > 200)) return;
-    h = Math.min(Math.max(h, 600), Math.floor(window.innerHeight * 0.92));
+    h = Math.min(Math.max(h, 420), Math.floor(window.innerHeight * 0.92));
     var root = document.getElementById('epContactFallback');
     if (!root) return;
     var frame = root.querySelector('iframe');

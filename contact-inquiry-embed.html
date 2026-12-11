@@ -29,7 +29,7 @@
   }
   .ep-inquiry{
     background:var(--paper);
-    padding:26px 28px 22px;
+    padding:24px 28px 14px;
     max-width:520px;
     margin:0 auto;
   }
@@ -38,14 +38,14 @@
     font-size:22px;
     font-weight:700;
     letter-spacing:-.02em;
-    margin:0 0 18px;
+    margin:0 0 16px;
     color:var(--navy);
     line-height:1.25;
   }
   .lead{display:none}
   .grid{
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.48fr);
     gap:12px;
   }
   .field{min-width:0;position:relative}
@@ -109,7 +109,7 @@
     border-radius:8px;
     overflow:hidden;
     background:#fff;
-    min-height:48px;
+    min-height:52px;
     transition:border-color .15s ease, box-shadow .15s ease;
   }
   .phone-wrap:focus-within{
@@ -120,25 +120,27 @@
     display:inline-flex;
     align-items:center;
     gap:6px;
-    padding:0 10px 0 12px;
+    padding:0 12px 0 14px;
     border-right:1px solid var(--border);
     background:var(--soft);
     color:#334155;
-    font-size:13px;
+    font-size:14px;
     font-weight:600;
     white-space:nowrap;
     user-select:none;
   }
-  .phone-flag .flag{font-size:15px;line-height:1}
+  .phone-flag .flag{font-size:16px;line-height:1}
   .phone-wrap input{
     border:0;
     border-radius:0;
     box-shadow:none;
-    min-height:46px;
+    min-height:50px;
+    font-size:15px;
+    padding:12px 14px;
   }
   .phone-wrap input:focus{box-shadow:none}
   .legal{
-    margin:14px 0 0;
+    margin:12px 0 0;
     text-align:center;
     font-size:11px;
     line-height:1.55;
@@ -151,7 +153,7 @@
   .actions{
     display:flex;
     justify-content:center;
-    margin-top:16px;
+    margin-top:12px;
   }
   .btn{
     appearance:none;
@@ -172,11 +174,11 @@
   .btn-primary:hover{background:#132a44}
   .btn-primary[disabled]{opacity:.65;cursor:wait}
   .status{
-    margin-top:10px;
+    margin-top:8px;
     text-align:center;
     font-size:13px;
     line-height:1.45;
-    min-height:1.2em;
+    min-height:0;
   }
   .status.ok{color:#1f6b3a}
   .status.err{color:#8a1f1f}
@@ -188,26 +190,22 @@
     width:0;
     overflow:hidden;
   }
-  /* Keep 2-col in the modal; only collapse on very small phones */
   @media(max-width:420px){
-    .ep-inquiry{padding:20px 16px 16px}
+    .ep-inquiry{padding:18px 16px 12px}
     .grid{grid-template-columns:1fr}
     .ep-inquiry h2{font-size:20px}
   }
 </style>
 </head>
 <body>
+  <!-- ep-build:inquiryFullName1 -->
   <form class="ep-inquiry" id="epInquiryForm" novalidate>
     <h2>Send an enquiry</h2>
 
     <div class="grid">
-      <div class="field">
-        <label class="sr-only" for="firstName">First name</label>
-        <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="First Name *" required />
-      </div>
-      <div class="field">
-        <label class="sr-only" for="lastName">Last name</label>
-        <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Last Name *" required />
+      <div class="field full">
+        <label class="sr-only" for="fullName">Full name</label>
+        <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Full Name *" required />
       </div>
 
       <div class="field">
@@ -320,7 +318,7 @@
   }
 
   function reportHeight(){
-    var h=form?Math.ceil(form.offsetHeight+8):0;
+    var h=form?Math.ceil(form.offsetHeight+4):0;
     if(!(h>200)){
       h=Math.ceil(Math.max(
         document.body?document.body.scrollHeight:0,
@@ -339,16 +337,17 @@
     e.preventDefault();
     if((document.getElementById('website').value||'').trim()) return;
 
-    var firstName=(document.getElementById('firstName').value||'').trim();
-    var lastName=(document.getElementById('lastName').value||'').trim();
-    var fullName=(firstName+' '+lastName).trim();
+    var fullName=(document.getElementById('fullName').value||'').trim();
+    var parts=fullName.split(/\s+/).filter(Boolean);
+    var firstName=parts[0]||'';
+    var lastName=parts.slice(1).join(' ');
     var email=(document.getElementById('email').value||'').trim();
     var phone=(document.getElementById('phone').value||'').trim();
     var companyName=(document.getElementById('companyName').value||'').trim();
     var enquiryType=document.getElementById('enquiryType').value||'Other';
     var message=(document.getElementById('message').value||'').trim();
 
-    if(!firstName || !lastName || !email || !message){
+    if(!fullName || !email || !message){
       setStatus('Please complete the required fields.', 'err');
       return;
     }
