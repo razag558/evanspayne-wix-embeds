@@ -346,7 +346,21 @@
     }
 
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
-    if (data.type === 'ep-wheel') {
+    if (data.type === 'ep-scroll-to' && typeof data.y === 'number') {
+var frames = document.querySelectorAll('iframe');
+var frame = null;
+for (var si = 0; si < frames.length; si++) {
+try { if (frames[si].contentWindow === e.source) { frame = frames[si]; break; } } catch (err) {}
+}
+if (!frame) return;
+var fr = frame.getBoundingClientRect();
+var offset = typeof data.offset === 'number' ? data.offset : (typeof closedHeaderHeight === 'function' ? closedHeaderHeight() : 90);
+var target = (window.scrollY || window.pageYOffset || 0) + fr.top + Number(data.y) - offset - 8;
+try { window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' }); }
+catch (err) { window.scrollTo(0, Math.max(0, target)); }
+return;
+}
+if (data.type === 'ep-wheel') {
       epScrollForward(Number(data.deltaX) || 0, Number(data.deltaY) || 0);
       return;
     }

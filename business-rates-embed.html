@@ -1,4 +1,4 @@
-<!-- ep-build:brFinal1 -->
+<!-- ep-build:brAppealsScroll1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -222,6 +222,31 @@ footer{background:var(--deep);color:#f3f5f8;padding:70px 0 32px}.foot-grid{displ
         try{ parent.postMessage({type:'ep-navigate', href:mapped}, '*'); }catch(e2){}
       }
     }
+  }, true);
+})();
+</script>
+<script id="ep-inpage-anchors">
+(function(){
+  function scrollToId(id){
+    var el=document.getElementById(id);
+    if(!el) return false;
+    var y=el.getBoundingClientRect().top;
+    try{ parent.postMessage({type:'ep-scroll-to', y:y, offset:100}, '*'); }catch(e){}
+    try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e2){
+      try{ el.scrollIntoView(true); }catch(e3){}
+    }
+    return true;
+  }
+  document.addEventListener('click', function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    var id=href.slice(1);
+    if(!id || id.indexOf('/')>=0) return;
+    if(!document.getElementById(id)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    scrollToId(id);
   }, true);
 })();
 </script>
