@@ -29,7 +29,7 @@
   }
   .ep-inquiry{
     background:var(--paper);
-    padding:24px 28px 14px;
+    padding:22px 28px 8px;
     max-width:520px;
     margin:0 auto;
   }
@@ -153,7 +153,8 @@
   .actions{
     display:flex;
     justify-content:center;
-    margin-top:12px;
+    margin-top:10px;
+    margin-bottom:0;
   }
   .btn{
     appearance:none;
@@ -174,10 +175,11 @@
   .btn-primary:hover{background:#132a44}
   .btn-primary[disabled]{opacity:.65;cursor:wait}
   .status{
-    margin-top:8px;
+    margin-top:6px;
+    margin-bottom:0;
     text-align:center;
     font-size:13px;
-    line-height:1.45;
+    line-height:1.35;
     min-height:0;
   }
   .status.ok{color:#1f6b3a}
@@ -198,7 +200,7 @@
 </style>
 </head>
 <body>
-  <!-- ep-build:inquiryFullName1 -->
+  <!-- ep-build:inquiryFullName2 -->
   <form class="ep-inquiry" id="epInquiryForm" novalidate>
     <h2>Send an enquiry</h2>
 
@@ -318,7 +320,7 @@
   }
 
   function reportHeight(){
-    var h=form?Math.ceil(form.offsetHeight+4):0;
+    var h=form?Math.ceil(form.getBoundingClientRect().height):0;
     if(!(h>200)){
       h=Math.ceil(Math.max(
         document.body?document.body.scrollHeight:0,
