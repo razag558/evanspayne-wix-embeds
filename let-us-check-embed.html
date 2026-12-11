@@ -1,4 +1,4 @@
-<!-- ep-build:lucScroll1 -->
+<!-- ep-build:lucScroll2 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -364,7 +364,7 @@ main.w-full{padding-top:131px}
             
             <!-- Dual Action CTAs preserved -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md">
-              <button class="inline-flex items-center justify-center bg-secondary hover:bg-gold-muted text-on-secondary px-space-lg py-3.5 rounded font-label-md text-label-md uppercase tracking-wider shadow-lg hover:shadow-xl transition-all duration-150 gap-space-xs cursor-pointer" onclick="document.getElementById('rates-review-form').scrollIntoView({ behavior: 'smooth' })" type="button">
+              <button class="inline-flex items-center justify-center bg-secondary hover:bg-gold-muted text-on-secondary px-space-lg py-3.5 rounded font-label-md text-label-md uppercase tracking-wider shadow-lg hover:shadow-xl transition-all duration-150 gap-space-xs cursor-pointer" onclick="window.epScrollToId&&window.epScrollToId('rates-review-form')" type="button">
                 <span>Let Us Check Your Business Rates</span>
                 <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
               </button>
@@ -693,7 +693,7 @@ main.w-full{padding-top:131px}
             Evans &amp; Payne provides specialist advice to commercial property occupiers and landlords across the UK. Contact our team to discuss your business rates assessment and the available options.
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-space-md">
-            <button class="w-full sm:w-auto inline-flex items-center justify-center bg-secondary hover:bg-gold-muted text-on-secondary px-space-xl py-3.5 rounded font-label-md text-label-md uppercase tracking-wider shadow-lg transition-all duration-150 gap-space-xs cursor-pointer font-bold" onclick="document.getElementById('rates-review-form').scrollIntoView({ behavior: 'smooth' })" type="button">
+            <button class="w-full sm:w-auto inline-flex items-center justify-center bg-secondary hover:bg-gold-muted text-on-secondary px-space-xl py-3.5 rounded font-label-md text-label-md uppercase tracking-wider shadow-lg transition-all duration-150 gap-space-xs cursor-pointer font-bold" onclick="window.epScrollToId&&window.epScrollToId('rates-review-form')" type="button">
               <span>Request a Rates Review</span>
               <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
             </button>
@@ -778,6 +778,10 @@ main.w-full{padding-top:131px}
 <script>
 (function initCheckFaqAccordion() {
   const triggers = document.querySelectorAll('#faq-accordion .faq-trigger');
+  function notifyHeight(){
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+    setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e2){} }, 50);
+  }
   triggers.forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
@@ -791,6 +795,7 @@ main.w-full{padding-top:131px}
         document.getElementById(trigger.getAttribute('aria-controls')).classList.remove('hidden');
         trigger.querySelector('.faq-icon').classList.add('rotate-180');
       }
+      notifyHeight();
     });
   });
 })();
@@ -873,7 +878,8 @@ main.w-full{padding-top:131px}
                 if (successMsg) {
                   successMsg.classList.remove('hidden');
                   leadForm.reset();
-                  successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                  if(window.epScrollToId) window.epScrollToId('rates-review-form');
+                  else try{ successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
                 }
               } else {
                 alert('Your enquiry could not be confirmed. Please call 020 7486 9597.');
@@ -976,6 +982,32 @@ main.w-full{padding-top:131px}
         try{ parent.postMessage({type:'ep-navigate', href:mapped}, '*'); }catch(e2){}
       }
     }
+  }, true);
+})();
+</script>
+<script id="ep-inpage-anchors">
+(function(){
+  function scrollToId(id){
+    var el=document.getElementById(id);
+    if(!el) return false;
+    var y=el.getBoundingClientRect().top;
+    try{ parent.postMessage({type:'ep-scroll-to', y:y, offset:100}, '*'); }catch(e){}
+    try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e2){
+      try{ el.scrollIntoView(true); }catch(e3){}
+    }
+    return true;
+  }
+  window.epScrollToId=scrollToId;
+  document.addEventListener('click', function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    var id=href.slice(1);
+    if(!id || id.indexOf('/')>=0) return;
+    if(!document.getElementById(id)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    scrollToId(id);
   }, true);
 })();
 </script>
