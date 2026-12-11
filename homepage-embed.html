@@ -1,4 +1,4 @@
-<!-- ep-build:homeLeaseLink1 -->
+<!-- ep-build:homeSwipe1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:visible!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -717,6 +717,30 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
   #client-reviews .client-review-card{flex-basis:100%;width:100%;min-height:0;padding:24px 20px}
 }
 </style>
+<style id="ep-testimonial-swipe">
+/* Allow horizontal swipe on testimonials (body uses touch-action:pan-y). */
+#client-reviews .client-review-viewport,
+#clientReviewViewport{
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-x pan-y!important;
+  overscroll-behavior-x:contain;
+  cursor:grab;
+}
+#client-reviews .client-review-viewport:active,
+#clientReviewViewport:active{cursor:grabbing}
+#client-reviews .client-review-viewport *,
+#clientReviewViewport *{touch-action:pan-x pan-y!important}
+@media(max-width:880px){
+  #client-reviews .client-review-viewport{
+    scroll-snap-type:x mandatory;
+  }
+  #client-reviews .client-review-card{
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+  }
+}
+</style>
 <style id="ep-testimonial-side-nav">
 .client-review-controls{display:none!important}
 .client-review-slider{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:16px;align-items:center;position:relative}
@@ -815,7 +839,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 <a class="btn btn-dark-outline" href="https://www.evanspayne.com/let-us-check-html" target="_top" rel="noopener">Let us check your rates <span aria-hidden="true">↗</span></a>
 </div>
 </div></div></section>
-<script>(function(){
+<script id="ep-testimonial-carousel">(function(){
   const m=document.getElementById('menuBtn'), nav=document.getElementById('mobileMenu');
   if(m && nav){m.addEventListener('click',()=>{const open=nav.classList.toggle('open');m.setAttribute('aria-expanded',String(open));m.textContent=open?'Close':'Menu';});}
   const viewport=document.getElementById('clientReviewViewport');
@@ -823,17 +847,72 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
   const indicator=document.getElementById('quoteCount');
   if(!viewport||!items.length)return;
   let index=0;
+  let interval=null;
   function visible(){var w=window.innerWidth||0;return w<=620?1:w<=880?2:3;}
   function update(){const ending=Math.min(items.length,index+visible());if(indicator)indicator.textContent=String(index+1).padStart(2,'0')+(visible()>1?'–'+String(ending).padStart(2,'0'):'')+' / '+String(items.length).padStart(2,'0');}
-  function go(delta){index=(index+delta+items.length)%items.length;viewport.scrollTo({left:items[index].offsetLeft-items[0].offsetLeft,behavior:'smooth'});update();}
-  document.getElementById('prevQuote')?.addEventListener('click',()=>go(-1));
-  document.getElementById('nextQuote')?.addEventListener('click',()=>go(1));
-  viewport.addEventListener('scroll',()=>{const x=viewport.scrollLeft;let best=0;for(let i=1;i<items.length;i++){if(Math.abs(items[i].offsetLeft-items[0].offsetLeft-x)<Math.abs(items[best].offsetLeft-items[0].offsetLeft-x))best=i;}index=best;update();},{passive:true});
+  function go(delta){
+    index=(index+delta+items.length)%items.length;
+    viewport.scrollTo({left:items[index].offsetLeft-items[0].offsetLeft,behavior:'smooth'});
+    update();
+  }
+  function stopAuto(){if(interval){clearInterval(interval);interval=null;}}
+  function startAuto(){
+    stopAuto();
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    interval=window.setInterval(function(){if(!document.hidden)go(1);},7000);
+  }
+  document.getElementById('prevQuote')&&document.getElementById('prevQuote').addEventListener('click',function(){stopAuto();go(-1);startAuto();});
+  document.getElementById('nextQuote')&&document.getElementById('nextQuote').addEventListener('click',function(){stopAuto();go(1);startAuto();});
+  viewport.addEventListener('scroll',function(){
+    const x=viewport.scrollLeft;let best=0;
+    for(let i=1;i<items.length;i++){
+      if(Math.abs(items[i].offsetLeft-items[0].offsetLeft-x)<Math.abs(items[best].offsetLeft-items[0].offsetLeft-x))best=i;
+    }
+    index=best;update();
+  },{passive:true});
   window.addEventListener('resize',update);update();
-  let interval=window.setInterval(()=>{if(!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)go(1)},7000);
-  viewport.addEventListener('pointerenter',()=>clearInterval(interval));
-  viewport.addEventListener('pointerleave',()=>{clearInterval(interval);interval=window.setInterval(()=>{if(!document.hidden)go(1)},7000)});
-  viewport.addEventListener('focusin',()=>clearInterval(interval));
+
+  /* Touch / pointer swipe (mobile + tablet). */
+  var startX=0,startY=0,startLeft=0,dragging=false,axis=null,pid=null;
+  function onDown(e){
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    dragging=true;axis=null;pid=e.pointerId;
+    startX=e.clientX;startY=e.clientY;startLeft=viewport.scrollLeft;
+    stopAuto();
+    try{viewport.setPointerCapture(e.pointerId);}catch(err){}
+  }
+  function onMove(e){
+    if(!dragging||(pid!=null && e.pointerId!==pid)) return;
+    var dx=e.clientX-startX, dy=e.clientY-startY;
+    if(!axis){
+      if(Math.abs(dx)<8 && Math.abs(dy)<8) return;
+      axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+    }
+    if(axis!=='x') return;
+    e.preventDefault();
+    viewport.scrollLeft=startLeft-dx;
+  }
+  function onUp(e){
+    if(!dragging||(pid!=null && e.pointerId!==pid)) return;
+    var dx=e.clientX-startX;
+    var wasX=axis==='x';
+    dragging=false;axis=null;pid=null;
+    try{viewport.releasePointerCapture(e.pointerId);}catch(err){}
+    if(wasX && Math.abs(dx)>42){
+      go(dx<0?1:-1);
+    }else if(wasX){
+      viewport.scrollTo({left:items[index].offsetLeft-items[0].offsetLeft,behavior:'smooth'});
+    }
+    startAuto();
+  }
+  viewport.addEventListener('pointerdown',onDown,{passive:true});
+  viewport.addEventListener('pointermove',onMove,{passive:false});
+  viewport.addEventListener('pointerup',onUp,{passive:true});
+  viewport.addEventListener('pointercancel',onUp,{passive:true});
+  viewport.addEventListener('pointerenter',stopAuto);
+  viewport.addEventListener('pointerleave',function(){if(!dragging)startAuto();});
+  viewport.addEventListener('focusin',stopAuto);
+  startAuto();
 })();</script>
 <script id="ep-our-clients-carousel-script">
 (function(){
