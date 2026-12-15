@@ -1,4 +1,4 @@
-<!-- ep-build:calcLowerStyle1 -->
+<!-- ep-build:calcLowerStack1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -53,7 +53,7 @@ footer{background:#0b1b2e;color:#b8c8d5;padding:47px 0 28px}footer .foot-grid{di
 /* Equal small side gutters — fill the embed evenly */
 .container{width:calc(100% - 24px)!important;max-width:none!important;margin-inline:auto!important}
 .calculator-wrap.container,
-.calc-lower > .container,
+.calc-lower-band > .container,
 .calc-faq > .container,
 .hero > .container{width:calc(100% - 24px)!important;max-width:none!important}
 .calc-card{grid-template-columns:1.11fr .89fr}
@@ -100,7 +100,7 @@ footer{background:#0b1b2e;color:#b8c8d5;padding:47px 0 28px}footer .foot-grid{di
   .ep-consultation{padding:12px 14px;font-size:12px}
   .calc-card{grid-template-columns:1fr}
   .calculator-wrap.container,
-  .calc-lower > .container,
+  .calc-lower-band > .container,
   .calc-faq > .container,
   .hero > .container{width:calc(100% - 20px)}
   .calc-input{padding:32px 24px}
@@ -122,17 +122,28 @@ footer{background:var(--deep-header);color:#f3f5f8;padding:70px 0 32px}footer .f
 @media(max-width:800px){.wide{width:calc(100% - 40px)}.nav-row{min-height:84px;gap:14px}.nav-row .brand{flex-basis:140px}.brand img{width:140px}.nav-cta{font-size:13px;padding:11px 13px;min-height:40px}.phone{font-size:17px}footer .foot-grid{grid-template-columns:1fr 1fr;gap:30px}footer .foot-grid>div:first-child{grid-column:auto}.foot-logo{margin-bottom:20px}footer{padding:48px 0 25px}.postcode-row button{padding:10px 12px}}
 @media(max-width:470px){.nav-cta{display:none}.menu-toggle{margin-left:auto}footer .foot-grid{grid-template-columns:1fr;gap:25px}.foot-links a{margin-bottom:12px}.postcode-row{grid-template-columns:1fr}.postcode-row button{width:100%}}
 
-/* Lower content — white theme style reference (existing three blocks only) */
-.calc-lower{padding:72px 0 56px;background:#fff}
-.calc-lower .lower-intro{max-width:100%;margin:0 0 52px}
-.calc-lower .lower-intro h2{font:400 clamp(32px,3.6vw,44px)/1.26 var(--serif);letter-spacing:-.03em;color:#001f3f;margin:0 0 20px}
-.calc-lower .lower-intro p{font-family:var(--sans);font-size:17px;line-height:1.65;color:#555555;margin:0 0 16px}
-.calc-lower .lower-intro p:last-child{margin-bottom:0}
-.calc-lower .lower-blocks{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px);margin-bottom:0;align-items:start}
-.calc-lower .lower-block h3{font:400 clamp(24px,2.4vw,32px)/1.3 var(--serif);letter-spacing:-.02em;color:#001f3f;margin:0 0 18px}
-.calc-lower .lower-block p{font-family:var(--sans);font-size:17px;line-height:1.65;color:#555555;margin:0 0 16px}
-.calc-lower .lower-block p:last-child{margin-bottom:0}
-.calc-lower .formula{display:block;margin:4px 0 14px;padding:14px 16px;background:#fff;border:1px solid #e2e8f0;border-left:3px solid var(--gold);font-family:var(--sans);font-size:15px;font-weight:700;color:#001f3f;letter-spacing:.01em}
+/* Lower content — three stacked bands, each with a distinct style (same text) */
+.calc-lower-band{padding:72px 0}
+.calc-lower-band .band-inner{max-width:920px}
+.calc-lower-band h2{margin:0 0 20px;letter-spacing:-.03em}
+.calc-lower-band p{margin:0 0 16px;font-family:var(--sans);font-size:17px;line-height:1.65}
+.calc-lower-band p:last-child{margin-bottom:0}
+
+/* 1 — white / cream, serif navy heading */
+.calc-lower-band--white{background:#fff}
+.calc-lower-band--white h2{font:400 clamp(32px,3.6vw,44px)/1.26 var(--serif);color:#001f3f}
+.calc-lower-band--white p{color:#555555}
+
+/* 2 — ice blue, bold sans heading */
+.calc-lower-band--ice{background:#e8eef9}
+.calc-lower-band--ice h2{font:600 clamp(28px,3.2vw,40px)/1.28 var(--sans);color:#121c2a;letter-spacing:-.02em}
+.calc-lower-band--ice p{color:#44474d}
+
+/* 3 — navy band, white text */
+.calc-lower-band--navy{background:#000d21;color:#fff}
+.calc-lower-band--navy h2{font:400 clamp(28px,3.2vw,40px)/1.28 var(--serif);color:#fff}
+.calc-lower-band--navy p{color:#e8eef5}
+.calc-lower-band--navy .band-inner{border-left:2px solid rgba(255,255,255,.35);padding-left:22px}
 
 .calc-faq{padding:48px 0 72px;background:#fff}
 .calc-faq h2{font:400 clamp(28px,3.2vw,40px)/1.28 var(--serif);letter-spacing:-.03em;color:#001f3f;text-align:left;margin:0 0 28px}
@@ -146,10 +157,10 @@ footer{background:var(--deep-header);color:#f3f5f8;padding:70px 0 32px}footer .f
 .calc-faq .faq-answer{padding:0 28px 22px 0}
 .calc-faq .faq-answer p{font-family:var(--sans);font-size:16px;line-height:1.65;color:#555555;margin:0 0 12px}
 .calc-faq .faq-answer p:last-child{margin-bottom:0}
-.calc-faq .faq-answer .formula{margin:2px 0 12px}
+.calc-faq .faq-answer .formula{display:block;margin:2px 0 12px;padding:14px 16px;background:#fff;border:1px solid #e2e8f0;border-left:3px solid var(--gold);font-family:var(--sans);font-size:15px;font-weight:700;color:#001f3f}
 @media(max-width:800px){
-  .calc-lower{padding:48px 0 36px}
-  .calc-lower .lower-blocks{grid-template-columns:1fr;gap:32px}
+  .calc-lower-band{padding:48px 0}
+  .calc-lower-band--navy .band-inner{padding-left:16px}
   .calc-faq{padding:36px 0 56px}
   .calc-faq summary{font-size:16px}
   .calc-faq .faq-answer{padding-right:0}
@@ -175,26 +186,28 @@ footer{background:var(--deep-header);color:#f3f5f8;padding:70px 0 32px}footer .f
 </div>
 </section>
 
-<section class="calc-lower" aria-label="About the business rates calculator">
-<div class="container">
-<div class="lower-intro">
+<section class="calc-lower-band calc-lower-band--white" aria-label="About the business rates calculator">
+<div class="container"><div class="band-inner">
 <h2>Business Rates Calculator UK</h2>
 <p>Calculate your estimated business rates liability with the Evans &amp; Payne Business Rates Calculator. Our online calculator helps commercial property owners, occupiers and business operators understand their potential business rates costs, plan their finances and identify opportunities to reduce unnecessary expenditure.</p>
 <p>Whether you occupy an office, retail shop, warehouse, restaurant or industrial property, our calculator provides a straightforward starting point for estimating your business rates liability.</p>
-</div>
-<div class="lower-blocks">
-<div class="lower-block">
-<h3>How Does Our Business Rates Calculator Work?</h3>
+</div></div>
+</section>
+
+<section class="calc-lower-band calc-lower-band--ice" aria-label="How the calculator works">
+<div class="container"><div class="band-inner">
+<h2>How Does Our Business Rates Calculator Work?</h2>
 <p>Business rates are calculated by multiplying your property's rateable value by the applicable business rates multiplier. Your final liability may vary depending on applicable reliefs, exemptions and transitional arrangements.</p>
 <p>Simply enter your property's rateable value and the relevant information into our calculator to estimate your business rates liability.</p>
-</div>
-<div class="lower-block">
-<h3>Could You Be Overpaying Your Business Rates?</h3>
+</div></div>
+</section>
+
+<section class="calc-lower-band calc-lower-band--navy" aria-label="Overpaying business rates">
+<div class="container"><div class="band-inner">
+<h2>Could You Be Overpaying Your Business Rates?</h2>
 <p>Incorrect property valuations, inaccurate property assessments and unclaimed business rates relief can result in businesses paying more than necessary.</p>
 <p>At Evans &amp; Payne, our specialist surveyors review commercial property assessments, identify potential savings and provide professional guidance throughout the Check, Challenge and Appeal process.</p>
-</div>
-</div>
-</div>
+</div></div>
 </section>
 
 <section class="calc-faq" aria-labelledby="calc-faq-title">
@@ -371,10 +384,11 @@ refresh();
       if(tag==='SCRIPT'||tag==='STYLE'||tag==='LINK'||tag==='NOSCRIPT'||tag==='TEMPLATE') continue;
       consider(el);
     }
-    ['main','#main-content','.calc-lower','.calc-faq','.calculator-wrap'].forEach(function(sel){
+    ['main','#main-content','.calc-faq','.calculator-wrap'].forEach(function(sel){
       var n=document.querySelector(sel);
       if(n) consider(n);
     });
+    document.querySelectorAll('.calc-lower-band').forEach(function(n){ consider(n); });
     var scrollish=Math.max(
       document.documentElement?document.documentElement.scrollHeight:0,
       document.body?document.body.scrollHeight:0,
