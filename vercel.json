@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/_functions/businessRatesProperties",
+      "destination": "/api/business-rates/properties"
+    }
+  ]
+}
