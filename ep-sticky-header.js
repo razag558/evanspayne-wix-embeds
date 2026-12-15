@@ -341,6 +341,14 @@
       return;
     }
 
+    if (data.type === 'ep-scroll-active') {
+      window.__epScrollActive = !!data.active;
+      if (window.__epScrollActive) {
+        window.__epScrollActiveUntil = Date.now() + 220;
+      }
+      return;
+    }
+
     if (data.type === 'ep-embed-height' && data.autofit === 1 && typeof data.height === 'number') {
       fitEmbedToContent(e.source, data.height);
       return;
@@ -349,21 +357,11 @@
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
     if(data.type==='ep-scroll-to'&&typeof data.y==='number'){var _fs=document.querySelectorAll('iframe'),_f=null;for(var _i=0;_i<_fs.length;_i++){try{if(_fs[_i].contentWindow===e.source){_f=_fs[_i];break}}catch(_e){}}if(!_f)return;var _r=_f.getBoundingClientRect(),_o=typeof data.offset==='number'?data.offset:90,_t=(window.scrollY||window.pageYOffset||0)+_r.top+Number(data.y)-_o-8;try{window.scrollTo({top:Math.max(0,_t),behavior:'auto'})}catch(_e2){window.scrollTo(0,Math.max(0,_t))}return;}
     if (data.type === 'ep-wheel') {
+      /* Immediate 1:1 scroll — batching makes upward motion feel like it pauses. */
       var dx = Number(data.deltaX) || 0, dy = Number(data.deltaY) || 0;
-      if (!dx && !dy) return;
-      window.__epWheelPendingX = (window.__epWheelPendingX || 0) + dx;
-      window.__epWheelPendingY = (window.__epWheelPendingY || 0) + dy;
-      if (!window.__epWheelRaf) {
-        window.__epWheelRaf = requestAnimationFrame(function () {
-          window.__epWheelRaf = 0;
-          var x = window.__epWheelPendingX || 0;
-          var y = window.__epWheelPendingY || 0;
-          window.__epWheelPendingX = 0;
-          window.__epWheelPendingY = 0;
-          if (x || y) {
-            try { window.scrollBy(x, y); } catch (err) {}
-          }
-        });
+      window.__epScrollActiveUntil = Date.now() + 220;
+      if (dx || dy) {
+        try { window.scrollBy(dx, dy); } catch (err) {}
       }
       return;
     }
@@ -472,15 +470,45 @@
     var rec = epFitRecord(frame);
     if (!rec.chain) rec.chain = epBuildChain(frame);
     if (Math.abs(h - rec.h) < 4) return;
+    /* Never shrink (or grow) the iframe while the user is scrolling — mid-scroll
+       height changes feel like the page "takes breaks", especially scrolling up. */
+    var scrolling =
+      window.__epScrollActive ||
+      (window.__epScrollActiveUntil && Date.now() < window.__epScrollActiveUntil);
+    if (scrolling) {
+      rec.pendingH = h;
+      return;
+    }
+    /* Prefer grow-only. Shrink only when settled and delta is meaningful. */
+    if (rec.h && h < rec.h - 8) {
+      rec.pendingH = h;
+      return;
+    }
     rec.h = h;
+    rec.pendingH = 0;
     epApplyFit(rec);
   }
 
-  /* Wix can re-render and reset inline styles; keep the fitted sizes applied. */
+  /* Wix can re-render and reset inline styles; keep the fitted sizes applied.
+     Skip while scrolling so we don't fight the user's upward scroll. */
   setInterval(function () {
+    var scrolling =
+      window.__epScrollActive ||
+      (window.__epScrollActiveUntil && Date.now() < window.__epScrollActiveUntil);
+    if (scrolling) return;
     for (var i = 0; i < fitFrames.length; i++) {
       var rec = fitFrames[i];
       if (!rec.h || !document.contains(rec.frame)) continue;
+      if (rec.pendingH && Math.abs(rec.pendingH - rec.h) >= 6) {
+        /* Apply deferred size only after scroll is idle. */
+        if (rec.pendingH > rec.h || Math.abs(rec.pendingH - rec.h) > 40) {
+          rec.h = rec.pendingH;
+          rec.pendingH = 0;
+          epApplyFit(rec);
+          continue;
+        }
+        rec.pendingH = 0;
+      }
       if (Math.abs(Math.round(rec.frame.getBoundingClientRect().height) - rec.h) > 3) epApplyFit(rec);
     }
   }, 1000);
