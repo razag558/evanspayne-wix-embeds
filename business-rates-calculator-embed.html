@@ -1,4 +1,4 @@
-<!-- ep-build:calcVoa2 -->
+<!-- ep-build:calcVercel1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -178,7 +178,7 @@ function regionFromPostcode(data){if(data.country==='Scotland')return 'scotland'
 function calcSiteBase(){try{const q=new URLSearchParams(window.location.search||'').get('siteBase');if(q)return String(q).replace(/\/$/,'');}catch(e){}try{if(document.referrer){const u=new URL(document.referrer);if(/\.wixsite\.com$/i.test(u.hostname)){const seg=(u.pathname||'/').split('/').filter(Boolean)[0]||'';return u.origin+(seg?'/'+seg:'');}if(/(^|\.)evanspayne\.com$/i.test(u.hostname))return u.origin;}}catch(e){}return 'https://an6119.wixsite.com/website'}
 function propertyLookupUrls(postcode,region){const q='?postcode='+encodeURIComponent(postcode)+(region?'&region='+encodeURIComponent(region):'');const bases=[];try{const api=new URLSearchParams(window.location.search||'').get('apiBase');if(api)bases.push(String(api).replace(/\/$/,''));}catch(e){}
 // Prefer dedicated rating-list API hosts first (Wix http-functions cannot keep VO session cookies).
-bases.push('https://resistance-observed-bestsellers-municipality.trycloudflare.com');
+bases.push('https://embedsrepo.vercel.app');
 bases.push('https://evanspayne-wix-embeds.vercel.app');
 const sb=calcSiteBase();if(sb)bases.push(sb);bases.push('https://an6119.wixsite.com/website');if(location.origin&&!/github\.io$/i.test(location.hostname))bases.push(location.origin);const paths=['/api/business-rates/properties','/_functions/businessRatesProperties'];const urls=[];const seen={};bases.forEach(b=>{paths.forEach(p=>{const u=String(b).replace(/\/$/,'')+p+q;if(!seen[u]){seen[u]=1;urls.push(u)}})});return urls}
 async function fetchJSON(url,ms=12000){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),ms);try{const r=await fetch(url,{signal:ctrl.signal,headers:{Accept:'application/json'}});if(!r.ok)throw Error('Lookup unavailable');return await r.json()}finally{clearTimeout(timer)}}
