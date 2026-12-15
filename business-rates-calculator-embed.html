@@ -1,4 +1,4 @@
-<!-- ep-build:calcUi2 -->
+<!-- ep-build:calcUi3 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -114,6 +114,39 @@ footer{background:var(--deep-header);color:#f3f5f8;padding:70px 0 32px}footer .f
 @media(max-width:1250px){.navlinks{display:none}.menu-toggle{display:grid;place-items:center;width:46px;height:46px;border:1px solid #d4dbdf;background:#fff;color:#07182a;font-size:23px;border-radius:3px}.nav-cta{margin-left:auto}.mobile-nav.open{display:grid;padding:0 0 20px}.mobile-nav a{padding:10px 0;border-top:1px solid #e4e8e9}footer .foot-grid{gap:30px}footer .foot-grid p,footer .foot-grid a{font-size:16px}}
 @media(max-width:800px){.wide{width:calc(100% - 40px)}.nav-row{min-height:84px;gap:14px}.nav-row .brand{flex-basis:140px}.brand img{width:140px}.nav-cta{font-size:13px;padding:11px 13px;min-height:40px}.phone{font-size:17px}footer .foot-grid{grid-template-columns:1fr 1fr;gap:30px}footer .foot-grid>div:first-child{grid-column:auto}.foot-logo{margin-bottom:20px}footer{padding:48px 0 25px}.postcode-row button{padding:10px 12px}}
 @media(max-width:470px){.nav-cta{display:none}.menu-toggle{margin-left:auto}footer .foot-grid{grid-template-columns:1fr;gap:25px}.foot-links a{margin-bottom:12px}.postcode-row{grid-template-columns:1fr}.postcode-row button{width:100%}}
+
+/* Lower content + FAQ under the calculator */
+.calc-lower{padding:58px 0 28px;background:var(--paper)}
+.calc-lower .lower-intro{max-width:820px;margin:0 0 48px}
+.calc-lower .lower-intro h2{font:400 clamp(28px,3.2vw,40px)/1.28 var(--serif);letter-spacing:-.03em;color:var(--navy);margin:0 0 18px}
+.calc-lower .lower-intro p{font-size:17px;line-height:1.8;color:#3f5365;margin:0 0 16px}
+.calc-lower .lower-intro p:last-child{margin-bottom:0}
+.calc-lower .lower-blocks{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-bottom:18px}
+.calc-lower .lower-block h3{font:400 clamp(22px,2.2vw,28px)/1.3 var(--serif);letter-spacing:-.02em;color:var(--navy);margin:0 0 14px}
+.calc-lower .lower-block p{font-size:16px;line-height:1.75;color:#3f5365;margin:0 0 14px}
+.calc-lower .lower-block p:last-child{margin-bottom:0}
+.calc-lower .formula{display:block;margin:4px 0 14px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);font-family:var(--sans);font-size:15px;font-weight:700;color:var(--navy);letter-spacing:.01em}
+.calc-faq{padding:42px 0 72px;background:var(--paper)}
+.calc-faq h2{font:400 clamp(28px,3.2vw,40px)/1.28 var(--serif);letter-spacing:-.03em;color:var(--navy);text-align:center;margin:0 0 32px}
+.calc-faq .faq-list{max-width:870px;margin:0 auto;border-top:1px solid var(--line)}
+.calc-faq details{border-bottom:1px solid var(--line);background:transparent}
+.calc-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:22px;font-size:17px;line-height:1.5;font-weight:600;padding:20px 0;color:var(--navy)}
+.calc-faq summary::-webkit-details-marker{display:none}
+.calc-faq summary::after{content:'+';font-size:26px;font-weight:400;line-height:1;color:var(--gold);flex:none}
+.calc-faq details[open] summary::after{content:'−'}
+.calc-faq summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.calc-faq .faq-answer{padding:0 28px 22px 0}
+.calc-faq .faq-answer p{font-size:16px;line-height:1.75;color:#3f5365;margin:0 0 12px}
+.calc-faq .faq-answer p:last-child{margin-bottom:0}
+.calc-faq .faq-answer .formula{margin:2px 0 12px}
+@media(max-width:800px){
+  .calc-lower{padding:42px 0 12px}
+  .calc-lower .lower-blocks{grid-template-columns:1fr;gap:28px}
+  .calc-faq{padding:28px 0 56px}
+  .calc-faq h2{margin-bottom:24px}
+  .calc-faq summary{font-size:16px}
+  .calc-faq .faq-answer{padding-right:0}
+}
 </style>
 
 <a class="skip" href="#main-content">Skip to content</a>
@@ -132,6 +165,47 @@ footer{background:var(--deep-header);color:#f3f5f8;padding:70px 0 32px}footer .f
 <div class="calc-actions"><button class="btn btn-dark" type="submit">CALCULATE MY RATES <span aria-hidden="true">↗</span></button><button id="reset" type="button">Reset</button></div><div class="inline-note" hidden="" id="error" role="alert" style="color:#9c3d36;margin-top:12px"></div>
 </form></div>
 <aside aria-live="polite" class="calc-output"><span class="output-heading">Your estimated business rates</span><div class="big-number" id="annual">—</div><div class="per">Per year · 2026–27</div><div class="monthly"><span>Estimated monthly business rates</span><b id="monthly">—</b></div><h3 class="breakhead">Calculation breakdown</h3><div class="breakdown"><div class="result-line"><span>Current Rateable Value</span><strong id="out-rv">—</strong></div><div class="result-line"><span>Business Rates Tax Rate</span><strong id="out-multiplier">—</strong></div><div class="result-line"><span id="out-basic-label">Basic Business Rates</span><strong id="out-basic">—</strong></div><div class="result-line" hidden="" id="city-line"><span>City of London premium</span><strong id="out-city">—</strong></div><div class="result-line" hidden="" id="brs-line"><span>Crossrail / BRS supplement</span><strong id="out-brs">—</strong></div><div class="result-line" hidden="" id="supp-line"><span>Additional Government Charge (1%)</span><strong id="out-supp">—</strong></div><div class="result-line" hidden="" id="total-rate-line"><span>Total Applicable Tax Rate</span><strong id="out-total-rate">—</strong></div></div><div class="result-total"><span>Estimated Annual Business Rates</span><strong id="out-total">—</strong></div><div class="output-cta"><h3>Could You Be Paying Less?</h3><p>You may be eligible for rate relief or a valuation review. Speak with a specialist to see if your assessment can be reduced.</p><a class="btn-specialist" href="https://www.evanspayne.com/let-us-check">Speak to a Business Rates Specialist <span aria-hidden="true">→</span></a></div><div class="calc-warning" id="disclaimer">This calculation is an estimate before applicable reliefs and adjustments. Your actual bill may differ.</div></aside>
+</div>
+</section>
+
+<section class="calc-lower" aria-label="About the business rates calculator">
+<div class="container">
+<div class="lower-intro">
+<h2>Business Rates Calculator UK</h2>
+<p>Calculate your estimated business rates liability with the Evans &amp; Payne Business Rates Calculator. Our online calculator helps commercial property owners, occupiers and business operators understand their potential business rates costs, plan their finances and identify opportunities to reduce unnecessary expenditure.</p>
+<p>Whether you occupy an office, retail shop, warehouse, restaurant or industrial property, our calculator provides a straightforward starting point for estimating your business rates liability.</p>
+</div>
+<div class="lower-blocks">
+<div class="lower-block">
+<h3>How Does Our Business Rates Calculator Work?</h3>
+<p>Business rates are calculated by multiplying your property's rateable value by the applicable business rates multiplier. Your final liability may vary depending on applicable reliefs, exemptions and transitional arrangements.</p>
+<p>Simply enter your property's rateable value and the relevant information into our calculator to estimate your business rates liability.</p>
+</div>
+<div class="lower-block">
+<h3>Could You Be Overpaying Your Business Rates?</h3>
+<p>Incorrect property valuations, inaccurate property assessments and unclaimed business rates relief can result in businesses paying more than necessary.</p>
+<p>At Evans &amp; Payne, our specialist surveyors review commercial property assessments, identify potential savings and provide professional guidance throughout the Check, Challenge and Appeal process.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="calc-faq" aria-labelledby="calc-faq-title">
+<div class="container">
+<h2 id="calc-faq-title">Frequently asked questions</h2>
+<div class="faq-list">
+<details><summary>What are business rates?</summary><div class="faq-answer"><p>Business rates are a tax charged on non-domestic properties in the UK, including offices, shops, restaurants, warehouses, factories and other commercial premises. The amount you pay depends on your property's rateable value, the applicable business rates multiplier and any reliefs or exemptions you qualify for. Business rates are generally collected by your local council.</p></div></details>
+<details><summary>How are business rates calculated in the UK?</summary><div class="faq-answer"><p>Business rates are calculated by multiplying your commercial property's rateable value by the applicable business rates multiplier.</p><p class="formula">Business Rates = Rateable Value × Applicable Multiplier</p><p>For 2026/27, the standard multiplier in England is 48%, while the small business multiplier is 43.2%. Different multipliers apply to qualifying retail, hospitality, leisure and high-value properties.</p><p>Use our business rates calculator to estimate your annual and monthly business rates before applicable reliefs and adjustments.</p></div></details>
+<details><summary>What is rateable value, and how is it determined?</summary><div class="faq-answer"><p>Rateable value is the estimated annual rental value of a commercial property on the open market at a specified valuation date. It is determined by considering factors such as property size, location, use and relevant rental evidence.</p><p>The 2026 business rates revaluation in England and Wales is based on rental values as of 1 April 2024. Your rateable value is not necessarily the same as your actual rent or the property's sale value.</p></div></details>
+<details><summary>Who is responsible for paying business rates on a commercial property?</summary><div class="faq-answer"><p>The occupier of a commercial property is generally responsible for paying business rates, whether they are a tenant or the property owner. If the property is unoccupied, responsibility normally falls on the person entitled to possession, which may be the landlord or leaseholder.</p><p>Certain exemptions and reliefs may reduce or remove this liability depending on the property's circumstances.</p></div></details>
+<details><summary>How can I reduce my business rates bill?</summary><div class="faq-answer"><p>You may be able to reduce your business rates bill by challenging an inaccurate rateable value, identifying applicable reliefs, correcting property assessment errors or reviewing changes to your premises.</p><p>Our business rates appeal specialists at Evans &amp; Payne can review your assessment, identify potential savings and advise you on the most appropriate steps to reduce your business rates liability.</p></div></details>
+<details><summary>What is Small Business Rate Relief (SBRR)?</summary><div class="faq-answer"><p>Small Business Rate Relief (SBRR) is a government scheme designed to reduce business rates for eligible businesses occupying properties with lower rateable values.</p><p>In England, eligible properties with a rateable value of £12,000 or less can receive 100% relief. Properties with rateable values between £12,000 and £15,000 may qualify for gradually reduced relief.</p></div></details>
+<details><summary>Am I eligible for small business rates relief?</summary><div class="faq-answer"><p>You may qualify for Small Business Rate Relief in England if your property's rateable value is below £15,000 and your business meets the relevant property occupation requirements.</p><p>Businesses occupying multiple properties may also qualify under certain conditions. Contact Evans &amp; Payne to discuss your eligibility and identify other reliefs that could reduce your business rates bill.</p></div></details>
+<details><summary>Can I appeal against my property's business rates valuation?</summary><div class="faq-answer"><p>Yes. If you believe your commercial property's rateable value is inaccurate or excessive, you can challenge the assessment.</p><p>In England, this is done through the Check, Challenge and Appeal process. Supporting evidence may include comparable rental values, incorrect property measurements or relevant changes in circumstances.</p><p>Evans &amp; Payne can assess your valuation, prepare supporting evidence and represent your interests throughout the process.</p></div></details>
+<details><summary>Can I claim business rates relief for multiple commercial properties?</summary><div class="faq-answer"><p>Yes, subject to specific eligibility requirements. In England, eligible businesses can retain Small Business Rate Relief on their main property after the initial protection period if each additional property has a rateable value of no more than £2,899 and their combined rateable value is below £20,000, or £28,000 in London.</p><p>Businesses taking on a second property on or after 27 November 2025 may also retain their existing relief for up to 36 months under the applicable rules.</p></div></details>
+<details><summary>Can I get business rates relief if my commercial property is temporarily closed?</summary><div class="faq-answer"><p>You may qualify for business rates relief if your commercial property is temporarily closed due to flooding, significant refurbishment, severe local disruption or other qualifying circumstances.</p><p>However, temporarily ceasing trading does not automatically remove your business rates liability. Our specialists can review your circumstances and advise whether a reduction, exemption or relief may be available.</p></div></details>
+<details><summary>Can I get business rates relief on empty property?</summary><div class="faq-answer"><p>Yes. In England, most eligible empty commercial properties receive 100% business rates relief for the first three months of vacancy. Qualifying industrial properties, including warehouses, may receive relief for six months.</p><p>Certain properties, such as listed buildings and properties with a rateable value below £2,900, may qualify for extended exemptions.</p><p>Our empty property rates specialists can review your property's circumstances, assess your eligibility and help identify opportunities to reduce your business rates liability.</p></div></details>
+</div>
 </div>
 </section>
 </main>
