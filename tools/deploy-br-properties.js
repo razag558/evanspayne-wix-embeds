@@ -63,29 +63,15 @@ function normalisePostcode(raw){
   return x.slice(0, -3) + ' ' + x.slice(-3);
 }
 
-function cookieFromHeaders(headers){
-  try {
-    if (headers && typeof headers.getSetCookie === 'function') {
-      const list = headers.getSetCookie();
-      if (list && list.length) return list.map(function(c){ return String(c).split(';')[0].trim(); }).filter(Boolean).join('; ');
-    }
-  } catch (e) {}
-  try {
-    const raw = headers && headers.get && headers.get('set-cookie');
-    if (!raw) return '';
-    return String(raw).split(/,(?=[^;]+?=)/).map(function(c){ return c.split(';')[0].trim(); }).filter(Boolean).join('; ');
-  } catch (e) { return ''; }
-}
-
-function mergeCookies(a, b){
-  const map = {};
-  String(a + ';' + b).split(';').forEach(function(part){
-    const p = part.trim();
-    if (!p || p.indexOf('=') < 0) return;
-    const i = p.indexOf('=');
-    map[p.slice(0, i)] = p.slice(i + 1);
-  });
-  return Object.keys(map).map(function(k){ return k + '=' + map[k]; }).join('; ');
+function decodeHtml(s){
+  return String(s || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\\s+/g, ' ')
+    .trim();
 }
 
 function regionFromAddress(address, postcode){
@@ -94,22 +80,34 @@ function regionFromAddress(address, postcode){
   if (pc.indexOf('BT') === 0) return 'ni';
   if (/^(CF|LL|LD|NP|SA|SY)\\d/.test(pc) || a.indexOf('WALES') >= 0) return 'wales';
   if (a.indexOf('CITY OF LONDON') >= 0) return 'city';
-  if (/, LONDON\\b/.test(a) || /^(E|EC|N|NW|SE|SW|W|WC)\\d/.test(pc)) return 'london';
+  if (a.indexOf(', LONDON') >= 0 || /^(E|EC|N|NW|SE|SW|W|WC)\\d/.test(pc)) return 'london';
   return 'england';
 }
 
 function parseSearchResults(html){
   const out = [];
   const seen = {};
-  const re = /href="(\\/business-rates-find\\/valuations\\/start\\/(\\d+))"[^>]*>\\s*([^<]+?)\\s*</gi;
+  const text = String(html || '');
+  const re = /<a[^>]*href="([^"]*?\\/business-rates-find\\/valuations\\/start\\/(\\d+))"[^>]*>([\\s\\S]*?)<\\/a>/gi;
   let m;
-  while ((m = re.exec(html))) {
+  while ((m = re.exec(text))) {
     const uarn = m[2];
     if (seen[uarn]) continue;
     seen[uarn] = 1;
-    const address = String(m[3] || '').replace(/&amp;/gi,'&').replace(/&nbsp;/gi,' ').replace(/\\s+/g, ' ').trim();
-    if (!address) continue;
+    const address = decodeHtml(m[3]);
+    if (!address || address.length < 5) continue;
+    if (/skip to|sign in|register|back|search again/i.test(address)) continue;
     out.push({ uarn: uarn, href: m[1], address: address });
+  }
+  if (!out.length) {
+    const re2 = /\\/business-rates-find\\/valuations\\/start\\/(\\d+)/g;
+    let m2;
+    while ((m2 = re2.exec(text))) {
+      const uarn = m2[1];
+      if (seen[uarn]) continue;
+      seen[uarn] = 1;
+      out.push({ uarn: uarn, href: '/business-rates-find/valuations/start/' + uarn, address: 'Property ' + uarn });
+    }
   }
   return out;
 }
@@ -118,7 +116,8 @@ function parseRateableValue(html){
   const patterns = [
     /govuk-heading-xl[^>]*>\\s*£([\\d,]+)/i,
     /Current\\s+1 April 2026[\\s\\S]{0,240}?£([\\d,]+)/i,
-    /This is the rateable value[\\s\\S]{0,80}?£([\\d,]+)/i
+    /This is the rateable value[\\s\\S]{0,80}?£([\\d,]+)/i,
+    />\\s*£([\\d,]{2,})\\s*</
   ];
   for (let i = 0; i < patterns.length; i++) {
     const m = String(html || '').match(patterns[i]);
@@ -131,10 +130,10 @@ function parseRateableValue(html){
 
 async function fetchHtml(url, opts){
   opts = opts || {};
-  const headers = Object.assign({ 'User-Agent': UA, Accept: 'text/html' }, opts.headers || {});
+  const headers = Object.assign({ 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml' }, opts.headers || {});
   const res = await fetch(url, { method: opts.method || 'GET', headers: headers, body: opts.body });
   const text = await res.text();
-  return { ok: res.ok, status: res.status, text: text, cookie: cookieFromHeaders(res.headers) };
+  return { ok: !!res.ok, status: res.status, text: text };
 }
 
 async function fetchRateableValue(uarn){
@@ -144,11 +143,14 @@ async function fetchRateableValue(uarn){
   return parseRateableValue(page.text);
 }
 
-async function lookupByPostcode(postcode, regionHint){
+async function lookupByPostcode(postcode, regionHint, debug){
   const start = await fetchHtml(VO + '/business-rates-find/search');
-  const csrfMatch = start.text.match(/name="csrfToken"\\s+value="([^"]+)"/);
-  if (!csrfMatch) throw new Error('Could not start Valuation Office search.');
-  let cookie = start.cookie || '';
+  const csrfMatch = start.text.match(/name=["']csrfToken["']\\s+value=["']([^"']+)["']/i) || start.text.match(/csrfToken["']?\\s*[:=]\\s*["']([^"']+)["']/i);
+  if (!csrfMatch) {
+    const err = new Error('Could not start Valuation Office search.');
+    err.debug = { startLen: (start.text || '').length, startStatus: start.status, snip: String(start.text || '').slice(0, 180) };
+    throw err;
+  }
 
   const body =
     'csrfToken=' + encodeURIComponent(csrfMatch[1]) +
@@ -161,13 +163,11 @@ async function lookupByPostcode(postcode, regionHint){
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
-      Cookie: cookie,
       Origin: VO,
       Referer: VO + '/business-rates-find/search'
     },
     body: body
   });
-  cookie = mergeCookies(cookie, posted.cookie || '');
 
   const list = parseSearchResults(posted.text).slice(0, 40);
   const values = await Promise.all(list.map(function(p){
@@ -177,23 +177,44 @@ async function lookupByPostcode(postcode, regionHint){
   const properties = [];
   for (let i = 0; i < list.length; i++) {
     const rv = values[i];
-    if (!Number.isInteger(rv)) continue;
     const region = regionHint || regionFromAddress(list[i].address, postcode);
-    properties.push({
-      address: list[i].address,
-      uarn: list[i].uarn,
-      rateable_value: rv,
-      region: region
-    });
+    if (Number.isInteger(rv)) {
+      properties.push({
+        address: list[i].address,
+        uarn: list[i].uarn,
+        rateable_value: rv,
+        region: region
+      });
+    } else if (debug) {
+      properties.push({
+        address: list[i].address,
+        uarn: list[i].uarn,
+        rateable_value: null,
+        region: region
+      });
+    }
   }
 
-  return {
+  const payload = {
     source: 'Valuation Office rating list (public find service)',
     as_of: new Date().toISOString().slice(0, 10),
     postcode: postcode,
-    count: properties.length,
-    properties: properties
+    count: properties.filter(function(p){ return Number.isInteger(p.rateable_value); }).length,
+    properties: properties.filter(function(p){ return Number.isInteger(p.rateable_value); })
   };
+  if (debug) {
+    payload.debug = {
+      startStatus: start.status,
+      postedStatus: posted.status,
+      postedLen: (posted.text || '').length,
+      hasResults: /Search results/i.test(posted.text || ''),
+      hasValuationLink: /valuations\\/start\\//i.test(posted.text || ''),
+      parsed: list.length,
+      snip: String(posted.text || '').replace(/\\s+/g, ' ').slice(0, 280)
+    };
+    payload.raw_properties = properties;
+  }
+  return payload;
 }
 
 export async function get_businessRatesProperties(request) {
@@ -203,10 +224,11 @@ export async function get_businessRatesProperties(request) {
     if (!postcode) return jsonBad({ error: 'Enter a full valid UK postcode.' });
     const region = String(q.region || '');
     const hint = ['england','london','city','wales'].indexOf(region) >= 0 ? region : '';
-    const data = await lookupByPostcode(postcode, hint);
+    const debug = String(q.debug || '') === '1';
+    const data = await lookupByPostcode(postcode, hint, debug);
     return jsonOk(data);
   } catch (e) {
-    return jsonErr({ error: String(e && (e.message || e)) });
+    return jsonErr({ error: String(e && (e.message || e)), debug: e && e.debug });
   }
 }
 
