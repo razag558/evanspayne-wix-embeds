@@ -1,4 +1,4 @@
-<!-- ep-build:calcUi3 -->
+<!-- ep-build:calcUi4 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -350,16 +350,32 @@ refresh();
 (function(){
   var last=0;
   function contentHeight(){
-    var max=0, nodes=document.body?document.body.children:[];
+    var max=0, y=window.pageYOffset||0;
+    function consider(el){
+      if(!el||!el.getBoundingClientRect) return;
+      var cs=getComputedStyle(el);
+      if(cs.display==='none'||cs.position==='fixed') return;
+      var r=el.getBoundingClientRect();
+      var bottom=r.bottom+y+(parseFloat(cs.marginBottom)||0);
+      if(bottom>max) max=bottom;
+    }
+    var nodes=document.body?document.body.children:[];
     for(var i=0;i<nodes.length;i++){
       var el=nodes[i], tag=el.tagName;
       if(tag==='SCRIPT'||tag==='STYLE'||tag==='LINK'||tag==='NOSCRIPT'||tag==='TEMPLATE') continue;
-      var cs=getComputedStyle(el);
-      if(cs.display==='none'||cs.position==='fixed') continue;
-      var r=el.getBoundingClientRect();
-      var bottom=r.bottom+(window.pageYOffset||0)+(parseFloat(cs.marginBottom)||0);
-      if(bottom>max) max=bottom;
+      consider(el);
     }
+    ['main','#main-content','.calc-lower','.calc-faq','.calculator-wrap'].forEach(function(sel){
+      var n=document.querySelector(sel);
+      if(n) consider(n);
+    });
+    var scrollish=Math.max(
+      document.documentElement?document.documentElement.scrollHeight:0,
+      document.body?document.body.scrollHeight:0,
+      document.documentElement?document.documentElement.offsetHeight:0,
+      document.body?document.body.offsetHeight:0
+    );
+    if(scrollish>max) max=scrollish;
     return Math.ceil(max);
   }
   function post(force){
