@@ -1,4 +1,4 @@
-<!-- ep-build:calcPad20 -->
+<!-- ep-build:calcContentPad1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -50,13 +50,29 @@ footer{background:#0b1b2e;color:#b8c8d5;padding:47px 0 28px}footer .foot-grid{di
 .ep-consultation{border-radius:4px;background:#031226;color:#fff;padding:15px 24px;font-size:15px;text-transform:uppercase;font-weight:500;white-space:nowrap}
 .ep-consultation:hover{background:#183752}
 .ep-mobile-toggle{display:none;border:1px solid #cbd5dd;padding:10px 14px;background:#fff;color:#031226;font-size:22px}
-/* Whole page: 20px left + right padding */
-#main-content{padding-left:20px!important;padding-right:20px!important;box-sizing:border-box!important}
-.container{width:100%!important;max-width:none!important;margin-inline:auto!important}
+/* Whole page + content: keep text inset so it never clips */
+#main-content{padding-left:20px!important;padding-right:20px!important;box-sizing:border-box!important;overflow-x:hidden!important}
+.container{
+  width:100%!important;
+  max-width:none!important;
+  margin-inline:auto!important;
+  padding-left:20px!important;
+  padding-right:20px!important;
+  box-sizing:border-box!important;
+}
 .calculator-wrap.container,
 .calc-lower-band > .container,
 .calc-faq > .container,
-.hero > .container{width:100%!important;max-width:none!important}
+.hero > .container{
+  width:100%!important;
+  max-width:none!important;
+  padding-left:20px!important;
+  padding-right:20px!important;
+  box-sizing:border-box!important;
+}
+.hero > .container{padding-top:65px!important;padding-bottom:80px!important}
+.hero h1,h1{max-width:100%!important;overflow-wrap:anywhere;word-break:break-word}
+.hero-note,.hero-period{max-width:100%!important;box-sizing:border-box}
 .calc-card{grid-template-columns:1.11fr .89fr}
 .calc-input{padding:49px clamp(26px,4vw,57px) 44px}
 .calc-input h2{font-size:clamp(30px,3vw,40px);line-height:1.28;margin-bottom:32px}
@@ -103,7 +119,8 @@ footer{background:#0b1b2e;color:#b8c8d5;padding:47px 0 28px}footer .foot-grid{di
   .calculator-wrap.container,
   .calc-lower-band > .container,
   .calc-faq > .container,
-  .hero > .container{width:100%}
+  .hero > .container{width:100%;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box!important}
+  .hero > .container{padding-top:51px!important;padding-bottom:78px!important}
   #main-content{padding-left:20px!important;padding-right:20px!important}
   .calc-input{padding:32px 24px}
   .calc-output{padding:36px 25px}
