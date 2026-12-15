@@ -347,10 +347,24 @@
     }
 
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
-    if(data.type==='ep-scroll-to'&&typeof data.y==='number'){var _fs=document.querySelectorAll('iframe'),_f=null;for(var _i=0;_i<_fs.length;_i++){try{if(_fs[_i].contentWindow===e.source){_f=_fs[_i];break}}catch(_e){}}if(!_f)return;var _r=_f.getBoundingClientRect(),_o=typeof data.offset==='number'?data.offset:90,_t=(window.scrollY||window.pageYOffset||0)+_r.top+Number(data.y)-_o-8;try{window.scrollTo({top:Math.max(0,_t),behavior:'smooth'})}catch(_e2){window.scrollTo(0,Math.max(0,_t))}return;}
+    if(data.type==='ep-scroll-to'&&typeof data.y==='number'){var _fs=document.querySelectorAll('iframe'),_f=null;for(var _i=0;_i<_fs.length;_i++){try{if(_fs[_i].contentWindow===e.source){_f=_fs[_i];break}}catch(_e){}}if(!_f)return;var _r=_f.getBoundingClientRect(),_o=typeof data.offset==='number'?data.offset:90,_t=(window.scrollY||window.pageYOffset||0)+_r.top+Number(data.y)-_o-8;try{window.scrollTo({top:Math.max(0,_t),behavior:'auto'})}catch(_e2){window.scrollTo(0,Math.max(0,_t))}return;}
     if (data.type === 'ep-wheel') {
       var dx = Number(data.deltaX) || 0, dy = Number(data.deltaY) || 0;
-      if (dx || dy) { try { window.scrollBy(dx, dy); } catch (err) {} }
+      if (!dx && !dy) return;
+      window.__epWheelPendingX = (window.__epWheelPendingX || 0) + dx;
+      window.__epWheelPendingY = (window.__epWheelPendingY || 0) + dy;
+      if (!window.__epWheelRaf) {
+        window.__epWheelRaf = requestAnimationFrame(function () {
+          window.__epWheelRaf = 0;
+          var x = window.__epWheelPendingX || 0;
+          var y = window.__epWheelPendingY || 0;
+          window.__epWheelPendingX = 0;
+          window.__epWheelPendingY = 0;
+          if (x || y) {
+            try { window.scrollBy(x, y); } catch (err) {}
+          }
+        });
+      }
       return;
     }
   });
