@@ -490,7 +490,8 @@
   }
 
   /* Wix can re-render and reset inline styles; keep the fitted sizes applied.
-     Skip while scrolling so we don't fight the user's upward scroll. */
+     Skip while scrolling. Only restore if Wix collapsed the frame a lot —
+     tiny diffs every second cause visible blink. */
   setInterval(function () {
     var scrolling =
       window.__epScrollActive ||
@@ -499,19 +500,17 @@
     for (var i = 0; i < fitFrames.length; i++) {
       var rec = fitFrames[i];
       if (!rec.h || !document.contains(rec.frame)) continue;
-      if (rec.pendingH && Math.abs(rec.pendingH - rec.h) >= 6) {
-        /* Apply deferred size only after scroll is idle. */
-        if (rec.pendingH > rec.h || Math.abs(rec.pendingH - rec.h) > 40) {
-          rec.h = rec.pendingH;
-          rec.pendingH = 0;
-          epApplyFit(rec);
-          continue;
-        }
+      if (rec.pendingH && rec.pendingH > rec.h + 8) {
+        rec.h = rec.pendingH;
         rec.pendingH = 0;
+        epApplyFit(rec);
+        continue;
       }
-      if (Math.abs(Math.round(rec.frame.getBoundingClientRect().height) - rec.h) > 3) epApplyFit(rec);
+      rec.pendingH = 0;
+      var cur = Math.round(rec.frame.getBoundingClientRect().height);
+      if (rec.h - cur > 40) epApplyFit(rec);
     }
-  }, 1000);
+  }, 2000);
 
   function findFooterFrame() {
     var frames = document.querySelectorAll('iframe');
