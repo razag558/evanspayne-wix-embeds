@@ -508,6 +508,62 @@
     }
   }
 
+  /* Wix Thunderbolt sometimes leaves page HtmlComponents as empty shells (URL is in
+     siteassets props, but no iframe mounts). Repair by injecting the published URL. */
+  function repairEmptyHtmlEmbeds() {
+    function parseMap(text) {
+      var map = {};
+      var re = /"(comp-[^"]+)"\s*:\s*\{[^{}]*"url"\s*:\s*"(https:[^"]*evanspayne-wix-embeds[^"]*)"/g;
+      var m;
+      while ((m = re.exec(text))) {
+        map[m[1]] = m[2].replace(/&amp;/g, '&').replace(/\\u0026/g, '&');
+      }
+      return map;
+    }
+    function applyMap(map) {
+      var filled = 0;
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el || el.querySelector('iframe') || el.querySelector('wix-iframe')) return;
+        var url = map[id];
+        if (!url || /wix-header-embed|wix-footer-embed/i.test(url)) return;
+        var iframe = document.createElement('iframe');
+        iframe.className = 'xxJnkq';
+        iframe.title = 'Embedded Content';
+        iframe.setAttribute('allow', 'fullscreen');
+        iframe.setAttribute('loading', 'eager');
+        iframe.src = url;
+        iframe.style.cssText = 'width:100%;height:100%;border:0;display:block;min-height:480px;background:#fff';
+        el.appendChild(iframe);
+        filled++;
+      });
+      return filled;
+    }
+    function run() {
+      var entries = performance.getEntriesByType('resource').map(function (e) { return e.name; }).filter(function (u) {
+        return /module=thunderbolt-features/.test(u);
+      });
+      if (!entries.length) return;
+      var i = 0;
+      function next() {
+        if (i >= entries.length) return;
+        var u = entries[i++];
+        fetch(u, { cache: 'force-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+          var map = parseMap(t);
+          if (Object.keys(map).length) applyMap(map);
+          next();
+        }).catch(next);
+      }
+      next();
+    }
+    run();
+    setTimeout(run, 1200);
+    setTimeout(run, 3500);
+    setTimeout(run, 7000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', repairEmptyHtmlEmbeds);
+  else repairEmptyHtmlEmbeds();
+
   function sizeHeaderFrame(height, overlay, dd) {
     var h = Math.ceil(Number(height) || 0);
     if (!isFinite(h) || h < 70) h = HEADER_BASE_H;
