@@ -110,9 +110,11 @@ footer{background:var(--deep);color:#f3f5f8;padding:70px 0 32px}.foot-grid{displ
 .photo-caption{position:absolute;right:12px;bottom:12px;background:rgba(3,15,32,.78);color:#fff;padding:4px 9px;font-size:11px;letter-spacing:.01em;border-radius:2px}
 
 /* Hero image framing from Final layout; retain team in wide photograph. */
-@media(min-width:1201px){.lease-hero{grid-template-columns:42% 58%}.lease-hero .hero-photo img{object-position:right center}}
+@media(min-width:1201px){.lease-hero{grid-template-columns:minmax(0,46%) minmax(0,54%)}.lease-hero .hero-photo img{object-position:right center}}
 @media(min-width:801px) and (max-width:1200px){.lease-hero{grid-template-columns:1fr}.lease-hero .hero-photo{min-height:0;aspect-ratio:16/9}.lease-hero .hero-photo img{object-position:right center}}
 @media(max-width:800px){.lease-hero .hero-photo{min-height:0;aspect-ratio:16/9}.lease-hero .hero-photo img{object-position:right center}}
+.lease-hero .hero-copy{min-width:0;overflow:hidden;position:relative;z-index:1}
+.lease-hero .hero-photo{min-width:0;z-index:0}
 .lease-hero .rics img{width:36px;height:auto;object-fit:contain}
 .lease-hero .hero-actions .btn.secondary{background:transparent;color:var(--navy);border:1px solid #c7d0d5}
 .lease-hero .hero-actions .btn.secondary:hover{background:#fff;border-color:var(--navy)}
@@ -132,9 +134,10 @@ footer{background:var(--deep);color:#f3f5f8;padding:70px 0 32px}.foot-grid{displ
 .partner-contact .vcard-link:hover{background:var(--pale)}
 @media(max-width:800px){.partner-portrait-group{width:min(280px,100%)}}
 
-.lease-hero h1{max-width:100%;font-size:clamp(32px,2.9vw,48px);line-height:1.16}
-.lease-hero h1 .h1-line{display:block;white-space:nowrap}
-@media(max-width:800px){.lease-hero h1{font-size:clamp(34px,7vw,46px);}.lease-hero h1 .h1-line{white-space:normal}}
+.lease-hero h1{max-width:100%;font-size:clamp(30px,2.55vw,46px);line-height:1.16;overflow-wrap:anywhere}
+.lease-hero h1 .h1-line{display:block;white-space:normal}
+@media(min-width:1400px){.lease-hero h1 .h1-line{white-space:nowrap}}
+@media(max-width:800px){.lease-hero h1{font-size:clamp(34px,7vw,46px)}}
 
 </style>
 <a class="skip" href="#main-content">Skip to content</a>
