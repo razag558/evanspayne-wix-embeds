@@ -1,4 +1,4 @@
-<!-- ep-build:teamScrollSmooth2 -->
+<!-- ep-build:teamScrollOwn4 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -10,15 +10,20 @@ main.w-full,main{padding-top:0!important;margin-top:0!important}
 </style>
 <script id="ep-wheel-bridge">
 (function(){
-  /* Immediate forward — no rAF coalesce. Parent scroll must track the wheel 1:1
-     or upward motion feels like it "takes breaks". */
   function send(dx, dy){
     if(!dx && !dy) return;
     try{ parent.postMessage({type:'ep-wheel',deltaY:dy,deltaX:dx},'*'); }catch(err){}
   }
+  function markActive(){
+    try{ parent.postMessage({type:'ep-scroll-active', active:1},'*'); }catch(e){}
+  }
+  /* Non-passive so we can preventDefault and stop Chrome scroll-chaining
+     (the source of upward scroll "breaks" inside overflow:hidden embeds). */
   window.addEventListener('wheel', function(e){
+    e.preventDefault();
+    markActive();
     send(e.deltaX||0, e.deltaY||0);
-  }, {passive:true, capture:true});
+  }, {passive:false, capture:true});
   var lastY=null;
   window.addEventListener('touchstart', function(e){
     if(!e.touches||!e.touches.length) return;
@@ -29,19 +34,11 @@ main.w-full,main{padding-top:0!important;margin-top:0!important}
     var y=e.touches[0].clientY;
     var dy=lastY-y;
     lastY=y;
-    if(dy) send(0, dy);
-  }, {passive:true, capture:true});
-  /* Tell parent we are actively scrolling so it must not resize the iframe. */
-  var idleTimer=null;
-  function markScroll(){
-    try{ parent.postMessage({type:'ep-scroll-active', active:1},'*'); }catch(e){}
-    if(idleTimer) clearTimeout(idleTimer);
-    idleTimer=setTimeout(function(){
-      try{ parent.postMessage({type:'ep-scroll-active', active:0},'*'); }catch(e){}
-    }, 180);
-  }
-  window.addEventListener('wheel', markScroll, {passive:true, capture:true});
-  window.addEventListener('touchmove', markScroll, {passive:true, capture:true});
+    if(!dy) return;
+    try{ e.preventDefault(); }catch(err){}
+    markActive();
+    send(0, dy);
+  }, {passive:false, capture:true});
 })();
 </script>
 <title>Meet the Team | Evans &amp; Payne</title>
@@ -351,9 +348,9 @@ document.querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click
 <script id="ep-autofit-report">
 (function(){
   var last=0;
+  var locked=false;
   var scrolling=false;
   var scrollIdle=null;
-  var pending=null;
 
   function contentHeight(){
     var max=0, nodes=document.body?document.body.children:[];
@@ -366,22 +363,17 @@ document.querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click
       var bottom=r.bottom+(window.pageYOffset||0)+(parseFloat(cs.marginBottom)||0);
       if(bottom>max) max=bottom;
     }
-    return Math.ceil(max);
+    /* Small pad so the last section is never clipped if fonts settle. */
+    return Math.ceil(max + 8);
   }
 
-  function post(force, allowShrink){
+  function post(force){
+    if(locked && !force) return;
     try{
       var h=contentHeight();
       if(!h) return;
-      /* Never shrink while the user is scrolling — that is what causes upward "breaks". */
-      if(scrolling && !force){
-        pending={h:h, allowShrink:!!allowShrink};
-        return;
-      }
-      if(!force && last && h < last && !allowShrink){
-        /* Monotonic grow only until settled. */
-        return;
-      }
+      if(scrolling && !force) return;
+      if(last && h < last) h = last; /* never shrink */
       if(!force && Math.abs(h-last)<6) return;
       last=h;
       parent.postMessage({type:'ep-embed-height', autofit:1, height:h, page:document.title||''}, '*');
@@ -391,27 +383,23 @@ document.querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click
   function onScrollSignal(){
     scrolling=true;
     if(scrollIdle) clearTimeout(scrollIdle);
-    scrollIdle=setTimeout(function(){
-      scrolling=false;
-      if(pending){
-        var p=pending; pending=null;
-        /* After scroll settles, allow a one-time shrink if content really shortened. */
-        post(false, true);
-        if(p.h > last) post(false, false);
-      }
-    }, 220);
+    scrollIdle=setTimeout(function(){ scrolling=false; }, 250);
   }
-
   window.addEventListener('wheel', onScrollSignal, {passive:true, capture:true});
   window.addEventListener('touchmove', onScrollSignal, {passive:true, capture:true});
 
-  post(true, true);
-  window.addEventListener('load', function(){ post(true, true); });
-  window.addEventListener('resize', function(){ if(!scrolling) post(false, true); });
-  [300,1000,2500,5000].forEach(function(t){ setTimeout(function(){ post(false, false); }, t); });
-  /* No setInterval — periodic height posts during idle scroll feel like stutter. */
+  post(true);
+  window.addEventListener('load', function(){ post(true); });
+  /* Grow-only while images decode, then LOCK so scroll never fights layout. */
+  [400,1200,2500,4500].forEach(function(t, idx){
+    setTimeout(function(){
+      post(false);
+      if(idx===3) locked=true;
+    }, t);
+  });
   document.addEventListener('load', function(ev){
-    if(ev.target&&ev.target.tagName==='IMG') post(false, false);
+    if(locked) return;
+    if(ev.target&&ev.target.tagName==='IMG') post(false);
   }, true);
 })();
 </script>
