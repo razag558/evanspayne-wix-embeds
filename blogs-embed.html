@@ -1,0 +1,434 @@
+<!-- ep-build:blogsCms1 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Blogs | Evans &amp; Payne LLP</title>
+<meta name="description" content="Articles and commentary on business rates, valuations and commercial leases from Evans &amp; Payne LLP."/>
+<style>
+  :root{
+    --navy:#0a192b;
+    --navy2:#142c43;
+    --navy3:#081627;
+    --gold:#ba9359;
+    --goldlight:#e5cba6;
+    --ink:#14283a;
+    --muted:#607080;
+    --paper:#f7f7f4;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{width:min(1160px,calc(100% - 56px));margin:0 auto}
+
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse 80% 120% at 100% 0%,rgba(186,147,89,.16),transparent 55%),
+      linear-gradient(115deg,#071525 0%,var(--navy) 48%,var(--navy2) 100%);
+    color:#fff;
+    padding:56px 0 48px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--gold),transparent 70%);
+  }
+  .eyebrow{
+    margin:0 0 12px;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold);
+  }
+  .hero h1{
+    margin:0 0 12px;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(28px,3.4vw,42px);
+    letter-spacing:-.04em;
+    line-height:1.2;
+    max-width:720px;
+  }
+  .hero p{
+    margin:0;
+    max-width:560px;
+    font-size:15px;
+    line-height:1.7;
+    color:#c5d0da;
+  }
+
+  .listing{
+    padding:56px 0 72px;
+    background:#fff;
+  }
+  .listing-head{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:28px;
+  }
+  .listing-head h2{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(22px,2.4vw,30px);
+    letter-spacing:-.03em;
+    color:var(--navy);
+  }
+  .listing-head p{
+    margin:8px 0 0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--muted);
+    max-width:420px;
+  }
+  .status{
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .card{
+    display:flex;
+    flex-direction:column;
+    border:1px solid #e4e9ee;
+    background:#fff;
+    min-height:100%;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .card:hover{
+    border-color:rgba(186,147,89,.55);
+    box-shadow:0 10px 28px rgba(10,25,43,.08);
+  }
+  .card-media{
+    aspect-ratio:16/10;
+    background:
+      linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+    overflow:hidden;
+  }
+  .card-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .card-body{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding:20px 18px 18px;
+    flex:1;
+  }
+  .card-meta{
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+  }
+  .card-title{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:20px;
+    line-height:1.35;
+    letter-spacing:-.02em;
+    color:var(--navy);
+  }
+  .card-excerpt{
+    margin:0;
+    font-size:14px;
+    line-height:1.65;
+    color:var(--muted);
+    flex:1;
+  }
+  .card-link{
+    margin-top:8px;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--navy);
+    border-bottom:1px solid var(--gold);
+    align-self:flex-start;
+    padding-bottom:3px;
+  }
+  .card:hover .card-link{color:var(--gold)}
+
+  .empty{
+    border:1px dashed #d5dde5;
+    padding:42px 28px;
+    text-align:center;
+    color:var(--muted);
+    background:var(--paper);
+  }
+  .empty strong{
+    display:block;
+    margin-bottom:8px;
+    font-family:var(--serif);
+    font-size:22px;
+    color:var(--navy);
+    font-weight:400;
+  }
+
+  .news-note{
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px solid #e6ebf0;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .news-note a{
+    color:var(--navy);
+    font-weight:700;
+    border-bottom:1px solid var(--gold);
+  }
+
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 36px)}
+    .hero{padding:44px 0 38px}
+    .listing{padding:40px 0 56px}
+    .listing-head{flex-direction:column;align-items:flex-start}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+  <section class="hero" aria-label="Blogs">
+    <div class="wrap">
+      <p class="eyebrow">Articles &amp; commentary</p>
+      <h1>Blogs</h1>
+      <p>Practical insight on business rates, valuations and commercial lease issues from Evans &amp; Payne LLP.</p>
+    </div>
+  </section>
+
+  <section class="listing" aria-label="Blog posts">
+    <div class="wrap">
+      <div class="listing-head">
+        <div>
+          <h2>Latest blogs</h2>
+          <p>CMS posts with type <strong>Blog</strong> appear here. News stays on the existing News page.</p>
+        </div>
+        <div class="status" id="postStatus">Loading…</div>
+      </div>
+      <div class="grid" id="postsGrid" aria-live="polite"></div>
+      <div class="empty" id="postsEmpty" hidden>
+        <strong>No blog posts yet</strong>
+        Add items to the shared CMS posts collection and set <em>type</em> to Blog.
+      </div>
+      <p class="news-note">Looking for briefings and updates? Visit our <a href="https://www.evanspayne.com/newsep" target="_top">News page</a>.</p>
+    </div>
+  </section>
+
+<script id="ep-blogs-cms">
+(function(){
+  var TYPE_FILTER = 'blog';
+  var grid = document.getElementById('postsGrid');
+  var empty = document.getElementById('postsEmpty');
+  var statusEl = document.getElementById('postStatus');
+
+  function siteBase(){
+    try{
+      var q=new URLSearchParams(window.location.search||'').get('siteBase');
+      if(q) return String(q).replace(/\/$/,'');
+    }catch(e){}
+    try{
+      var ref=document.referrer||'';
+      if(/\.wixsite\.com/i.test(ref)){
+        var u=new URL(ref);
+        var seg=(u.pathname||'/').split('/').filter(Boolean)[0]||'';
+        return u.origin+(seg?'/'+seg:'');
+      }
+    }catch(e){}
+    return '';
+  }
+
+  function mapHref(href){
+    if(!href) return href;
+    try{
+      var u=new URL(href, 'https://www.evanspayne.com');
+      if(!/(^|\.)evanspayne\.com$/i.test(u.hostname)) return href;
+      var base=siteBase();
+      if(!base) return href;
+      return base + (u.pathname||'/') + (u.search||'') + (u.hash||'');
+    }catch(e){ return href; }
+  }
+
+  function stripHtml(html){
+    return String(html==null?'':html)
+      .replace(/<br\s*\/?>/gi,' ')
+      .replace(/<[^>]+>/g,' ')
+      .replace(/&nbsp;/gi,' ')
+      .replace(/&amp;/gi,'&')
+      .replace(/&lt;/gi,'<')
+      .replace(/&gt;/gi,'>')
+      .replace(/&#\d+;/g,'')
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+
+  function imgUrl(img){
+    if(!img) return '';
+    if(typeof img==='object'){
+      img = img.src || img.url || img.fileUrl || '';
+    }
+    img = String(img||'');
+    if(!img) return '';
+    var m=img.match(/^wix:image:\/\/v1\/([^\/#]+)/i);
+    if(m) return 'https://static.wixstatic.com/media/'+m[1];
+    if(/^https?:\/\//i.test(img)) return img;
+    if(/^[^\s\/]+\.(jpg|jpeg|png|webp|gif)/i.test(img)) return 'https://static.wixstatic.com/media/'+img;
+    return img;
+  }
+
+  function formatDate(value){
+    if(!value) return '';
+    try{
+      var d = value instanceof Date ? value : new Date(value);
+      if(isNaN(d.getTime())) return String(value);
+      return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    }catch(e){ return String(value); }
+  }
+
+  function normalizeType(value){
+    return String(value==null?'':value).trim().toLowerCase();
+  }
+
+  function postHref(item){
+    var slug = item.slug || item.postSlug || item.urlSlug || '';
+    var link = item.link || item.url || item.href || '';
+    if(link) return mapHref(link);
+    if(slug){
+      if(/^https?:\/\//i.test(slug) || slug.charAt(0)==='/') return mapHref(slug);
+      return mapHref('https://www.evanspayne.com/blogs-html/' + encodeURIComponent(slug));
+    }
+    return mapHref('https://www.evanspayne.com/blogs-html');
+  }
+
+  function normalizePost(raw){
+    if(!raw || typeof raw!=='object') return null;
+    var title = raw.title || raw.name || raw.headline || '';
+    var excerpt = raw.excerpt || raw.summary || raw.subtitle || raw.description || '';
+    if(!excerpt && (raw.body || raw.richContent || raw.wxRchTxt_sTxt0 || raw.richtext_sTxt0)){
+      excerpt = stripHtml(raw.body || raw.richContent || raw.wxRchTxt_sTxt0 || raw.richtext_sTxt0).slice(0,180);
+    } else {
+      excerpt = stripHtml(excerpt).slice(0,180);
+    }
+    var type = normalizeType(raw.type || raw.postType || raw.category || raw.contentType || 'blog');
+    return {
+      title: title,
+      excerpt: excerpt,
+      type: type,
+      date: formatDate(raw.publishDate || raw.date || raw.publishedDate || raw._createdDate),
+      image: imgUrl(raw.cover || raw.image || raw.photo || raw.thumbnail),
+      href: postHref(raw),
+      featured: !!(raw.featured || raw.isFeatured || raw.topPost)
+    };
+  }
+
+  function isBlog(item){
+    if(!item) return false;
+    if(!item.type) return true; // legacy / untyped → blogs page
+    return item.type === TYPE_FILTER;
+  }
+
+  function escapeHtml(s){
+    return String(s==null?'':s)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  function cardHtml(item){
+    var media = item.image
+      ? '<div class="card-media"><img alt="" loading="lazy" decoding="async" src="'+escapeHtml(item.image)+'"/></div>'
+      : '<div class="card-media" aria-hidden="true"></div>';
+    var meta = item.date ? '<div class="card-meta">'+escapeHtml(item.date)+'</div>' : '<div class="card-meta">Blog</div>';
+    var excerpt = item.excerpt ? '<p class="card-excerpt">'+escapeHtml(item.excerpt)+(item.excerpt.length>=180?'…':'')+'</p>' : '';
+    return '<a class="card" target="_top" href="'+escapeHtml(item.href)+'">'+
+      media+
+      '<div class="card-body">'+
+        meta+
+        '<h3 class="card-title">'+escapeHtml(item.title || 'Untitled')+'</h3>'+
+        excerpt+
+        '<span class="card-link">Read article</span>'+
+      '</div></a>';
+  }
+
+  function render(items){
+    var posts = (items||[]).map(normalizePost).filter(isBlog);
+    posts.sort(function(a,b){
+      if(a.featured && !b.featured) return -1;
+      if(!a.featured && b.featured) return 1;
+      return 0;
+    });
+    if(!posts.length){
+      grid.innerHTML = '';
+      empty.hidden = false;
+      statusEl.textContent = '0 posts';
+      sendH();
+      return;
+    }
+    empty.hidden = true;
+    grid.innerHTML = posts.map(cardHtml).join('');
+    statusEl.textContent = posts.length + (posts.length===1?' post':' posts');
+    sendH();
+  }
+
+  function sendH(){
+    var h=Math.ceil(document.body.scrollHeight||document.documentElement.scrollHeight||0);
+    try{ parent.postMessage({type:'ep-embed-height', autofit:1, height:h, page:'blogs'}, '*'); }catch(e){}
+  }
+
+  function requestPosts(){
+    try{ parent.postMessage({type:'ep-request-posts', contentType:'blog'}, '*'); }catch(e){}
+  }
+
+  window.addEventListener('message', function(event){
+    var data = event && event.data;
+    if(!data || typeof data!=='object') return;
+    if(data.type==='ep-cms-posts'){
+      render(data.items||[]);
+    }
+  });
+
+  // Safe link rewrite for static anchors
+  try{
+    var links=document.querySelectorAll('a[href]');
+    for(var i=0;i<links.length;i++){
+      var mapped=mapHref(links[i].getAttribute('href')||'');
+      if(mapped) links[i].setAttribute('href', mapped);
+    }
+  }catch(e){}
+
+  render([]);
+  statusEl.textContent = 'Waiting for CMS…';
+  requestPosts();
+  sendH();
+  window.addEventListener('load', sendH);
+  setTimeout(sendH, 300);
+  setTimeout(requestPosts, 800);
+})();
+</script>
+</body>
+</html>
