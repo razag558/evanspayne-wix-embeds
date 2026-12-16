@@ -418,23 +418,7 @@
     try{ parent.postMessage({type:'ep-request-posts', contentType:'blog'}, '*'); }catch(e){}
   }
 
-  window.addEventListener('message', function(event){
-    var data = event && event.data;
-    if(!data || typeof data!=='object') return;
-    if(data.type==='ep-cms-posts'){
-      render(data.items||[]);
-    }
-  });
-
-  // Safe link rewrite for static anchors
-  try{
-    var links=document.querySelectorAll('a[href]');
-    for(var i=0;i<links.length;i++){
-      var mapped=mapHref(links[i].getAttribute('href')||'');
-      if(mapped) links[i].setAttribute('href', mapped);
-    }
-  }catch(e){}
-
+  var gotCms = false;
   var FALLBACK = [
     {
       title: 'Business Rates Checklist for Occupiers in 2026',
@@ -462,15 +446,29 @@
     }
   ];
 
-  var gotCms = false;
-  var _render = render;
-  render = function(items){
-    gotCms = true;
-    _render(items);
-  };
+  window.addEventListener('message', function(event){
+    var data = event && event.data;
+    if(!data || typeof data!=='object') return;
+    if(data.type==='ep-cms-posts'){
+      var items = data.items||[];
+      if(items.length){
+        gotCms = true;
+        render(items);
+      }
+    }
+  });
 
-  _render([]);
-  statusEl.textContent = 'Waiting for CMS…';
+  // Safe link rewrite for static anchors
+  try{
+    var links=document.querySelectorAll('a[href]');
+    for(var i=0;i<links.length;i++){
+      var mapped=mapHref(links[i].getAttribute('href')||'');
+      if(mapped) links[i].setAttribute('href', mapped);
+    }
+  }catch(e){}
+
+  render([]);
+  statusEl.textContent = 'Loading posts…';
   requestPosts();
   sendH();
   window.addEventListener('load', sendH);
@@ -479,7 +477,7 @@
   setTimeout(function(){
     if(!gotCms){
       statusEl.textContent = 'Latest posts';
-      _render(FALLBACK);
+      render(FALLBACK);
     }
   }, 1800);
 })();
