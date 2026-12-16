@@ -1,4 +1,4 @@
-<!-- ep-build:blogsCms3 -->
+<!-- ep-build:catBlog1 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -226,22 +226,26 @@
       <div class="listing-head">
         <div>
           <h2>Latest blogs</h2>
-          <p>CMS posts with type <strong>Blog</strong> appear here. News stays on the existing News page.</p>
+          <p>Posts tagged with the <strong>Blog</strong> category in Wix Blog appear here.</p>
         </div>
         <div class="status" id="postStatus">Loading…</div>
       </div>
       <div class="grid" id="postsGrid" aria-live="polite"></div>
       <div class="empty" id="postsEmpty" hidden>
         <strong>No blog posts yet</strong>
-        Add items to the shared CMS posts collection and set <em>type</em> to Blog.
+        In Blog → Posts, open a post → Settings → Categories → tick <em>Blog</em>, then Update.
       </div>
-      <p class="news-note">Looking for briefings and updates? Visit our <a href="https://www.evanspayne.com/newsep" target="_top">News page</a>.</p>
+      <p class="news-note">Looking for briefings and updates? Visit our <a href="https://www.evanspayne.com/news-html" target="_top" data-ep-news-link="1">News page</a>.</p>
     </div>
   </section>
 
 <script id="ep-blogs-cms">
 (function(){
-  var TYPE_FILTER = 'blog';
+  function qparam(name){
+    try{ return new URLSearchParams(window.location.search||'').get(name)||''; }catch(e){ return ''; }
+  }
+  var CATEGORY = (qparam('category') || 'Blog').trim();
+  var TYPE_FILTER = CATEGORY.toLowerCase();
   var grid = document.getElementById('postsGrid');
   var empty = document.getElementById('postsEmpty');
   var statusEl = document.getElementById('postStatus');
@@ -419,42 +423,13 @@
   }
 
   var gotCms = false;
-  var FALLBACK = [
-    {
-      title: 'Business Rates Checklist for Occupiers in 2026',
-      excerpt: 'As the 2026 revaluation approaches, occupiers should review rateable values, check transitional relief, and confirm exemptions still apply.',
-      type: 'blog',
-      publishDate: '2026-12-16',
-      slug: 'business-rates-checklist-for-occupiers-in-2026',
-      link: 'https://www.evanspayne.com/single-post/business-rates-checklist-for-occupiers-in-2026'
-    },
-    {
-      title: 'Autumn Budget 2026 — What it means for Business Rates',
-      excerpt: 'Key business rates takeaways from the Autumn Budget for commercial occupiers.',
-      type: 'blog',
-      publishDate: '2026-11-04',
-      slug: 'autumn-budget-2026-what-it-means-for-business-rates',
-      link: 'https://www.evanspayne.com/single-post/autumn-budget-2026-what-it-means-for-business-rates'
-    },
-    {
-      title: 'Support package that backs British pubs',
-      excerpt: 'Government support measures announced for British pubs and hospitality ratepayers.',
-      type: 'blog',
-      publishDate: '2026-01-28',
-      slug: 'government-announces-support-package-that-backs-british-pubs',
-      link: 'https://www.evanspayne.com/single-post/government-announces-support-package-that-backs-british-pubs'
-    }
-  ];
 
   window.addEventListener('message', function(event){
     var data = event && event.data;
     if(!data || typeof data!=='object') return;
     if(data.type==='ep-cms-posts'){
-      var items = data.items||[];
-      if(items.length){
-        gotCms = true;
-        render(items);
-      }
+      gotCms = true;
+      render(data.items||[]);
     }
   });
 
@@ -468,7 +443,7 @@
   }catch(e){}
 
   render([]);
-  statusEl.textContent = 'Loading posts…';
+  statusEl.textContent = 'Loading '+CATEGORY+' posts…';
   requestPosts();
   sendH();
   window.addEventListener('load', sendH);
@@ -476,10 +451,10 @@
   setTimeout(requestPosts, 800);
   setTimeout(function(){
     if(!gotCms){
-      statusEl.textContent = 'Latest posts';
-      render(FALLBACK);
+      statusEl.textContent = '0 posts';
+      render([]);
     }
-  }, 1800);
+  }, 3500);
 })();
 </script>
 </body>
