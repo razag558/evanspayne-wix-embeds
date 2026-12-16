@@ -1,4 +1,4 @@
-<!-- ep-build:newsFit1 -->
+<!-- ep-build:newsFit2 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -425,13 +425,16 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
       if(!a.featured && b.featured) return 1;
       return 0;
     });
+    var listing = document.querySelector('section.listing');
     if(!posts.length){
       grid.innerHTML = '';
-      empty.hidden = false;
-      statusEl.textContent = '0 posts';
+      empty.hidden = true;
+      if(listing) listing.style.display = 'none';
+      statusEl.textContent = '';
       sendH();
       return;
     }
+    if(listing) listing.style.display = '';
     empty.hidden = true;
     grid.innerHTML = posts.map(cardHtml).join('');
     statusEl.textContent = posts.length + (posts.length===1?' post':' posts');
