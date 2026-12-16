@@ -1,4 +1,4 @@
-<!-- ep-build:blogsCms1 -->
+<!-- ep-build:blogsCms2 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -315,11 +315,17 @@
 
   function postHref(item){
     var slug = item.slug || item.postSlug || item.urlSlug || '';
-    var link = item.link || item.url || item.href || '';
-    if(link) return mapHref(link);
+    var link = item.link || item.url || item.href || item.postPageUrl || '';
+    if(link){
+      if(link.charAt(0)==='/' && link.indexOf('/single-post/')===0){
+        return mapHref('https://www.evanspayne.com' + link);
+      }
+      return mapHref(link);
+    }
     if(slug){
       if(/^https?:\/\//i.test(slug) || slug.charAt(0)==='/') return mapHref(slug);
-      return mapHref('https://www.evanspayne.com/blogs-html/' + encodeURIComponent(slug));
+      // Wix Blog posts use /single-post/{slug}
+      return mapHref('https://www.evanspayne.com/single-post/' + encodeURIComponent(String(slug).replace(/^\//,'')));
     }
     return mapHref('https://www.evanspayne.com/blogs-html');
   }
@@ -327,19 +333,27 @@
   function normalizePost(raw){
     if(!raw || typeof raw!=='object') return null;
     var title = raw.title || raw.name || raw.headline || '';
-    var excerpt = raw.excerpt || raw.summary || raw.subtitle || raw.description || '';
+    var excerpt = raw.excerpt || raw.plainContent || raw.summary || raw.subtitle || raw.description || '';
     if(!excerpt && (raw.body || raw.richContent || raw.wxRchTxt_sTxt0 || raw.richtext_sTxt0)){
       excerpt = stripHtml(raw.body || raw.richContent || raw.wxRchTxt_sTxt0 || raw.richtext_sTxt0).slice(0,180);
     } else {
       excerpt = stripHtml(excerpt).slice(0,180);
     }
     var type = normalizeType(raw.type || raw.postType || raw.category || raw.contentType || 'blog');
+    var cover = raw.cover || raw.coverImage || raw.image || raw.photo || raw.thumbnail || '';
+    if(cover && typeof cover==='object'){
+      cover = cover.src || cover.url || cover.fileUrl || (cover.image && (cover.image.src || cover.image.url)) || '';
+    }
+    if(!cover && raw.coverMedia){
+      var cm = raw.coverMedia;
+      cover = (cm.image && (cm.image.src || cm.image.url)) || cm.url || cm.src || '';
+    }
     return {
       title: title,
       excerpt: excerpt,
       type: type,
-      date: formatDate(raw.publishDate || raw.date || raw.publishedDate || raw._createdDate),
-      image: imgUrl(raw.cover || raw.image || raw.photo || raw.thumbnail),
+      date: formatDate(raw.publishDate || raw.firstPublishedDate || raw.lastPublishedDate || raw.date || raw.publishedDate || raw._createdDate),
+      image: imgUrl(cover),
       href: postHref(raw),
       featured: !!(raw.featured || raw.isFeatured || raw.topPost)
     };
