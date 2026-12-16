@@ -620,6 +620,44 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', repairEmptyHtmlEmbeds);
   else repairEmptyHtmlEmbeds();
 
+  /* Wix Blog TPA sections often overflow a short ClassicSection; SITE_FOOTER then
+     sits mid-page over the gallery. Grow the page section to clear the TPA. */
+  function fitOverflowingTpaSections() {
+    try {
+      var tpas = document.querySelectorAll('[id^="TPASection_"]');
+      if (!tpas.length) return;
+      for (var i = 0; i < tpas.length; i++) {
+        var tpa = tpas[i];
+        var tr = tpa.getBoundingClientRect();
+        if (!tr.height || tr.height < 200) continue;
+        var section = tpa.closest('section') || document.getElementById('comp-ll6h62ro');
+        if (!section) continue;
+        var sr = section.getBoundingClientRect();
+        var top = sr.top + (window.pageYOffset || 0);
+        var blogBottom = tr.bottom + (window.pageYOffset || 0);
+        var needed = Math.ceil(blogBottom - top + 48);
+        if (needed < 800) continue;
+        if (Math.round(sr.height) >= needed - 8) continue;
+        var pages = document.getElementById('SITE_PAGES');
+        var pagesContainer = document.getElementById('PAGES_CONTAINER');
+        var nodes = [section, pages, pagesContainer];
+        for (var n = 0; n < nodes.length; n++) {
+          var el = nodes[n];
+          if (!el || !el.style) continue;
+          el.style.setProperty('height', needed + 'px', 'important');
+          el.style.setProperty('min-height', needed + 'px', 'important');
+          el.style.setProperty('max-height', 'none', 'important');
+          el.style.setProperty('overflow', 'visible', 'important');
+        }
+      }
+    } catch (err) {}
+  }
+  fitOverflowingTpaSections();
+  setTimeout(fitOverflowingTpaSections, 800);
+  setTimeout(fitOverflowingTpaSections, 2000);
+  setTimeout(fitOverflowingTpaSections, 4500);
+  setInterval(fitOverflowingTpaSections, 1500);
+
   function sizeHeaderFrame(height, overlay, dd) {
     var h = Math.ceil(Number(height) || 0);
     if (!isFinite(h) || h < 70) h = HEADER_BASE_H;
