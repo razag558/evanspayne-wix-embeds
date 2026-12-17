@@ -1,4 +1,4 @@
-<!-- ep-build:catHttp2 -->
+<!-- ep-build:newsLayout1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -48,7 +48,8 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
   html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%;height:auto}
-  .wrap{width:min(1320px,calc(100% - 40px));margin:0 auto}
+  /* Leave room for the Wix TOP POSTS sidebar (~240px) on /newsep */
+  .wrap{width:min(820px,calc(100% - 32px));margin:0 auto 0 0;padding-left:20px;padding-right:12px}
 
   .hero{
     position:relative;
@@ -127,7 +128,7 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
 
   .grid{
     display:grid;
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(2,1fr);
     gap:22px;
   }
   .card{
@@ -225,11 +226,8 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
     border-bottom:1px solid var(--gold);
   }
 
-  @media (max-width:960px){
-    .grid{grid-template-columns:repeat(2,1fr)}
-  }
   @media (max-width:640px){
-    .wrap{width:calc(100% - 36px)}
+    .wrap{width:calc(100% - 36px);margin:0 auto;padding-left:0;padding-right:0}
     .hero{padding:44px 0 38px}
     .listing{padding:40px 0 56px}
     .listing-head{flex-direction:column;align-items:flex-start}
