@@ -1,4 +1,4 @@
-<!-- ep-build:newsWide1 -->
+<!-- ep-build:catPage1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -388,10 +388,11 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
     };
   }
 
-  function isBlog(item){
+  function isNews(item){
     if(!item) return false;
-    if(!item.type) return true; // legacy / untyped → blogs page
-    return item.type === TYPE_FILTER;
+    if(!item.type) return true; // Velo already filtered for this page
+    var t = String(item.type).toLowerCase();
+    return t === TYPE_FILTER || t === TYPE_FILTER + 's' || t.indexOf(TYPE_FILTER) !== -1;
   }
 
   function escapeHtml(s){
@@ -418,8 +419,10 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
       '</div></a>';
   }
 
-  function render(items){
-    var posts = (items||[]).map(normalizePost).filter(isBlog);
+  function render(items, meta){
+    var posts = (items||[]).map(normalizePost).filter(Boolean);
+    var typed = posts.filter(isNews);
+    if(typed.length) posts = typed;
     posts.sort(function(a,b){
       if(a.featured && !b.featured) return -1;
       if(!a.featured && b.featured) return 1;
@@ -428,9 +431,11 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
     var listing = document.querySelector('section.listing');
     if(!posts.length){
       grid.innerHTML = '';
-      empty.hidden = true;
-      if(listing) listing.style.display = 'none';
-      statusEl.textContent = '';
+      empty.hidden = false;
+      if(listing) listing.style.display = '';
+      if(meta && meta.error) statusEl.textContent = 'Error loading posts';
+      else if(meta && typeof meta.total === 'number') statusEl.textContent = '0 of '+meta.total+' posts';
+      else statusEl.textContent = '0 posts';
       sendH();
       return;
     }
@@ -462,7 +467,7 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
     if(!data || typeof data!=='object') return;
     if(data.type==='ep-cms-posts'){
       gotCms = true;
-      render(data.items||[]);
+      render(data.items||[], data);
     }
   });
 

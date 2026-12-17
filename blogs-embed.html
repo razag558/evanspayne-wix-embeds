@@ -1,4 +1,4 @@
-<!-- ep-build:catBlog1 -->
+<!-- ep-build:catPage1 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -365,8 +365,10 @@
 
   function isBlog(item){
     if(!item) return false;
-    if(!item.type) return true; // legacy / untyped → blogs page
-    return item.type === TYPE_FILTER;
+    // Velo already filtered by category — trust items when type is missing/blank
+    if(!item.type) return true;
+    var t = String(item.type).toLowerCase();
+    return t === TYPE_FILTER || t === TYPE_FILTER + 's' || t.indexOf(TYPE_FILTER) !== -1;
   }
 
   function escapeHtml(s){
@@ -393,8 +395,11 @@
       '</div></a>';
   }
 
-  function render(items){
-    var posts = (items||[]).map(normalizePost).filter(isBlog);
+  function render(items, meta){
+    var posts = (items||[]).map(normalizePost).filter(Boolean);
+    // Prefer Velo-filtered payload; only re-filter when mixed types are present
+    var typed = posts.filter(isBlog);
+    if(typed.length) posts = typed;
     posts.sort(function(a,b){
       if(a.featured && !b.featured) return -1;
       if(!a.featured && b.featured) return 1;
@@ -403,7 +408,9 @@
     if(!posts.length){
       grid.innerHTML = '';
       empty.hidden = false;
-      statusEl.textContent = '0 posts';
+      if(meta && meta.error) statusEl.textContent = 'Error loading posts';
+      else if(meta && typeof meta.total === 'number') statusEl.textContent = '0 of '+meta.total+' posts';
+      else statusEl.textContent = '0 posts';
       sendH();
       return;
     }
@@ -429,7 +436,7 @@
     if(!data || typeof data!=='object') return;
     if(data.type==='ep-cms-posts'){
       gotCms = true;
-      render(data.items||[]);
+      render(data.items||[], data);
     }
   });
 

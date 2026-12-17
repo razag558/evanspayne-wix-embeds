@@ -621,11 +621,89 @@
   else repairEmptyHtmlEmbeds();
 
   /* Wix Blog TPA sections often overflow a short ClassicSection; SITE_FOOTER then
-     sits mid-page over the gallery. Grow the page section to clear the TPA. */
+     sits mid-page over the gallery. On /newsep we prefer the category-filtered
+     news-embed HTML component — collapse any visible TPA feed so the footer
+     stays at the bottom. Otherwise grow the page section to clear the TPA. */
+  function hasNewsEmbed() {
+    var frames = document.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      if (/news-embed\.html/i.test(frames[i].getAttribute('src') || '')) return true;
+    }
+    return false;
+  }
+
+  function collapseBlogTpaForNewsEmbed() {
+    if (!hasNewsEmbed()) return false;
+    var collapsed = false;
+    var tpas = document.querySelectorAll('[id^="TPASection_"]');
+    for (var i = 0; i < tpas.length; i++) {
+      var tpa = tpas[i];
+      var tr = tpa.getBoundingClientRect();
+      if (!tr.height || tr.height < 40) continue;
+      tpa.style.setProperty('display', 'none', 'important');
+      tpa.style.setProperty('height', '0px', 'important');
+      tpa.style.setProperty('min-height', '0px', 'important');
+      tpa.style.setProperty('max-height', '0px', 'important');
+      tpa.style.setProperty('overflow', 'hidden', 'important');
+      tpa.style.setProperty('visibility', 'hidden', 'important');
+      tpa.setAttribute('data-ep-news-tpa-hidden', '1');
+      collapsed = true;
+    }
+    return collapsed;
+  }
+
+  function pinFooterBelowContent() {
+    try {
+      var footer = document.getElementById('SITE_FOOTER');
+      if (!footer || !footer.style) return;
+      var pages = document.getElementById('SITE_PAGES') || document.getElementById('PAGES_CONTAINER');
+      var bottom = 0;
+      if (pages) {
+        var pr = pages.getBoundingClientRect();
+        bottom = Math.max(bottom, pr.bottom + (window.pageYOffset || 0));
+      }
+      var newsFrame = null;
+      var frames = document.querySelectorAll('iframe');
+      for (var i = 0; i < frames.length; i++) {
+        if (/news-embed\.html|blogs-embed\.html/i.test(frames[i].getAttribute('src') || '')) {
+          newsFrame = frames[i];
+          break;
+        }
+      }
+      if (newsFrame) {
+        var nr = newsFrame.getBoundingClientRect();
+        bottom = Math.max(bottom, nr.bottom + (window.pageYOffset || 0));
+      }
+      var tpas = document.querySelectorAll('[id^="TPASection_"]');
+      for (var t = 0; t < tpas.length; t++) {
+        if (tpas[t].getAttribute('data-ep-news-tpa-hidden') === '1') continue;
+        var tr = tpas[t].getBoundingClientRect();
+        if (tr.height > 40) bottom = Math.max(bottom, tr.bottom + (window.pageYOffset || 0));
+      }
+      if (bottom < 400) return;
+      var fr = footer.getBoundingClientRect();
+      var fTop = fr.top + (window.pageYOffset || 0);
+      /* Footer sitting clearly above page content → force it under the content. */
+      if (fTop + 80 < bottom) {
+        footer.style.setProperty('position', 'relative', 'important');
+        footer.style.setProperty('top', 'auto', 'important');
+        footer.style.setProperty('transform', 'none', 'important');
+        footer.style.setProperty('margin-top', Math.max(0, Math.ceil(bottom - fTop)) + 'px', 'important');
+      }
+    } catch (err) {}
+  }
+
   function fitOverflowingTpaSections() {
     try {
+      if (collapseBlogTpaForNewsEmbed()) {
+        pinFooterBelowContent();
+        return;
+      }
       var tpas = document.querySelectorAll('[id^="TPASection_"]');
-      if (!tpas.length) return;
+      if (!tpas.length) {
+        pinFooterBelowContent();
+        return;
+      }
       for (var i = 0; i < tpas.length; i++) {
         var tpa = tpas[i];
         var tr = tpa.getBoundingClientRect();
@@ -650,9 +728,11 @@
           el.style.setProperty('overflow', 'visible', 'important');
         }
       }
+      pinFooterBelowContent();
     } catch (err) {}
   }
   fitOverflowingTpaSections();
+  setTimeout(fitOverflowingTpaSections, 400);
   setTimeout(fitOverflowingTpaSections, 800);
   setTimeout(fitOverflowingTpaSections, 2000);
   setTimeout(fitOverflowingTpaSections, 4500);
