@@ -471,11 +471,13 @@
     }
   }catch(e){}
 
-  /* Wix HtmlComponent sandbox blocks target=_top — ask parent to navigate. */
+  /* Wix HtmlComponent / Permissions-Policy often block target=_top and
+     window.top.location without throwing — always ask the parent first. */
   function navigateTop(href){
     if(!href) return;
-    try{ window.top.location.href = href; return; }catch(e){}
-    try{ parent.postMessage({type:'ep-navigate', href:href}, '*'); }catch(e2){}
+    try{ parent.postMessage({type:'ep-navigate', href:href}, '*'); }catch(e){}
+    try{ window.open(href, '_top'); }catch(e2){}
+    try{ window.top.location.assign(href); }catch(e3){}
   }
   document.addEventListener('click', function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -483,8 +485,12 @@
     var href = a.getAttribute('href') || '';
     if(!href || href.charAt(0)==='#' || /^javascript:/i.test(href)) return;
     var mapped = mapHref(href) || href;
+    if(!/^(https?:\/\/|tel:|mailto:)/i.test(mapped)){
+      try{ mapped = new URL(mapped, siteBase() || 'https://www.evanspayne.com').href; }catch(err){ return; }
+    }
     if(!/^(https?:\/\/|tel:|mailto:)/i.test(mapped)) return;
     e.preventDefault();
+    e.stopPropagation();
     navigateTop(mapped);
   }, true);
 
