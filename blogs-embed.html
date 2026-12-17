@@ -1,4 +1,4 @@
-<!-- ep-build:catHttp2 -->
+<!-- ep-build:navClick1 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -470,6 +470,23 @@
       if(mapped) links[i].setAttribute('href', mapped);
     }
   }catch(e){}
+
+  /* Wix HtmlComponent sandbox blocks target=_top — ask parent to navigate. */
+  function navigateTop(href){
+    if(!href) return;
+    try{ window.top.location.href = href; return; }catch(e){}
+    try{ parent.postMessage({type:'ep-navigate', href:href}, '*'); }catch(e2){}
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(!href || href.charAt(0)==='#' || /^javascript:/i.test(href)) return;
+    var mapped = mapHref(href) || href;
+    if(!/^(https?:\/\/|tel:|mailto:)/i.test(mapped)) return;
+    e.preventDefault();
+    navigateTop(mapped);
+  }, true);
 
   render([]);
   statusEl.textContent = 'Loading '+CATEGORY+' posts…';

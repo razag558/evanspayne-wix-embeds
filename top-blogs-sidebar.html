@@ -131,37 +131,57 @@
     <a class="all" target="_top" href="https://www.evanspayne.com/newsep">View all news</a>
   </aside>
   <script>
-    (function(){
-      function fromUrl(href){try{var u=new URL(href);var host=u.hostname||'';if(/\.wixsite\.com$/i.test(host)){var seg=(u.pathname||'/').split('/').filter(Boolean)[0]||'';return u.origin+(seg?'/'+seg:'');}if(/(^|\.)evanspayne\.com$/i.test(host))return u.origin;}catch(e){}return null;}
-      function siteBase(){try{var q=new URLSearchParams(window.location.search||'').get('siteBase');if(q)return String(q).replace(/\/$/,'');}catch(e){}try{var t=fromUrl(String(window.top.location.href));if(t)return t;}catch(e){}try{if(document.referrer){var r=fromUrl(document.referrer);if(r)return r;}}catch(e){}return null;}
-      var base=siteBase();
-      if(base){
-        document.querySelectorAll('a[href]').forEach(function(a){
-          var href=a.getAttribute('href')||'';
-          var m=href.match(/^https?:\/\/(www\.)?evanspayne\.com(\/[^?#]*)?([?#].*)?$/i);
-          if(!m) return;
-          a.setAttribute('href', base+(m[2]||'/')+(m[3]||''));
-        });
-      }
-      function navigateTop(href){
-        if(!href) return;
-        try{ window.top.location.href=href; return; }catch(e){}
-        try{ parent.postMessage({type:'ep-navigate', href:href}, '*'); }catch(e){}
-      }
-      document.addEventListener('click', function(e){
-        var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
-        if(!a) return;
-        var href=a.getAttribute('href')||'';
-        if(!/^https?:\/\//i.test(href)) return;
-        if((a.getAttribute('target')||'')!=='_top' && a.target!=='_top') return;
-        e.preventDefault();
-        navigateTop(href);
-      }, true);
-    })();
     function sendH(){
       var h=Math.ceil(document.body.scrollHeight||document.documentElement.scrollHeight);
       try{parent.postMessage({type:'ep-embed-height',height:h},'*')}catch(e){}
     }
+    function siteBase(){
+      try{
+        var q=new URLSearchParams(window.location.search||'').get('siteBase');
+        if(q) return String(q).replace(/\/$/,'');
+      }catch(e){}
+      try{
+        var ref=document.referrer||'';
+        if(/\.wixsite\.com/i.test(ref)){
+          var u=new URL(ref);
+          var seg=(u.pathname||'/').split('/').filter(Boolean)[0]||'';
+          return u.origin+(seg?'/'+seg:'');
+        }
+      }catch(e){}
+      return '';
+    }
+    function mapHref(href){
+      if(!href) return href;
+      try{
+        var u=new URL(href,'https://www.evanspayne.com');
+        if(!/(^|\.)evanspayne\.com$/i.test(u.hostname)) return href;
+        var base=siteBase();
+        if(!base) return href;
+        return base+(u.pathname||'/')+(u.search||'')+(u.hash||'');
+      }catch(e){ return href; }
+    }
+    function navigateTop(href){
+      if(!href) return;
+      try{ window.top.location.href=href; return; }catch(e){}
+      try{ parent.postMessage({type:'ep-navigate',href:href},'*'); }catch(e2){}
+    }
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+      if(!a) return;
+      var href=a.getAttribute('href')||'';
+      if(!href||href.charAt(0)==='#'||/^javascript:/i.test(href)) return;
+      var mapped=mapHref(href)||href;
+      if(!/^(https?:\/\/|tel:|mailto:)/i.test(mapped)) return;
+      e.preventDefault();
+      navigateTop(mapped);
+    },true);
+    try{
+      var links=document.querySelectorAll('a[href]');
+      for(var i=0;i<links.length;i++){
+        var mapped=mapHref(links[i].getAttribute('href')||'');
+        if(mapped) links[i].setAttribute('href',mapped);
+      }
+    }catch(e){}
     sendH();
     window.addEventListener('load',sendH);
     setTimeout(sendH,300);

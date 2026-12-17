@@ -1,4 +1,4 @@
-<!-- ep-build:newsLayout1 -->
+<!-- ep-build:navClick1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -498,6 +498,23 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
       if(mapped) links[i].setAttribute('href', mapped);
     }
   }catch(e){}
+
+  /* Wix HtmlComponent sandbox blocks target=_top — ask parent to navigate. */
+  function navigateTop(href){
+    if(!href) return;
+    try{ window.top.location.href = href; return; }catch(e){}
+    try{ parent.postMessage({type:'ep-navigate', href:href}, '*'); }catch(e2){}
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(!href || href.charAt(0)==='#' || /^javascript:/i.test(href)) return;
+    var mapped = mapHref(href) || href;
+    if(!/^(https?:\/\/|tel:|mailto:)/i.test(mapped)) return;
+    e.preventDefault();
+    navigateTop(mapped);
+  }, true);
 
   render([]);
   statusEl.textContent = 'Loading '+CATEGORY+' posts…';
