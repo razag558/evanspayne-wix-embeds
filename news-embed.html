@@ -1,4 +1,4 @@
-<!-- ep-build:catHttp1 -->
+<!-- ep-build:catHttp2 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -470,6 +470,7 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
         var body = (data && data.body) ? data.body : data;
         var items = (body && body.items) || (data && data.items) || [];
         gotCms = true;
+        lastCount = items.length;
         render(items, body || data || {});
         return true;
       })
@@ -477,13 +478,17 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
   }
 
   var gotCms = false;
+  var lastCount = 0;
 
   window.addEventListener('message', function(event){
     var data = event && event.data;
     if(!data || typeof data!=='object') return;
     if(data.type==='ep-cms-posts'){
+      var incoming = data.items || [];
+      if(!incoming.length && lastCount > 0) return;
       gotCms = true;
-      render(data.items||[], data);
+      lastCount = incoming.length;
+      render(incoming, data);
     }
   });
 

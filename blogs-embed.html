@@ -1,4 +1,4 @@
-<!-- ep-build:catHttp1 -->
+<!-- ep-build:catHttp2 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -439,6 +439,7 @@
         var body = (data && data.body) ? data.body : data;
         var items = (body && body.items) || (data && data.items) || [];
         gotCms = true;
+        lastCount = items.length;
         render(items, body || data || {});
         return true;
       })
@@ -446,13 +447,18 @@
   }
 
   var gotCms = false;
+  var lastCount = 0;
 
   window.addEventListener('message', function(event){
     var data = event && event.data;
     if(!data || typeof data!=='object') return;
     if(data.type==='ep-cms-posts'){
+      var incoming = data.items || [];
+      // Don't let an empty Velo payload wipe posts already loaded via HTTP
+      if(!incoming.length && lastCount > 0) return;
       gotCms = true;
-      render(data.items||[], data);
+      lastCount = incoming.length;
+      render(incoming, data);
     }
   });
 
