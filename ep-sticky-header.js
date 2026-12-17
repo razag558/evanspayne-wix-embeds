@@ -293,8 +293,35 @@
   window.__epOpenContact = openContact;
   window.__epCloseContact = closeContact;
 
-  /* HtmlComponent iframes are sandboxed without allow-top-navigation.
-     Embeds post {type:'ep-navigate'|'ep-open-contact'|...} so the parent can act. */
+  /* Wix HtmlComponent iframes omit allow-top-navigation*, so target=_top is blocked.
+     Patch sandbox (and keep ep-navigate as the reliable fallback). */
+  function unlockEmbedNavigation() {
+    try {
+      var frames = document.querySelectorAll('iframe');
+      for (var i = 0; i < frames.length; i++) {
+        var f = frames[i];
+        var src = f.getAttribute('src') || '';
+        if (!/evanspayne-wix-embeds|razag558\.github\.io/i.test(src)) continue;
+        var s = f.getAttribute('sandbox');
+        if (s == null) continue;
+        var next = s;
+        if (!/\ballow-top-navigation-by-user-activation\b/.test(next)) {
+          next += (next ? ' ' : '') + 'allow-top-navigation-by-user-activation';
+        }
+        if (!/\ballow-top-navigation\b/.test(next)) {
+          next += ' allow-top-navigation';
+        }
+        if (next !== s) f.setAttribute('sandbox', next);
+      }
+    } catch (err) {}
+  }
+  unlockEmbedNavigation();
+  setTimeout(unlockEmbedNavigation, 400);
+  setTimeout(unlockEmbedNavigation, 1500);
+  setTimeout(unlockEmbedNavigation, 4000);
+  setInterval(unlockEmbedNavigation, 3000);
+
+  /* Embeds post {type:'ep-navigate'|'ep-open-contact'|...} so the parent can act. */
   window.addEventListener('message', function (e) {
     var data = e && e.data;
     if (!data || typeof data.type !== 'string') return;
