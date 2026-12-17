@@ -1,4 +1,4 @@
-<!-- ep-build:catPage1 -->
+<!-- ep-build:catHttp1 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -429,6 +429,22 @@
     try{ parent.postMessage({type:'ep-request-posts', contentType:'blog'}, '*'); }catch(e){}
   }
 
+  function fetchHttpPosts(){
+    var base = siteBase();
+    if(!base) return Promise.resolve(false);
+    var url = base + '/_functions/epPosts?category=' + encodeURIComponent(CATEGORY) + '&includeAll=1&t=' + Date.now();
+    return fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit' })
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(data){
+        var body = (data && data.body) ? data.body : data;
+        var items = (body && body.items) || (data && data.items) || [];
+        gotCms = true;
+        render(items, body || data || {});
+        return true;
+      })
+      .catch(function(){ return false; });
+  }
+
   var gotCms = false;
 
   window.addEventListener('message', function(event){
@@ -452,16 +468,18 @@
   render([]);
   statusEl.textContent = 'Loading '+CATEGORY+' posts…';
   requestPosts();
+  fetchHttpPosts();
   sendH();
   window.addEventListener('load', sendH);
   setTimeout(sendH, 300);
   setTimeout(requestPosts, 800);
+  setTimeout(function(){ if(!gotCms) fetchHttpPosts(); }, 1600);
   setTimeout(function(){
     if(!gotCms){
       statusEl.textContent = '0 posts';
       render([]);
     }
-  }, 3500);
+  }, 5000);
 })();
 </script>
 </body>

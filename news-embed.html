@@ -1,4 +1,4 @@
-<!-- ep-build:catPage1 -->
+<!-- ep-build:catHttp1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -460,6 +460,22 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
     try{ parent.postMessage({type:'ep-request-posts', contentType:'news'}, '*'); }catch(e){}
   }
 
+  function fetchHttpPosts(){
+    var base = siteBase();
+    if(!base) return Promise.resolve(false);
+    var url = base + '/_functions/epPosts?category=' + encodeURIComponent(CATEGORY) + '&t=' + Date.now();
+    return fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit' })
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(data){
+        var body = (data && data.body) ? data.body : data;
+        var items = (body && body.items) || (data && data.items) || [];
+        gotCms = true;
+        render(items, body || data || {});
+        return true;
+      })
+      .catch(function(){ return false; });
+  }
+
   var gotCms = false;
 
   window.addEventListener('message', function(event){
@@ -483,16 +499,18 @@ html,body{margin:0!important;padding:0!important;overflow:hidden!important;heigh
   render([]);
   statusEl.textContent = 'Loading '+CATEGORY+' posts…';
   requestPosts();
+  fetchHttpPosts();
   sendH();
   window.addEventListener('load', sendH);
   setTimeout(sendH, 300);
   setTimeout(requestPosts, 800);
+  setTimeout(function(){ if(!gotCms) fetchHttpPosts(); }, 1600);
   setTimeout(function(){
     if(!gotCms){
       statusEl.textContent = '0 posts';
       render([]);
     }
-  }, 3500);
+  }, 5000);
 })();
 </script>
 
