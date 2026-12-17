@@ -305,11 +305,13 @@
         var s = f.getAttribute('sandbox');
         if (s == null) continue;
         var next = s;
-        if (!/\ballow-top-navigation-by-user-activation\b/.test(next)) {
-          next += (next ? ' ' : '') + 'allow-top-navigation-by-user-activation';
+        /* Match whole tokens only — \ballow-top-navigation\b also hits
+           allow-top-navigation-by-user-activation and skips the broader flag. */
+        if (!/(?:^|\s)allow-top-navigation(?:\s|$)/.test(next)) {
+          next += (next ? ' ' : '') + 'allow-top-navigation';
         }
-        if (!/\ballow-top-navigation\b/.test(next)) {
-          next += ' allow-top-navigation';
+        if (!/(?:^|\s)allow-top-navigation-by-user-activation(?:\s|$)/.test(next)) {
+          next += ' allow-top-navigation-by-user-activation';
         }
         if (next !== s) f.setAttribute('sandbox', next);
       }
