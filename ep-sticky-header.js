@@ -399,8 +399,32 @@
     }
 
     /* HtmlComponent embeds use overflow:hidden; forward wheel/touch so the Wix page scrolls. */
+    if (data.type === 'ep-request-frame-view' || data.type === 'ep-modal-lock') {
+      if (data.type === 'ep-modal-lock') {
+        if (data.lock) {
+          if (!scrollLocked) {
+            savedScrollY = window.scrollY || window.pageYOffset || 0;
+            lockScroll();
+          }
+          window.__epCaseModal = e.source;
+        } else if (window.__epCaseModal === e.source) {
+          window.__epCaseModal = null;
+          if (!lightboxOpened) unlockScroll();
+        }
+      }
+      var viewFrame = epFindFrameBySource(e.source);
+      var viewSource = e.source;
+      function replyView() {
+        if (!viewFrame) return;
+        try { viewSource.postMessage(epFrameView(viewFrame), '*'); } catch (viewErr) {}
+      }
+      replyView();
+      setTimeout(replyView, 40);
+      return;
+    }
     if(data.type==='ep-scroll-to'&&typeof data.y==='number'){var _fs=document.querySelectorAll('iframe'),_f=null;for(var _i=0;_i<_fs.length;_i++){try{if(_fs[_i].contentWindow===e.source){_f=_fs[_i];break}}catch(_e){}}if(!_f)return;var _r=_f.getBoundingClientRect(),_o=typeof data.offset==='number'?data.offset:90,_t=(window.scrollY||window.pageYOffset||0)+_r.top+Number(data.y)-_o-8;try{window.scrollTo({top:Math.max(0,_t),behavior:'auto'})}catch(_e2){window.scrollTo(0,Math.max(0,_t))}return;}
     if (data.type === 'ep-wheel') {
+      if (window.__epCaseModal) return;
       /* Immediate 1:1 scroll — batching makes upward motion feel like it pauses. */
       var dx = Number(data.deltaX) || 0, dy = Number(data.deltaY) || 0;
       window.__epScrollActiveUntil = Date.now() + 220;
@@ -426,6 +450,25 @@
     }
     return null;
   }
+
+  function epFrameView(frame) {
+    var r = frame.getBoundingClientRect();
+    var header = document.getElementById('SITE_HEADER');
+    var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    var viewBottom = window.innerHeight || document.documentElement.clientHeight || 700;
+    var top = Math.max(0, Math.round(Math.max(0, headerBottom) - r.top));
+    var bottom = Math.min(r.height, viewBottom - r.top);
+    var height = Math.max(0, Math.round(bottom - top));
+    return { type: 'ep-frame-view', top: top, height: height };
+  }
+
+  function epPushCaseModalView() {
+    if (!window.__epCaseModal) return;
+    var frame = epFindFrameBySource(window.__epCaseModal);
+    if (!frame) return;
+    try { window.__epCaseModal.postMessage(epFrameView(frame), '*'); } catch (err) {}
+  }
+  window.addEventListener('resize', epPushCaseModalView);
 
   function epFitRecord(frame) {
     for (var i = 0; i < fitFrames.length; i++) if (fitFrames[i].frame === frame) return fitFrames[i];
