@@ -379,7 +379,7 @@
     }
 
     if (data.type === 'ep-embed-height' && data.autofit === 1 && typeof data.height === 'number') {
-      fitEmbedToContent(e.source, data.height);
+      fitEmbedToContent(e.source, data.height, data.page);
       return;
     }
 
@@ -503,7 +503,7 @@
     }
   }
 
-  function fitEmbedToContent(src, height) {
+  function fitEmbedToContent(src, height, page) {
     var frame = epFindFrameBySource(src);
     if (!frame) return;
     /* Header has its own sizing (menu open/closed); never auto-fit it here. */
@@ -513,6 +513,7 @@
     if (h > EP_FIT_MAX) h = EP_FIT_MAX;
     var rec = epFitRecord(frame);
     if (!rec.chain) rec.chain = epBuildChain(frame);
+    if (page) rec.page = page;
     if (Math.abs(h - rec.h) < 4) return;
     /* Never shrink (or grow) the iframe while the user is scrolling — mid-scroll
        height changes feel like the page "takes breaks", especially scrolling up. */
@@ -523,8 +524,15 @@
       rec.pendingH = h;
       return;
     }
-    /* Prefer grow-only. Shrink only when settled and delta is meaningful. */
+    /* Prefer grow-only. Case studies report the real content height, so that
+       page may shrink once scrolling has settled and the extra gap is real. */
     if (rec.h && h < rec.h - 8) {
+      if (rec.page === 'case-studies') {
+        rec.h = h;
+        rec.pendingH = 0;
+        epApplyFit(rec);
+        return;
+      }
       rec.pendingH = h;
       return;
     }
@@ -545,6 +553,12 @@
       var rec = fitFrames[i];
       if (!rec.h || !document.contains(rec.frame)) continue;
       if (rec.pendingH && rec.pendingH > rec.h + 8) {
+        rec.h = rec.pendingH;
+        rec.pendingH = 0;
+        epApplyFit(rec);
+        continue;
+      }
+      if (rec.page === 'case-studies' && rec.pendingH && rec.pendingH < rec.h - 8) {
         rec.h = rec.pendingH;
         rec.pendingH = 0;
         epApplyFit(rec);

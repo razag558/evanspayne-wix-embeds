@@ -1,4 +1,4 @@
-<!-- ep-build:caseCms2 -->
+<!-- ep-build:caseCms3 -->
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -238,8 +238,29 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
       bodyHtml: sanitize(body || ('<p>'+esc(summary)+'</p>'))
     };
   }
+  function contentHeight(){
+    var max = 0;
+    var nodes = document.body ? document.body.children : [];
+    for(var i=0;i<nodes.length;i++){
+      var el = nodes[i], tag = el.tagName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='LINK'||tag==='NOSCRIPT'||tag==='TEMPLATE') continue;
+      if(el.hidden) continue;
+      var cs = getComputedStyle(el);
+      if(cs.display==='none'||cs.position==='fixed') continue;
+      var r = el.getBoundingClientRect();
+      var bottom = r.bottom + (window.pageYOffset||0) + (parseFloat(cs.marginBottom)||0);
+      if(bottom>max) max = bottom;
+    }
+    if(!reader.hidden){
+      var rb = reader.getBoundingClientRect();
+      var readerBottom = rb.bottom + (window.pageYOffset||0) + 24;
+      if(readerBottom>max) max = readerBottom;
+    }
+    return Math.ceil(max);
+  }
   function sendH(){
-    var h = Math.ceil(Math.max(document.body.scrollHeight||0, document.documentElement.scrollHeight||0, reader.hidden?0:(reader.offsetTop+reader.offsetHeight+24)));
+    var h = contentHeight();
+    if(!h) return;
     try{ parent.postMessage({type:'ep-embed-height', autofit:1, height:h, page:'case-studies'}, '*'); }catch(e){}
   }
   function siteBase(){
@@ -486,6 +507,52 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
     e.preventDefault(); e.stopPropagation();
     try{ parent.postMessage({type:'ep-open-contact'}, '*'); }catch(err){}
   }, true);
+})();
+</script>
+<script id="ep-autofit-report">
+(function(){
+  var last=0;
+  function contentHeight(){
+    var max=0, nodes=document.body?document.body.children:[];
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i], tag=el.tagName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='LINK'||tag==='NOSCRIPT'||tag==='TEMPLATE') continue;
+      if(el.hidden) continue;
+      var cs=getComputedStyle(el);
+      if(cs.display==='none'||cs.position==='fixed') continue;
+      var r=el.getBoundingClientRect();
+      var bottom=r.bottom+(window.pageYOffset||0)+(parseFloat(cs.marginBottom)||0);
+      if(bottom>max) max=bottom;
+    }
+    var reader=document.getElementById('case-reader');
+    if(reader && !reader.hidden){
+      var rb=reader.getBoundingClientRect();
+      var readerBottom=rb.bottom+(window.pageYOffset||0)+24;
+      if(readerBottom>max) max=readerBottom;
+    }
+    return Math.ceil(max);
+  }
+  function post(force){
+    try{
+      var h=contentHeight();
+      if(!h) return;
+      if(!force && Math.abs(h-last)<3) return;
+      last=h;
+      parent.postMessage({type:'ep-embed-height', autofit:1, height:h, page:'case-studies'}, '*');
+    }catch(e){}
+  }
+  post(true);
+  window.addEventListener('load', function(){ post(true); });
+  window.addEventListener('resize', function(){ post(false); });
+  [150,500,1200,2500,5000].forEach(function(t){ setTimeout(function(){ post(false); }, t); });
+  setInterval(function(){ post(false); }, 900);
+  try{
+    if(window.ResizeObserver){
+      var ro=new ResizeObserver(function(){ post(false); });
+      ro.observe(document.body);
+    }
+  }catch(e){}
+  document.addEventListener('load', function(ev){ if(ev.target&&ev.target.tagName==='IMG') post(false); }, true);
 })();
 </script>
 </body>
