@@ -1,0 +1,492 @@
+<!-- ep-build:caseCms2 -->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Business Rates Case Studies | Evans &amp; Payne</title>
+<meta name="description" content="Explore Evans &amp; Payne business rates case studies, including Rateable Value reductions, Tribunal decisions and Rating List deletions."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#000d21;--navy2:#142c43;--gold:#ba9359;--goldlight:#e5cba6;--ink:#14283a;--muted:#596a78;--paper:#f7f7f4;--serif:'Libre Baskerville',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body{position:relative}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+figure,h1,h2,h3,h4,p{margin:0}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b38b52;outline-offset:5px}
+.wrap{width:min(1190px,calc(100% - 100px));margin:0 auto}
+.page-intro{background:var(--navy);padding:64px 0 61px;position:relative;overflow:hidden}
+.page-intro:after{content:"";position:absolute;inset:0 0 0 58%;background:linear-gradient(128deg,transparent 49.8%,#ba93592b 50%,transparent 50.2%),linear-gradient(128deg,transparent 62.8%,#ba93591c 63%,transparent 63.2%);pointer-events:none}
+.intro-layout{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.page-intro h1{font:400 clamp(48px,6vw,83px)/1.12 var(--serif);letter-spacing:-.065em;color:#fff}
+.page-intro p{color:#fff;font-size:19px;line-height:1.7;max-width:450px}
+.browse{display:inline-flex;align-items:center;gap:14px;margin-top:17px;color:var(--goldlight);font-weight:600;font-size:14px}
+.browse svg{width:18px;height:18px;flex:none}
+.case-explorer{padding:42px 0 76px;scroll-margin-top:16px}
+.explorer-toolbar{display:flex;align-items:end;justify-content:space-between;gap:28px;padding-bottom:19px;border-bottom:1px solid #e5e4df}
+.filter-label{display:block;color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.sector-area{min-width:0}
+.sector-filters{display:flex;gap:21px;flex-wrap:wrap}
+.sector-filter{position:relative;white-space:nowrap;color:var(--muted);background:none;border:0;padding:7px 0;font-size:14px;font-weight:500;line-height:1.5}
+.sector-filter:after{content:"";position:absolute;bottom:-19px;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.sector-filter[aria-pressed=true]{color:var(--navy);font-weight:700}
+.sector-filter[aria-pressed=true]:after,.sector-filter:hover:after{transform:scaleX(1)}
+.sector-filter:hover{color:var(--navy)}
+.issue-area{flex:0 0 235px}
+.issue-area select{width:100%;border:1px solid #d9d8d2;border-radius:0;background:#fff;color:var(--navy);font:500 14px/1.4 var(--sans);padding:8px 28px 8px 12px;min-height:39px;cursor:pointer}
+.explorer-meta{display:flex;justify-content:space-between;align-items:center;min-height:58px;font-size:13px;color:var(--muted)}
+.explorer-meta button{background:none;border:0;color:var(--navy);font-size:13px;text-decoration:underline;text-underline-offset:4px;padding:4px 0}
+.explorer-layout{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:start}
+.case-preview{position:sticky;top:24px;min-width:0}
+.preview-inner{background:#f5f3ef}
+.preview-image{aspect-ratio:1.63;position:relative;overflow:hidden;background:var(--navy)}
+.preview-image img{width:100%;height:100%;object-fit:cover}
+.preview-image figcaption{position:absolute;bottom:8px;right:10px;background:#000d21;color:#fff;padding:3px 7px;font-size:10px}
+.preview-info{padding:25px 30px 28px}
+.preview-kicker{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#596a78;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.1em;margin-bottom:12px}
+.preview-info h2{font:400 clamp(25px,2.7vw,37px)/1.23 var(--serif);letter-spacing:-.045em;color:var(--navy);margin:0 0 13px}
+.preview-info .preview-result{font-size:18px;line-height:1.45;font-weight:700;color:#203d53;margin-bottom:9px}
+.preview-info p{font-size:15px;line-height:1.62;color:#4f6070}
+.preview-open{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:var(--navy);color:#fff;padding:12px 16px;font-size:14px;font-weight:600;margin-top:20px;text-align:left}
+.preview-open:hover{background:var(--navy2)}
+.preview-open svg{width:22px;height:22px}
+.case-index{border-top:1px solid #e5e4df}
+.explorer-story{display:grid;grid-template-columns:29px minmax(0,1fr);align-items:start;gap:13px;padding:22px 12px 21px 0;border-bottom:1px solid #e5e4df;position:relative}
+.explorer-story.is-previewed{background:#f5f3ef;padding-left:14px}
+.explorer-story.is-previewed:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold)}
+.story-index{font-size:12px;line-height:1.6;font-weight:600;color:#596a78;padding-top:4px}
+.explorer-story .story-photo-wrap{display:none}
+.explorer-story h2{font:400 clamp(21px,2.1vw,28px)/1.29 var(--serif);letter-spacing:-.035em;margin:0 0 8px;color:var(--navy)}
+.title-button{font:inherit;color:inherit;text-align:left;border:0;background:none;padding:0;display:block;width:100%;letter-spacing:inherit;line-height:inherit}
+.title-button:hover{color:#385a72}
+.story-copy .result{font-size:14px;line-height:1.45;margin:0;color:#203d53;font-weight:600}
+.story-copy>p:not(.result){display:none}
+.read-link{border:0;background:none;padding:0;margin-top:10px;display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-weight:600;font-size:12px;text-align:left}
+.read-link svg,.browse svg,.preview-open svg,.cta-link svg,.empty-cases button svg{width:16px;height:16px;flex:none}
+.image-open{display:block;width:100%;height:100%;border:0;padding:0;background:none}
+.story-image{position:relative;overflow:hidden;aspect-ratio:1.43;background:#f3f2ee}
+.story-image img{width:100%;height:100%;object-fit:cover}
+.photo-credit{font-size:12px;color:#596a78;margin-top:7px}
+.empty-cases{padding:30px 10px}
+.empty-cases h2{font:400 29px/1.4 var(--serif);color:var(--navy)}
+.empty-cases p{margin:12px 0;color:#4f6070}
+.empty-cases button{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--navy);color:#fff;padding:10px 15px;font-size:14px}
+.explorer-layout.is-empty{display:block}
+.case-explorer [hidden]{display:none!important}
+.contact-band{background:#f5f3ef;padding:64px 0}
+.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.contact-band h2{font:400 clamp(27px,3vw,40px)/1.32 var(--serif);letter-spacing:-.04em;max-width:740px;color:var(--navy)}
+.cta-link{background:var(--navy);color:#fff;font-weight:600;font-size:15px;padding:15px 23px;display:inline-flex;align-items:center;gap:18px;white-space:nowrap}
+.cta-link:hover{background:#28455d}
+.cta-link svg{width:21px;height:21px}
+.case-reader-backdrop{position:absolute;inset:0;background:#000d21a3;z-index:40}
+.case-reader{position:absolute;left:50%;transform:translateX(-50%);width:min(820px,calc(100% - 44px));max-height:none;background:#fff;color:var(--ink);box-shadow:0 20px 100px #0004;z-index:50}
+.reader-top{position:sticky;top:0;display:flex;justify-content:flex-end;padding:14px 19px;background:#fffffff5}
+.reader-close{display:flex;align-items:center;gap:10px;border:0;background:#f2f2f0;color:var(--navy);padding:9px 14px;font-weight:600;font-size:13px}
+.reader-close svg{width:19px;height:19px}
+.reader-main{padding:0 54px 48px}
+.reader-main h2{font:400 clamp(29px,4vw,43px)/1.27 var(--serif);letter-spacing:-.045em;color:var(--navy);margin:5px 0 20px}
+.reader-main .result{font-weight:600;color:#203d53;font-size:19px;margin-bottom:23px}
+.reader-photo{margin:24px 0 30px}
+.reader-photo img{width:100%;max-height:380px;object-fit:cover}
+.case-copy{font-size:17px;line-height:1.83;color:#394e60}
+.case-copy p{margin:0 0 19px}
+.case-copy h4{font:600 21px/1.4 var(--sans);color:var(--navy);margin:28px 0 13px}
+.case-copy .source-result{font-weight:600;color:var(--navy)}
+.loading-note{padding:28px 0;color:var(--muted)}
+@media(max-width:1080px){.sector-filters{gap:14px}.sector-filter{font-size:13px}.issue-area{flex-basis:210px}.explorer-layout{gap:30px}.preview-info{padding:22px}.case-explorer{padding-top:30px}}
+@media(max-width:850px){.wrap{width:calc(100% - 56px)}.intro-layout{grid-template-columns:1fr;gap:25px}.page-intro{padding:48px 0}.page-intro h1{font-size:55px}.explorer-toolbar{align-items:stretch;flex-direction:column;gap:18px}.sector-filter:after{bottom:0}.issue-area{flex-basis:auto;max-width:310px}.explorer-layout{grid-template-columns:1fr}.case-preview{display:none}.explorer-story{grid-template-columns:24px 150px minmax(0,1fr);gap:14px;padding:20px 0}.explorer-story.is-previewed{padding-left:0;background:#fff}.explorer-story.is-previewed:before{display:none}.explorer-story .story-photo-wrap{display:block;grid-column:2;grid-row:1}.explorer-story .story-body{grid-column:3;grid-row:1}.explorer-story .story-copy>p:not(.result){display:block;font-size:14px;line-height:1.55;margin-top:9px}.explorer-story .story-image{aspect-ratio:1.25}.explorer-story h2{font-size:24px}.contact-inner{align-items:flex-start}}
+@media(max-width:650px){.wrap{width:calc(100% - 40px)}.page-intro h1{font-size:48px}.page-intro p{font-size:17px}.case-explorer{padding:26px 0 48px}.explorer-story{grid-template-columns:22px 1fr;gap:8px 12px;padding:22px 0}.explorer-story .story-photo-wrap{grid-column:2;grid-row:1}.explorer-story .story-body{grid-column:2;grid-row:2}.explorer-story .story-image{aspect-ratio:1.65}.contact-inner{display:block}.contact-band{padding:42px 0}.cta-link{margin-top:20px}.case-reader{width:calc(100% - 20px)}.reader-main{padding:0 22px 31px}.reader-main h2{font-size:30px}}
+</style>
+<style id="ep-scroll-fix">
+html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;scrollbar-width:none!important}
+</style>
+<style id="ep-bleed-fix">
+html,body{margin:0!important;padding:0!important;overflow-x:hidden;overflow-y:hidden;height:auto!important}
+.topbar,.nav,.mobile-nav,header,footer,.ep-fixed-site-header,.ep-topbar,.ep-mainnav,.ep-mobile-menu,.ep-mobile-toggle,.site-footer-ref,#page-editor{display:none!important}
+main.w-full,main{padding-top:0!important;margin-top:0!important}
+</style>
+</head>
+<body>
+<main id="main">
+<section class="page-intro"><div class="wrap intro-layout"><h1>Case Studies</h1><div><p>Explore the results of our business rates reviews, negotiations and Tribunal appeals.</p><a class="browse" href="#case-studies">Explore our work <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"></path></svg></a></div></div></section>
+<section id="case-studies" class="case-explorer wrap" aria-label="Case study explorer">
+<div class="explorer-toolbar"><div class="sector-area"><span class="filter-label" id="sector-label">Browse by property type</span><div class="sector-filters" id="sector-filters" role="group" aria-labelledby="sector-label"></div></div>
+<div class="issue-area"><label class="filter-label" for="issue-filter">Filter by topic</label><select id="issue-filter"><option value="all">All topics</option></select></div></div>
+<div class="explorer-meta"><p id="case-count" role="status" aria-live="polite">Loading case studies…</p><button type="button" id="clear-filters" hidden>Clear filters</button></div>
+<p class="loading-note" id="loading-note">Loading case studies from the archive…</p>
+<div class="explorer-layout" id="explorer-layout" hidden>
+<aside class="case-preview" aria-label="Selected case study preview"><div class="preview-inner"><div class="preview-image" id="preview-image"></div><div class="preview-info"><div class="preview-kicker"><span id="preview-sector"></span><span id="preview-number"></span></div><h2 id="preview-title"></h2><p class="preview-result" id="preview-result"></p><p id="preview-summary"></p><button type="button" id="preview-open" class="preview-open">Read full case study <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></div></aside>
+<div class="case-index" id="case-index"></div>
+<div class="empty-cases" id="empty-cases" hidden><h2>No matching case studies</h2><p>Try another property type or topic.</p><button type="button" id="empty-reset">View all case studies <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+</div>
+</section>
+<section class="contact-band"><div class="wrap contact-inner"><h2>Discuss your property assessment with our team.</h2><a class="cta-link" href="https://www.evanspayne.com/contact-us" data-ep-contact="1">Request a consultation <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a></div></section>
+</main>
+<div class="case-reader-backdrop" id="reader-backdrop" hidden></div>
+<article class="case-reader" id="case-reader" hidden aria-modal="true" role="dialog" aria-labelledby="reader-title">
+<div class="reader-top"><button type="button" class="reader-close" id="reader-close">Close <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+<div class="reader-main"><h2 id="reader-title"></h2><p class="result" id="reader-result"></p><figure class="reader-photo" id="reader-photo"></figure><div class="case-copy" id="reader-copy"></div></div>
+</article>
+<script>
+window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on London’s South Bank","result":"Almost £3.8 million in business rates savings over three years.","summary":"We were instructed on a major landmark mixed use building on London’s South Bank. Our client controlled both the lower and upper office floors, which were assessed as two separate assessments for business rates, with a hotel accommodation occupying the intervening levels.","image":"case-studies/case-01.webp","imageAlt":"Sea Containers building on London’s South Bank at dusk","photoCredit":"","objectPosition":"40% 67%","sector":"offices","sectorLabel":"Offices & mixed-use","topics":"reduction merger","bodyHtml":"<p>We were instructed on a major landmark mixed use building on London’s South Bank. Our client controlled both the lower and upper office floors, which were assessed as two separate assessments for business rates, with a hotel accommodation occupying the intervening levels.</p><p>Our client’s combined assessments produced a total Rateable Value of £9.59 million.</p><p>Our review identified that the occupier's floors were linked by dedicated lifts and functioned as one integrated operation. Drawing on the Upper Tribunal decision in FC Brown Steel Equipment Ltd v Hopkins (VO) [2022] UKUT 51 (LC), we successfully argued that the separate assessments should be merged into a single hereditament.</p><p>The separate assessments were successfully merged into a single hereditament, with a result that was a reduction in Rateable Value from £9.59 million to £7.33 million, generating business rates savings of almost £3.8 million over three years.</p><h4>Why This Matters</h4><p>Significant savings are not always achieved through valuation arguments alone. In this case, a detailed understanding of Rating Law and Tribunal decisions identified an opportunity that had been overlooked, delivering a substantial reduction in our client's rates liability.</p><p>At Evans &amp; Payne, we combine technical rating valuation knowledge with a thorough understanding of case law to uncover opportunities that others may miss.</p>"},{"sortOrder":2,"title":"Offices in Grays Inn Road","result":"More than £109,000 in business rates savings over two years.","summary":"We were instructed to review the 2023 Rating List assessment of a large office floor extending to approximately 28,000 sq ft within a prominent office building on Grays Inn Road, London WC1.","image":"case-studies/case-02.webp","imageAlt":"Contemporary London office building — illustrative image","photoCredit":"Illustrative image","objectPosition":"","sector":"offices","sectorLabel":"Offices & mixed-use","topics":"reduction","bodyHtml":"<p>We were instructed to review the 2023 Rating List assessment of a large office floor extending to approximately 28,000 sq ft within a prominent office building on Grays Inn Road, London WC1. The assessment had increased to a Rateable Value of £1.17 million from April 2023.</p><p>Our analysis went beyond simply comparing assessments. We examined market evidence within the building itself, including asking rents, lease terms, rent-free incentives and historic rent review settlements. We also analysed wider market data to demonstrate the impact that Covid-19 had on the central London office market at the 2021 Antecedent Valuation Date.</p><p>Importantly, we identified evidence that supported values significantly below the level adopted in the Rating List. We further supported our case using established rating principles and case law governing the treatment of rental evidence.</p><p>As a result of our negotiations, the Rateable Value was reduced from £1,170,000 to £1,080,000, producing business rates savings of more than £109,000 over 2 years.</p><h4>Why This Matters</h4><p>This case demonstrates the importance of detailed analysis rather than accepting headline rental evidence at face value. By examining incentives, rent review outcomes and market activity, we were able to show that the assessment overstated the level of value that the market would have supported at the valuation date.</p><p>At Evans &amp; Payne, we combine market evidence, valuation expertise and a detailed understanding of rating law to ensure clients pay no more business rates than they should.</p>"},{"sortOrder":3,"title":"Tribunal Victory Secures 20% Reduction in Rateable Value","result":"Rateable Value reduced from £275,000 to £220,000.","summary":"A large office building in Watford had been assessed at a Rateable Value of £275,000 following its conversion from industrial to office use.","image":"case-studies/case-03.webp","imageAlt":"Original property photograph supplied for Case Study 3, showing the building and parked cars","photoCredit":"","objectPosition":"","sector":"offices","sectorLabel":"Offices & mixed-use","topics":"reduction tribunal","bodyHtml":"<p>A large office building in Watford had been assessed at a Rateable Value of £275,000 following its conversion from industrial to office use. The Valuation Office Agency argued that the property should be valued in line with modern purpose-built office buildings in the area and adopted a tone of £140/m²</p><p>We considered this approach fundamentally flawed. Our investigation showed that although the property had been refurbished and converted to office use, it remained materially different from the high-specification headquarters-style offices relied upon by the VOA.</p><p>When agreement could not be reached through negotiations, we took the appeal to the Valuation Tribunal for England. After hearing the evidence, the Tribunal preferred our analysis, adopted our valuation and ordered the Rateable Value to be reduced to £220,000, a 20% reduction</p><h4>Why This Matters</h4><p>Many appeals are settled through negotiation, but where we believe the VOA is wrong, we are prepared to take a case all the way to Tribunal. This case demonstrates our willingness to stand behind our advice, challenge incorrect assessments and secure the best possible outcome for our clients</p><p>As a result, the Rateable Value was reduced from £275,000 to £220,000, a reduction of 20% and the Valuation Officer was ordered to amend the Rating List accordingly.</p>"},{"sortOrder":4,"title":"39% Reduction in Day Nursery Rateable Value","result":"Rateable Value reduced from £24,500 to £15,000.","summary":"A day nursery in the West Midlands was entered in the 2023 Rating List at an assessment 30% above its previous assessment.","image":"case-studies/case-04.webp","imageAlt":"Modern day nursery with outdoor play area — illustrative image","photoCredit":"Illustrative image","objectPosition":"","sector":"nurseries","sectorLabel":"Day nurseries","topics":"reduction","bodyHtml":"<p>A day nursery in the West Midlands was entered in the 2023 Rating List at an assessment 30% above its previous assessment. Acting on behalf  of a national nursery operator, we inspected the property and then we carried out a detailed review of the assessment and identified a number of comparable day nurseries nearby.</p><p>By analysing these comparable assessments and demonstrating that the subject property was being assessed at a significantly higher level without justification, we built a strong evidence-based challenge for a reduction.</p><p>Following negotiations, the VOA accepted our arguments and reduced the Rateable Value from £24,500 to £15,000, a reduction of almost 39%, delivering substantial business rates savings for our client.</p>"},{"sortOrder":5,"title":"Day Nursery Rateable Value Reduced by 42%","result":"Rateable Value reduced from £46,750 to £27,250.","summary":"Following a detailed review of the nursery and its operational capacity, we identified that the VOA’s assessment was based on an incorrect number of child places.","image":"case-studies/case-05.webp","imageAlt":"Day nursery — illustrative image","photoCredit":"Illustrative image","objectPosition":"","sector":"nurseries","sectorLabel":"Day nurseries","topics":"reduction","bodyHtml":"<p>Following a detailed review of the nursery and its operational capacity, we identified that the VOA's assessment was based on an incorrect number of child places. Through discussions with the nursery operator, review of Ofsted records, and our own investigations, we established that part of the building was no longer in use, significantly reducing capacity. We presented the supporting evidence to the VOA, which accepted our arguments and reduced the Rateable Value from £46,750 to £27,250, a reduction of over 41%, delivering substantial business rates savings for our client.</p><p class=\"source-result\"><strong>Result:</strong> Over 41% reduction in Rateable Value secured through detailed investigation and negotiation with the VOA.</p>"},{"sortOrder":6,"title":"100% Business Rates Saving Following Deletion from the Rating List","result":"100% business rates saving.","summary":"We successfully secured the deletion of a vacant commercial property in Colchester from the Rating List after demonstrating that it was incapable of beneficial occupation.","image":"case-studies/case-06.webp","imageAlt":"Vacant commercial property — original property photograph","photoCredit":"","objectPosition":"","sector":"vacant","sectorLabel":"Vacant properties","topics":"deletion","bodyHtml":"<p>We successfully secured the deletion of a vacant commercial property in Colchester from the Rating List after demonstrating that it was incapable of beneficial occupation.</p><p>By obtaining and analysing structural engineering reports, photographic evidence and historic property information, we established that the building suffered from severe structural defects, long-term disrepair and significant safety concerns.</p><p>We supported our case with detailed legal submissions and relied on leading rating authorities, including Newbigin v Monk and Jackson v Canary Wharf, to demonstrate that the property should not be assessed for business rates purposes.</p><p>The VOA accepted our arguments and removed the property from the Rating List, resulting in a 100% saving in business rates</p>"},{"sortOrder":7,"title":"Former Car Showroom Rateable Value Reduced by 60%","result":"Rateable Value reduced from £123,000 to £49,750.","summary":"We successfully challenged the assessment of a former car showroom that had been vacant for an extended period and was attracting very little occupier interest.","image":"case-studies/case-07.webp","imageAlt":"Vacant car showroom exterior — illustrative image","photoCredit":"Illustrative image","objectPosition":"","sector":"retail vacant","sectorLabel":"Retail & showrooms","topics":"reduction","bodyHtml":"<p>We successfully challenged the assessment of a former car showroom that had been vacant for an extended period and was attracting very little occupier interest.</p><p>By analysing marketing evidence, agreed lease terms, local market conditions and planning constraints, we demonstrated that the property's Rateable Value significantly overstated its true rental value.</p><p>We also highlighted the decline in demand for large car showroom premises in the locality and supported our case with relevant rating case law, including Telereal Trillium v Hewitt. The VOA eventually accepted our arguments and reduced the Rateable Value from £123,000 to £49,750, a reduction of almost 60%. This also helped secure a reduction in the subsequent 2026 Rating List assessment from £123,000 to £61,000.</p><p class=\"source-result\"><strong>Result:</strong> 60% reduction in the 2023 assessment and a 50% reduction carried forward into the 2026 Rating List.</p>"},{"sortOrder":8,"title":"Supermarket Rateable Value Reduced by Over 20%","result":"Rateable Value reduced from £247,000 to £196,000.","summary":"We successfully challenged the assessment of a large town-centre supermarket in Suffolk after identifying that its Rateable Value had increased by more than 40% between Rating Lists, despite clear evidence of declining retail values in the local market.","image":"case-studies/case-08.webp","imageAlt":"Supermarket — original property photograph","photoCredit":"","objectPosition":"","sector":"retail","sectorLabel":"Retail & showrooms","topics":"reduction","bodyHtml":"<p>We successfully challenged the assessment of a large town-centre supermarket in Suffolk after identifying that its Rateable Value had increased by more than 40% between Rating Lists, despite clear evidence of declining retail values in the local market.</p><p>Through a detailed analysis of comparable supermarkets, High Street retail evidence and the property's physical disadvantages, we demonstrated that the assessment was out of step with market conditions and significantly overstated.</p><p>Following negotiations, the VOA agreed to reduce the Rateable Value from £247,000 to £196,000, delivering substantial ongoing business rates savings for our client.</p><p class=\"source-result\"><strong>Result:</strong> Rateable Value reduced by £51,000, representing a reduction of over 20%</p>"}];
+</script>
+<script>
+(function(){
+  var SECTORS = [
+    {id:'all', label:'All case studies'},
+    {id:'offices', label:'Offices & mixed-use'},
+    {id:'nurseries', label:'Day nurseries'},
+    {id:'retail', label:'Retail & showrooms'},
+    {id:'vacant', label:'Vacant properties'}
+  ];
+  var TOPICS = [
+    {id:'all', label:'All topics'},
+    {id:'reduction', label:'Rateable Value reductions'},
+    {id:'tribunal', label:'Tribunal appeals'},
+    {id:'merger', label:'Merging assessments'},
+    {id:'deletion', label:'Rating List deletions'}
+  ];
+  var cases = [];
+  var sector = 'all';
+  var selectedId = null;
+  var gotCms = false;
+  var root = document.querySelector('.case-explorer');
+  var layout = document.getElementById('explorer-layout');
+  var index = document.getElementById('case-index');
+  var filtersEl = document.getElementById('sector-filters');
+  var topic = document.getElementById('issue-filter');
+  var clear = document.getElementById('clear-filters');
+  var empty = document.getElementById('empty-cases');
+  var preview = root.querySelector('.case-preview');
+  var image = document.getElementById('preview-image');
+  var openBtn = document.getElementById('preview-open');
+  var loading = document.getElementById('loading-note');
+  var reader = document.getElementById('case-reader');
+  var backdrop = document.getElementById('reader-backdrop');
+
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function strip(html){
+    return String(html==null?'':html).replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();
+  }
+  function imgUrl(img){
+    if(!img) return '';
+    if(typeof img==='object') img = img.src || img.url || img.fileUrl || (img.image && (img.image.src || img.image.url)) || '';
+    img = String(img||'');
+    var m = img.match(/^wix:image:\/\/v1\/([^\/#]+)/i);
+    if(m) return 'https://static.wixstatic.com/media/'+m[1];
+    if(/^https?:\/\//i.test(img) || img.charAt(0)==='/' || img.indexOf('case-studies/')===0) return img;
+    if(/^[^\s\/]+\.(jpg|jpeg|png|webp|gif)/i.test(img)) return 'https://static.wixstatic.com/media/'+img;
+    return img;
+  }
+  function sanitize(html){
+    var box = document.createElement('div');
+    box.innerHTML = String(html||'');
+    var allowed = {P:1,H4:1,STRONG:1,EM:1,B:1,I:1,UL:1,OL:1,LI:1,BR:1,SPAN:1};
+    function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if(child.nodeType===1){
+          if(!allowed[child.tagName]){
+            while(child.firstChild) node.insertBefore(child.firstChild, child);
+            node.removeChild(child);
+            return;
+          }
+          Array.prototype.slice.call(child.attributes).forEach(function(attr){
+            if(!(child.tagName==='P' && attr.name==='class' && attr.value==='source-result')) child.removeAttribute(attr.name);
+          });
+          walk(child);
+        } else if(child.nodeType===8){
+          node.removeChild(child);
+        }
+      });
+    }
+    walk(box);
+    return box.innerHTML;
+  }
+  function tokens(value){
+    return String(value||'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  function normalize(raw, i){
+    if(!raw || typeof raw!=='object') return null;
+    var title = raw.title || raw.name || '';
+    if(!title) return null;
+    var body = raw.bodyHtml || raw.body || raw.descriptionHtml || raw.wxRchTxt_sTxt0 || raw.richText || '';
+    if(body && typeof body==='object') body = body.html || body.text || '';
+    var summary = raw.summary || raw.description || raw.excerpt || raw.Strng_sTxt1 || raw.subtitle || '';
+    if(!summary) summary = strip(body).slice(0, 220);
+    var image = raw.imageUrl || raw.image || raw.cover || raw.photo || '';
+    return {
+      id: String(raw._id || raw.id || ('case-'+(i+1))),
+      sortOrder: Number(raw.sortOrder || raw.order || i+1) || (i+1),
+      title: title,
+      result: raw.result || raw.outcome || raw.Strng_sBttn0 || '',
+      summary: strip(summary),
+      image: imgUrl(image),
+      imageAlt: raw.imageAlt || raw.imageAltText || raw.alt || title,
+      photoCredit: raw.photoCredit || raw.credit || '',
+      objectPosition: raw.objectPosition || '',
+      sector: String(raw.sector || raw.propertyType || '').toLowerCase(),
+      sectorLabel: raw.sectorLabel || raw.propertyTypeLabel || raw.sector || 'Case study',
+      topics: String(raw.topics || raw.topic || raw.tags || '').toLowerCase(),
+      bodyHtml: sanitize(body || ('<p>'+esc(summary)+'</p>'))
+    };
+  }
+  function sendH(){
+    var h = Math.ceil(Math.max(document.body.scrollHeight||0, document.documentElement.scrollHeight||0, reader.hidden?0:(reader.offsetTop+reader.offsetHeight+24)));
+    try{ parent.postMessage({type:'ep-embed-height', autofit:1, height:h, page:'case-studies'}, '*'); }catch(e){}
+  }
+  function siteBase(){
+    try{
+      var q = new URLSearchParams(window.location.search||'').get('siteBase');
+      if(q) return String(q).replace(/\/$/, '');
+    }catch(e){}
+    return null;
+  }
+  function renderFilters(){
+    var seen = {};
+    SECTORS.forEach(function(s){ seen[s.id]=1; });
+    cases.forEach(function(item){
+      tokens(item.sector).forEach(function(id){
+        if(!seen[id]){
+          seen[id]=1;
+          SECTORS.push({id:id, label:item.sectorLabel || id});
+        }
+      });
+    });
+    filtersEl.innerHTML = SECTORS.map(function(s){
+      return '<button type="button" class="sector-filter" data-filter="'+esc(s.id)+'" aria-pressed="'+(s.id===sector?'true':'false')+'">'+esc(s.label)+'</button>';
+    }).join('');
+    var topicSeen = {all:1};
+    var options = TOPICS.slice();
+    cases.forEach(function(item){
+      tokens(item.topics).forEach(function(id){
+        if(!topicSeen[id]){
+          topicSeen[id]=1;
+          if(!options.some(function(t){ return t.id===id; })) options.push({id:id, label:id});
+        }
+      });
+    });
+    var current = topic.value || 'all';
+    topic.innerHTML = options.map(function(t){
+      return '<option value="'+esc(t.id)+'">'+esc(t.label)+'</option>';
+    }).join('');
+    topic.value = options.some(function(t){ return t.id===current; }) ? current : 'all';
+  }
+  function rowHtml(item, n){
+    var img = item.image ? '<img alt="'+esc(item.imageAlt)+'" loading="lazy" decoding="async" src="'+esc(item.image)+'"'+(item.objectPosition?' style="object-position:'+esc(item.objectPosition)+'"':'')+'/>' : '';
+    var credit = item.photoCredit ? '<figcaption class="photo-credit">'+esc(item.photoCredit)+'</figcaption>' : '';
+    return '<article class="explorer-story" data-id="'+esc(item.id)+'" data-sector="'+esc(item.sector)+'" data-topic="'+esc(item.topics)+'">'+
+      '<span aria-hidden="true" class="story-index">'+String(n+1).padStart(2,'0')+'</span>'+
+      '<div class="story-photo-wrap"><figure><div class="story-image"><button type="button" class="image-open" data-open="'+esc(item.id)+'" aria-label="Read full case study: '+esc(item.title)+'">'+img+'</button></div>'+credit+'</figure></div>'+
+      '<div class="story-body"><h2><button type="button" class="title-button" data-open="'+esc(item.id)+'">'+esc(item.title)+'</button></h2>'+
+      '<div class="story-copy"><p class="result">'+esc(item.result)+'</p><p>'+esc(item.summary)+'</p>'+
+      '<button type="button" class="read-link" data-open="'+esc(item.id)+'">Read full case study <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></div></article>';
+  }
+  function findCase(id){
+    for(var i=0;i<cases.length;i++) if(cases[i].id===id) return cases[i];
+    return null;
+  }
+  function select(id){
+    var item = findCase(id);
+    if(!item) return;
+    selectedId = id;
+    Array.prototype.forEach.call(index.querySelectorAll('.explorer-story'), function(row){
+      row.classList.toggle('is-previewed', row.getAttribute('data-id')===id);
+    });
+    image.innerHTML = '';
+    if(item.image){
+      var photo = document.createElement('img');
+      photo.alt = item.imageAlt;
+      photo.src = item.image;
+      if(item.objectPosition) photo.style.objectPosition = item.objectPosition;
+      image.appendChild(photo);
+    }
+    if(item.photoCredit){
+      var cap = document.createElement('figcaption');
+      cap.textContent = item.photoCredit;
+      image.appendChild(cap);
+    }
+    document.getElementById('preview-sector').textContent = item.sectorLabel;
+    document.getElementById('preview-number').textContent = 'Case ' + String(item.sortOrder).padStart(2,'0');
+    document.getElementById('preview-title').textContent = item.title;
+    document.getElementById('preview-result').textContent = item.result;
+    document.getElementById('preview-summary').textContent = item.summary;
+    openBtn.setAttribute('aria-label', 'Read full case study: '+item.title);
+  }
+  function visibleRows(){
+    return Array.prototype.filter.call(index.querySelectorAll('.explorer-story'), function(row){
+      var sectors = tokens(row.getAttribute('data-sector'));
+      var topics = tokens(row.getAttribute('data-topic'));
+      var okSector = sector==='all' || sectors.indexOf(sector)!==-1;
+      var okTopic = topic.value==='all' || topics.indexOf(topic.value)!==-1;
+      row.hidden = !(okSector && okTopic);
+      return okSector && okTopic;
+    });
+  }
+  function apply(){
+    var visible = visibleRows();
+    Array.prototype.forEach.call(filtersEl.querySelectorAll('.sector-filter'), function(btn){
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter')===sector));
+    });
+    document.getElementById('case-count').textContent = visible.length + ' case ' + (visible.length===1?'study':'studies');
+    clear.hidden = sector==='all' && topic.value==='all';
+    empty.hidden = visible.length!==0;
+    preview.hidden = visible.length===0;
+    layout.classList.toggle('is-empty', visible.length===0);
+    if(visible.length){
+      var still = visible.some(function(row){ return row.getAttribute('data-id')===selectedId; });
+      if(!still) select(visible[0].getAttribute('data-id'));
+    } else {
+      selectedId = null;
+    }
+    sendH();
+  }
+  function reset(){
+    sector = 'all';
+    topic.value = 'all';
+    selectedId = null;
+    apply();
+  }
+  function closeReader(){
+    reader.hidden = true;
+    backdrop.hidden = true;
+    sendH();
+  }
+  function openReader(id, anchor){
+    var item = findCase(id);
+    if(!item) return;
+    document.getElementById('reader-title').textContent = item.title;
+    document.getElementById('reader-result').textContent = item.result;
+    var photo = document.getElementById('reader-photo');
+    photo.innerHTML = '';
+    if(item.image){
+      var img = document.createElement('img');
+      img.alt = item.imageAlt;
+      img.src = item.image;
+      if(item.objectPosition) img.style.objectPosition = item.objectPosition;
+      photo.appendChild(img);
+      if(item.photoCredit){
+        var cap = document.createElement('figcaption');
+        cap.className = 'photo-credit';
+        cap.textContent = item.photoCredit;
+        photo.appendChild(cap);
+      }
+    }
+    document.getElementById('reader-copy').innerHTML = item.bodyHtml;
+    var top = 24;
+    if(anchor && anchor.getBoundingClientRect){
+      top = Math.max(16, anchor.getBoundingClientRect().top + (window.pageYOffset||0) - 12);
+    }
+    reader.style.top = top + 'px';
+    reader.hidden = false;
+    backdrop.hidden = false;
+    document.getElementById('reader-close').focus();
+    try{ parent.postMessage({type:'ep-scroll-to', y: top, offset: 90}, '*'); }catch(e){}
+    sendH();
+  }
+  function render(items){
+    cases = (items||[]).map(normalize).filter(Boolean).sort(function(a,b){ return a.sortOrder - b.sortOrder; });
+    loading.hidden = true;
+    layout.hidden = false;
+    renderFilters();
+    index.innerHTML = cases.map(rowHtml).join('');
+    selectedId = null;
+    apply();
+  }
+  function useFallback(){
+    if(gotCms) return;
+    render(window.EP_CASE_SEED || []);
+    document.getElementById('case-count').textContent = cases.length + ' case studies';
+  }
+  function fetchHttp(){
+    var base = siteBase();
+    if(!base) return Promise.resolve(false);
+    return fetch(base + '/_functions/epCases?t=' + Date.now(), {method:'GET', mode:'cors', credentials:'omit'})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(data){
+        var body = (data && data.body) ? data.body : data;
+        var items = (body && body.items) || [];
+        if(!items.length) return false;
+        gotCms = true;
+        render(items);
+        return true;
+      })
+      .catch(function(){ return false; });
+  }
+
+  filtersEl.addEventListener('click', function(e){
+    var btn = e.target.closest('.sector-filter');
+    if(!btn) return;
+    sector = btn.getAttribute('data-filter');
+    selectedId = null;
+    apply();
+  });
+  topic.addEventListener('change', function(){ selectedId = null; apply(); });
+  clear.addEventListener('click', reset);
+  document.getElementById('empty-reset').addEventListener('click', reset);
+  index.addEventListener('mouseenter', function(e){
+    var row = e.target.closest('.explorer-story');
+    if(row && !row.hidden) select(row.getAttribute('data-id'));
+  }, true);
+  index.addEventListener('focusin', function(e){
+    var row = e.target.closest('.explorer-story');
+    if(row && !row.hidden) select(row.getAttribute('data-id'));
+  });
+  index.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-open]');
+    if(!btn) return;
+    openReader(btn.getAttribute('data-open'), btn);
+  });
+  openBtn.addEventListener('click', function(){ if(selectedId) openReader(selectedId, openBtn); });
+  document.getElementById('reader-close').addEventListener('click', closeReader);
+  backdrop.addEventListener('click', closeReader);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !reader.hidden) closeReader(); });
+
+  window.addEventListener('message', function(event){
+    var data = event && event.data;
+    if(!data || typeof data!=='object') return;
+    if(data.type==='ep-cms-cases' && Array.isArray(data.items) && data.items.length){
+      gotCms = true;
+      render(data.items);
+    }
+  });
+
+  try{ parent.postMessage({type:'ep-request-cases'}, '*'); }catch(e){}
+  fetchHttp().then(function(ok){ if(!ok) setTimeout(function(){ if(!gotCms) useFallback(); }, 1800); });
+  setTimeout(function(){ if(!gotCms) useFallback(); }, 4200);
+  window.addEventListener('load', sendH);
+  window.addEventListener('resize', sendH);
+})();
+</script>
+<script id="ep-wheel-bridge">
+(function(){
+  function forwardWheel(e){ try{ parent.postMessage({type:'ep-wheel',deltaY:e.deltaY||0,deltaX:e.deltaX||0},'*'); }catch(err){} }
+  window.addEventListener('wheel',forwardWheel,{passive:true,capture:true});
+  var lastY=null;
+  window.addEventListener('touchstart',function(e){ if(!e.touches||!e.touches.length) return; lastY=e.touches[0].clientY; },{passive:true,capture:true});
+  window.addEventListener('touchmove',function(e){
+    if(lastY==null||!e.touches||!e.touches.length) return;
+    var y=e.touches[0].clientY; var dy=lastY-y; lastY=y; if(!dy) return;
+    try{ parent.postMessage({type:'ep-wheel',deltaY:dy,deltaX:0},'*'); }catch(err){}
+  },{passive:true,capture:true});
+})();
+</script>
+<script id="ep-open-contact">
+(function(){
+  document.addEventListener('click', function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[data-ep-contact],a[href*="contact-us"]'):null;
+    if(!a) return;
+    e.preventDefault(); e.stopPropagation();
+    try{ parent.postMessage({type:'ep-open-contact'}, '*'); }catch(err){}
+  }, true);
+})();
+</script>
+</body>
+</html>
