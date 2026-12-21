@@ -1055,3 +1055,16 @@ main.w-full{padding-top:131px}
 .ep-rics-badge-card{display:inline-flex;width:max-content;min-width:0;height:52px;padding:6px 10px;align-self:flex-start}
 .ep-rics-badge a{display:flex;align-items:center;justify-content:center}
 </style>
+<style id="ep-mobile-fit">
+html,body{max-width:100%;overflow-x:hidden}
+img,video{max-width:100%}
+@media(max-width:520px),(max-device-width:560px){
+  .grid.grid-cols-2{grid-template-columns:minmax(0,1fr)!important}
+  .ep-rics-badge{min-width:0;max-width:100%}
+  .ep-rics-lion{max-width:92px;height:auto}
+}
+@media(max-width:1023px){
+  .grid.grid-cols-2.md\:grid-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .grid.grid-cols-2.md\:grid-cols-4 p{overflow-wrap:anywhere}
+}
+</style>

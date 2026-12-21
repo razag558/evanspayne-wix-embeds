@@ -427,3 +427,19 @@ section.faqs .faq-grid>div:nth-child(2){width:100%;min-width:0}
 .rics-regulated-link{display:inline-block;text-decoration:none}
 img.rics-regulated-symbol{display:block;width:108px;height:auto;object-fit:contain}
 </style>
+<style id="ep-mobile-fit">
+html,body{max-width:100%;overflow-x:hidden}
+img,video,svg{max-width:100%}
+.wrap,.expertise-layout,.expertise-context,.expertise-services,.experience,.section-intro{max-width:100%;min-width:0}
+.expertise-layout{grid-template-columns:minmax(0,1fr)}
+.experience{flex-wrap:wrap}
+.experience span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:740px),(max-device-width:780px){
+  .wrap,.about-hero-content{width:calc(100% - 32px)!important;max-width:100%!important}
+  .expertise-layout{grid-template-columns:minmax(0,1fr)!important;gap:24px}
+  .expertise-services{padding:22px 16px 14px!important}
+  .experience{padding:18px 16px!important;gap:12px!important;min-height:0}
+  .experience strong{font-size:42px!important}
+  .experience span{font-size:15px;line-height:1.35}
+}
+</style>

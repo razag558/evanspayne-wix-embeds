@@ -1,4 +1,18 @@
 <!-- EP HEADER — paste via Enter Code. Links use target=_top for Wix iframe. -->
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<script id="ep-viewport-fix">
+(function(){
+  var content='width=device-width, initial-scale=1, viewport-fit=cover';
+  var meta=document.querySelector('meta[name="viewport"]');
+  if(!meta){
+    meta=document.createElement('meta');
+    meta.setAttribute('name','viewport');
+    (document.head||document.documentElement).insertBefore(meta,(document.head||document.documentElement).firstChild);
+  }
+  meta.setAttribute('content',content);
+})();
+</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;max-width:none;background:transparent;font-family:Arial,Helvetica,sans-serif;overflow:visible}

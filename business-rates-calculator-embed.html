@@ -440,3 +440,17 @@ refresh();
   document.addEventListener('load', function(ev){ if(ev.target&&ev.target.tagName==='IMG') post(false); }, true);
 })();
 </script>
+<style id="ep-mobile-fit">
+html,body{max-width:100%;overflow-x:hidden}
+.hero{overflow:hidden}
+.hero-arch{max-width:70vw;right:-8vw}
+.container,.calc-card,.calc-input,.calc-output,.field,input,select{max-width:100%;min-width:0}
+.money input{padding-right:12px}
+@media(max-width:470px),(max-device-width:500px){
+  .container{width:calc(100% - 28px)!important}
+  .postcode-row{grid-template-columns:1fr!important}
+  .postcode-row button{width:100%}
+  .calc-input,.calc-output{padding:24px 16px!important}
+  h1{font-size:32px!important}
+}
+</style>
