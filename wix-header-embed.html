@@ -34,7 +34,7 @@ button{font:inherit}
 .ep-mobile-toggle.is-open .ep-burger i:nth-child(2){opacity:0}
 .ep-mobile-toggle.is-open .ep-burger i:nth-child(3){position:absolute;top:6px;transform:rotate(-45deg)}
 .ep-mobile-menu{display:none}
-/* Compact mode: driven by parent viewport JS (Wix mobile iframes can stay >960px wide). */
+/* Compact mode: driven by parent viewport JS (Wix mobile iframes can stay wider than the desktop nav). */
 html.ep-compact .ep-nav-links,html.ep-compact .ep-consultation{display:none!important}
 html.ep-compact .ep-mobile-toggle{display:inline-flex!important}
 html.ep-compact .ep-header-wrap{width:100%;max-width:100%;padding:0 16px;margin:0}
@@ -61,7 +61,7 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
 .ep-mobile-sub{display:none;padding:0 0 12px 12px}
 .ep-mobile-group.open>.ep-mobile-sub{display:block}
 .ep-mobile-sub a{display:block;font-size:14px;font-weight:500;color:#334155;padding:10px 0;border:0}
-@media(max-width:960px),(max-device-width:960px){
+@media(max-width:1040px),(max-device-width:1040px){
   .ep-nav-links,.ep-consultation{display:none!important}
   .ep-mobile-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;width:44px;height:40px;padding:0}
   .ep-header-wrap{width:100%;max-width:100%;padding:0 16px;margin:0}
@@ -128,6 +128,7 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
           </div>
         </div>
 
+        <a href="https://www.evanspayne.com/case-studies-html" target="_top">Case Studies</a>
         <a href="https://www.evanspayne.com/contact-us-html" target="_top">Contact us</a>
       </nav>
       <a class="ep-consultation" href="tel:+442074869597">Call Us</a>
@@ -171,6 +172,7 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
         </div>
       </div>
 
+      <a href="https://www.evanspayne.com/case-studies-html" target="_top">Case Studies</a>
       <a href="https://www.evanspayne.com/contact-us-html" target="_top">Contact us</a>
       <a class="ep-mobile-consultation" href="tel:+442074869597">Call Us</a>
     </nav>
@@ -352,8 +354,8 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
       var candidates=[selfW, screenW];
       if(outerW>0) candidates.push(outerW);
       try{
-        if(window.matchMedia && window.matchMedia('(max-device-width: 960px)').matches){
-          candidates.push(Math.min(screenW, 960));
+        if(window.matchMedia && window.matchMedia('(max-device-width: 1040px)').matches){
+          candidates.push(Math.min(screenW, 1040));
         }
       }catch(e2){}
       return Math.min.apply(null, candidates);
@@ -373,7 +375,7 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
   function syncCompact(){
     var w=postedViewportW>0 ? Math.min(postedViewportW, parentWidth()) : parentWidth();
     var selfW=window.innerWidth || document.documentElement.clientWidth || 1200;
-    var compact=w<=960;
+    var compact=w<=1040;
     var clipped=compact && selfW > w + 40;
     document.documentElement.classList.toggle('ep-compact', compact);
     document.documentElement.classList.toggle('ep-compact-sm', w<=620);
