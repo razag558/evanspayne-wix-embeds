@@ -1,4 +1,4 @@
-<!-- ep-build:homeCaseModalSize1 -->
+<!-- ep-build:homeSkylineMob1 -->
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Evans &amp; Payne LLP | Business Rates &amp; Lease Advisory</title>
@@ -657,6 +657,39 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
   .ep-skyline-pin{height:52vh;min-height:300px;max-height:560px}
   .ep-skyline-pin__overlay .reval-inner{padding-top:18px;padding-bottom:20px}
 }
+/* Phones: keep the 2026 copy above the building photo so the image is not cropped to a strip. */
+@media(max-width:880px), (max-device-width:900px){
+  .ep-skyline-pin{
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    overflow:visible;
+    line-height:normal;
+  }
+  .ep-skyline-pin__overlay{
+    position:relative;
+    order:1;
+  }
+  .ep-skyline-pin__media{
+    position:relative;
+    inset:auto;
+    order:2;
+    height:clamp(210px,58vw,280px);
+    overflow:hidden;
+  }
+  .ep-skyline-pin__media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 62%;
+  }
+  .ep-skyline-pin__overlay .reval-inner{padding-top:22px;padding-bottom:24px}
+}
+@media(max-width:620px), (max-device-width:680px){
+  .ep-skyline-pin__overlay .reval-inner{padding-top:18px;padding-bottom:20px}
+}
 @media(prefers-reduced-motion:reduce){
   .ep-skyline-pin{height:auto;min-height:0;max-height:none;overflow:visible}
   .ep-skyline-pin__media{position:relative}
@@ -666,7 +699,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 </style>
 <section class="ep-skyline-pin full-width-photo" aria-label="2026 rateable values and commercial buildings">
 <div class="ep-skyline-pin__media">
-<img alt="Upward view of contemporary commercial skyscrapers" decoding="async" loading="eager" src="https://cdn.jsdelivr.net/gh/razag558/evanspayne-wix-embeds@1de3970/homepage-06.webp"/ width="2167" height="726">
+<img alt="Upward view of contemporary commercial skyscrapers" decoding="async" loading="eager" src="https://cdn.jsdelivr.net/gh/razag558/evanspayne-wix-embeds@1de3970/homepage-06.webp" width="2167" height="726">
 </div>
 <div class="ep-skyline-pin__overlay">
 <section class="reval"><div class="wrap reval-inner"><span class="reval-year">2026</span><div><h2>New rateable values are now in effect.</h2><p>The new rating list came into effect on 1 April 2026. We can review the rateable value assigned to your property and advise whether there are grounds to challenge it.</p><a class="gov-rates-link" href="https://www.gov.uk/find-business-rates" rel="noopener noreferrer" target="_blank">Check your property’s 2026 rateable value on GOV.UK <span aria-hidden="true">↗</span></a></div></div></section>
