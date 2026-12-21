@@ -1,4 +1,4 @@
-<!-- ep-build:homeRatesPhoto2 -->
+<!-- ep-build:homeCaseArrowHover1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:visible!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -654,7 +654,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 
 
 <style id="ep-results-scroll">/* Results infinite auto-scroll — keeps ~3-row viewport height */
-.results-viewport{height:600px;overflow:hidden;position:relative;margin:0}
+.results-viewport{height:600px;overflow:hidden;position:relative;margin:0;padding:6px 10px 10px;box-sizing:border-box}
 .results-track{display:flex;flex-direction:column;will-change:transform;animation:ep-results-loop 36s linear infinite}
 .results-set{display:flex;flex-direction:column;flex:0 0 auto}
 .results-viewport:hover .results-track,.results-viewport:focus-within .results-track{animation-play-state:paused}
@@ -667,7 +667,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 <style id="ep-home-case-modal">
 .result-row{grid-template-columns:26% minmax(0,1fr) 250px 58px}
 .result-open{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--navy);background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;justify-self:end;box-shadow:0 8px 20px #0a192b24;transition:background .2s,border-color .2s,color .2s,transform .2s}
-.result-open:hover,.result-open:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateX(2px);outline:none}
+.result-open:hover,.result-open:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:none;outline:none}
 .result-open svg{width:22px;height:22px}
 #case-studies.case-modal-open .results-track{animation-play-state:paused}
 .case-reader-backdrop{position:absolute;inset:0;background:#000d21a3;z-index:40}
