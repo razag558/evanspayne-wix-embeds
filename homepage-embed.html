@@ -654,15 +654,15 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 
 
 <style id="ep-results-scroll">/* Results infinite auto-scroll — keeps ~3-row viewport height */
-.results-viewport{height:456px;overflow:hidden;position:relative;margin:0}
+.results-viewport{height:600px;overflow:hidden;position:relative;margin:0}
 .results-track{display:flex;flex-direction:column;will-change:transform;animation:ep-results-loop 36s linear infinite}
 .results-set{display:flex;flex-direction:column;flex:0 0 auto}
 .results-viewport:hover .results-track,.results-viewport:focus-within .results-track{animation-play-state:paused}
 .results .result-row:last-child:after{content:none}
 .results-set .result-row:first-child:before{content:'';height:1px;position:absolute;top:0;left:0;right:0;background:#e9e9e5}
 @keyframes ep-results-loop{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media(max-width:880px){.results-viewport{height:420px}}
-@media(max-width:620px){.results-viewport{height:540px}.results-track{animation-duration:48s}}
+@media(max-width:880px){.results-viewport{height:560px}}
+@media(max-width:620px){.results-viewport{height:640px}.results-track{animation-duration:64s}}
 @media(prefers-reduced-motion:reduce){.results-track{animation:none!important;transform:none!important}.results-viewport{height:auto;overflow:visible}.results-set[aria-hidden="true"]{display:none}}</style>
 <section class="results" id="case-studies"><div class="wrap"><div class="results-heading"><div><h2 class="section-title">Results from our work.</h2></div></div>
 <div class="results-viewport" aria-label="Case study results">
@@ -685,6 +685,140 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 </div>
 </div>
 </div>
+
+<script id="ep-home-cms-cases">
+(function(){
+  var track = document.querySelector('#case-studies .results-track');
+  if (!track) return;
+  var sets = track.querySelectorAll('.results-set');
+  if (sets.length < 2) return;
+  var applied = '';
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function strip(html){
+    return String(html == null ? '' : html)
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function siteBase(){
+    try {
+      var q = new URLSearchParams(window.location.search || '').get('siteBase');
+      if (q) return String(q).replace(/\/$/, '');
+    } catch (e) {}
+    return 'https://an6119.wixsite.com/website';
+  }
+  function imgUrl(img){
+    if (!img) return '';
+    if (typeof img === 'object') img = img.src || img.url || img.fileUrl || (img.image && (img.image.src || img.image.url)) || '';
+    img = String(img || '');
+    var m = img.match(/^wix:image:\/\/v1\/([^\/#]+)/i);
+    if (m) return 'https://static.wixstatic.com/media/' + m[1];
+    if (/^https?:\/\//i.test(img) || img.charAt(0) === '/' || img.indexOf('case-studies/') === 0) return img;
+    if (/^[^\s\/]+\.(jpg|jpeg|png|webp|gif)/i.test(img)) return 'https://static.wixstatic.com/media/' + img;
+    return img;
+  }
+  function shortMoney(raw){
+    var text = String(raw || '').trim();
+    var mil = text.match(/£\s*(\d[\d,]*(?:\.\d+)?)\s*million/i);
+    if (mil) return '£' + mil[1].replace(/,/g, '') + 'm';
+    var amt = text.match(/£\s*\d[\d,]*(?:\.\d+)?/);
+    return amt ? amt[0].replace(/\s+/g, '').replace(/[.,]+$/g, '') : text.replace(/[.,\s]+$/g, '');
+  }
+  function clip(text, max){
+    text = strip(text);
+    if (text.length <= max) return text;
+    var cut = text.slice(0, max);
+    var sp = cut.lastIndexOf(' ');
+    return (sp > 90 ? cut.slice(0, sp) : cut).replace(/[.,;:]+$/, '') + '…';
+  }
+  function moneyPair(text){
+    var src = strip(text);
+    var m = src.match(/from\s+(£\s*\d[\d,]*(?:\.\d+)?(?:\s*million)?)\s+to\s+(£\s*\d[\d,]*(?:\.\d+)?(?:\s*million)?)/i);
+    if (!m) return null;
+    return { before: shortMoney(m[1]), after: shortMoney(m[2]) };
+  }
+  function normalize(raw, i){
+    if (!raw || typeof raw !== 'object') return null;
+    var title = raw.title || raw.name || '';
+    if (!title) return null;
+    var body = raw.bodyHtml || raw.body || raw.descriptionHtml || raw.description || '';
+    if (body && typeof body === 'object') body = body.html || body.text || '';
+    var summary = raw.summary || raw.description || raw.excerpt || '';
+    var result = raw.result || raw.outcome || '';
+    var pair = moneyPair(result) || moneyPair(body) || moneyPair(summary);
+    var copy = clip(strip(summary) || strip(result), 180);
+    return {
+      id: String(raw._id || raw.id || ('case-' + (i + 1))),
+      sortOrder: Number(raw.sortOrder || raw.order || i + 1) || (i + 1),
+      title: title,
+      label: raw.sectorLabel || raw.propertyTypeLabel || raw.location || raw.sector || 'Case study',
+      copy: copy,
+      before: pair ? pair.before : '',
+      after: pair ? pair.after : '',
+      aside: pair ? '' : (/100%/.test(strip(result)) ? '100%' : strip(result)),
+      image: imgUrl(raw.imageUrl || raw.image || raw.cover || raw.photo || ''),
+      imageAlt: raw.imageAlt || raw.imageAltText || raw.alt || title,
+      objectPosition: raw.objectPosition || ''
+    };
+  }
+  function rowHtml(item){
+    var pos = item.objectPosition ? ' style="object-position:' + esc(item.objectPosition) + '"' : '';
+    var img = item.image
+      ? '<img alt="' + esc(item.imageAlt) + '" class="result-thumb" height="82" loading="lazy" src="' + esc(item.image) + '" width="88"' + pos + '/>'
+      : '';
+    var rv = item.before && item.after
+      ? '<div class="rv"><span class="rv-before">' + esc(item.before) + '</span><span class="rv-arrow">→</span><span class="rv-after">' + esc(item.after) + '</span></div>'
+      : (item.aside ? '<div class="rv"><span class="rv-after">' + esc(item.aside) + '</span></div>' : '<div class="rv"></div>');
+    return '<div class="result-row" data-case-id="' + esc(item.id) + '"><div class="result-place">' + img + '<div class="result-place-copy"><span>' + esc(item.label) + '</span><h3>' + esc(item.title) + '</h3></div></div><p>' + esc(item.copy) + '</p>' + rv + '</div>';
+  }
+  function render(items){
+    var list = (items || []).map(normalize).filter(Boolean).sort(function(a, b){ return a.sortOrder - b.sortOrder; });
+    if (!list.length) return;
+    var key = list.map(function(item){ return item.id + ':' + item.title; }).join('|');
+    if (key === applied) return;
+    applied = key;
+    var html = list.map(rowHtml).join('');
+    sets[0].innerHTML = html;
+    sets[1].innerHTML = html;
+    var desktop = Math.max(36, list.length * 6);
+    var mobile = Math.max(48, list.length * 8);
+    track.style.animationDuration = (window.matchMedia && window.matchMedia('(max-width:620px)').matches ? mobile : desktop) + 's';
+    track.setAttribute('data-case-count', String(list.length));
+  }
+  function applyPayload(data){
+    var items = data;
+    if (data && data.items) items = data.items;
+    if (data && data.body && data.body.items) items = data.body.items;
+    if (typeof items === 'string') {
+      try { items = JSON.parse(items); } catch (e) { items = null; }
+    }
+    if (items && items.items) items = items.items;
+    if (Array.isArray(items)) render(items);
+  }
+
+  window.addEventListener('message', function(ev){
+    var data = ev && ev.data;
+    if (!data || data.type !== 'ep-cms-cases') return;
+    applyPayload(data);
+  });
+  try { parent.postMessage({ type: 'ep-request-cases' }, '*'); } catch (e) {}
+
+  fetch(siteBase() + '/_functions/epCases?t=' + Date.now(), { mode: 'cors', credentials: 'omit' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){ if (data) applyPayload(data); })
+    .catch(function(){});
+})();
+</script>
+
 <div class="results-bottom"><a class="btn btn-dark" href="https://www.evanspayne.com/case-studies-html">View published case studies <span aria-hidden="true">↗</span></a></div></div></section>
 <!-- Full-width architectural image (no text overlays; responsive, uncropped) -->
 
