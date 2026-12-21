@@ -1,4 +1,4 @@
-<!-- ep-build:caseCms4 -->
+<!-- ep-build:caseModalSize1 -->
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -85,7 +85,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b38
 .cta-link:hover{background:#28455d}
 .cta-link svg{width:21px;height:21px}
 .case-reader-backdrop{position:absolute;inset:0;background:#000d21a3;z-index:40}
-.case-reader{position:absolute;left:50%;transform:translateX(-50%);width:min(820px,calc(100% - 44px));max-height:min(760px,calc(100% - 48px));overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;color:var(--ink);box-shadow:0 20px 100px #0004;z-index:50}
+.case-reader{position:absolute;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 72px));max-height:min(660px,calc(100% - 88px));overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;color:var(--ink);box-shadow:0 20px 100px #0004;z-index:50}
 .reader-top{position:sticky;top:0;display:flex;justify-content:flex-end;padding:14px 19px;background:#fffffff5}
 .reader-close{display:flex;align-items:center;gap:10px;border:0;background:#f2f2f0;color:var(--navy);padding:9px 14px;font-weight:600;font-size:13px}
 .reader-close svg{width:19px;height:19px}
@@ -93,7 +93,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b38
 .reader-main h2{font:400 clamp(29px,4vw,43px)/1.27 var(--serif);letter-spacing:-.045em;color:var(--navy);margin:5px 0 20px}
 .reader-main .result{font-weight:600;color:#203d53;font-size:19px;margin-bottom:23px}
 .reader-photo{margin:24px 0 30px}
-.reader-photo img{width:100%;max-height:380px;object-fit:cover}
+.reader-photo img{width:100%;max-height:320px;object-fit:cover}
 .case-copy{font-size:17px;line-height:1.83;color:#394e60}
 .case-copy p{margin:0 0 19px}
 .case-copy h4{font:600 21px/1.4 var(--sans);color:var(--navy);margin:28px 0 13px}
@@ -101,7 +101,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b38
 .loading-note{padding:28px 0;color:var(--muted)}
 @media(max-width:1080px){.sector-filters{gap:14px}.sector-filter{font-size:13px}.issue-area{flex-basis:210px}.explorer-layout{gap:30px}.preview-info{padding:22px}.case-explorer{padding-top:30px}}
 @media(max-width:850px){.wrap{width:calc(100% - 56px)}.intro-layout{grid-template-columns:1fr;gap:25px}.page-intro{padding:48px 0}.page-intro h1{font-size:55px}.explorer-toolbar{align-items:stretch;flex-direction:column;gap:18px}.sector-filter:after{bottom:0}.issue-area{flex-basis:auto;max-width:310px}.explorer-layout{grid-template-columns:1fr}.case-preview{display:none}.explorer-story{grid-template-columns:24px 150px minmax(0,1fr);gap:14px;padding:20px 0}.explorer-story.is-previewed{padding-left:0;background:#fff}.explorer-story.is-previewed:before{display:none}.explorer-story .story-photo-wrap{display:block;grid-column:2;grid-row:1}.explorer-story .story-body{grid-column:3;grid-row:1}.explorer-story .story-copy>p:not(.result){display:block;font-size:14px;line-height:1.55;margin-top:9px}.explorer-story .story-image{aspect-ratio:1.25}.explorer-story h2{font-size:24px}.contact-inner{align-items:flex-start}}
-@media(max-width:650px){.wrap{width:calc(100% - 40px)}.page-intro h1{font-size:48px}.page-intro p{font-size:17px}.case-explorer{padding:26px 0 48px}.explorer-story{grid-template-columns:22px 1fr;gap:8px 12px;padding:22px 0}.explorer-story .story-photo-wrap{grid-column:2;grid-row:1}.explorer-story .story-body{grid-column:2;grid-row:2}.explorer-story .story-image{aspect-ratio:1.65}.contact-inner{display:block}.contact-band{padding:42px 0}.cta-link{margin-top:20px}.case-reader{width:calc(100% - 20px)}.reader-main{padding:0 22px 31px}.reader-main h2{font-size:30px}}
+@media(max-width:650px){.wrap{width:calc(100% - 40px)}.page-intro h1{font-size:48px}.page-intro p{font-size:17px}.case-explorer{padding:26px 0 48px}.explorer-story{grid-template-columns:22px 1fr;gap:8px 12px;padding:22px 0}.explorer-story .story-photo-wrap{grid-column:2;grid-row:1}.explorer-story .story-body{grid-column:2;grid-row:2}.explorer-story .story-image{aspect-ratio:1.65}.contact-inner{display:block}.contact-band{padding:42px 0}.cta-link{margin-top:20px}.case-reader{width:calc(100% - 28px)}.reader-main{padding:0 22px 31px}.reader-main h2{font-size:30px}}
 </style>
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;scrollbar-width:none!important}
@@ -391,8 +391,8 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
       viewH = Math.min(720, Math.max(420, Math.round(((window.screen && screen.availHeight) || 800) - 220)));
       viewTop = Math.max(12, readerAnchorTop - Math.round(viewH * 0.28));
     }
-    var pad = viewH < 620 ? 12 : 28;
-    var maxH = Math.max(240, viewH - pad * 2);
+    var pad = viewH < 620 ? 16 : 36;
+    var maxH = Math.min(660, Math.max(240, viewH - pad * 2));
     reader.style.maxHeight = maxH + 'px';
     reader.style.overflowY = 'auto';
     var h = Math.min(reader.offsetHeight || reader.scrollHeight || maxH, maxH);
