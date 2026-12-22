@@ -581,12 +581,15 @@
     if (!rec.chain) rec.chain = epBuildChain(frame);
     if (page) rec.page = page;
     if (Math.abs(h - rec.h) < 4) return;
-    /* Never shrink (or grow) the iframe while the user is scrolling — mid-scroll
-       height changes feel like the page "takes breaks", especially scrolling up. */
+    var firstFit = !rec.h;
+    /* Never shrink (or grow) an already fitted iframe while the user is scrolling —
+       mid-scroll height changes feel like the page "takes breaks", especially scrolling up.
+       The first fit is different: until it lands, Wix leaves a tall default iframe, and
+       holding that correction until scrolling pauses makes the page snap shorter. */
     var scrolling =
       window.__epScrollActive ||
       (window.__epScrollActiveUntil && Date.now() < window.__epScrollActiveUntil);
-    if (scrolling) {
+    if (scrolling && rec.h) {
       rec.pendingH = h;
       return;
     }
@@ -605,6 +608,10 @@
     rec.h = h;
     rec.pendingH = 0;
     epApplyFit(rec);
+    if (firstFit && scrolling) {
+      var maxY = Math.max(0, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
+      if ((window.scrollY || window.pageYOffset || 0) > maxY + 2) window.scrollTo(0, maxY);
+    }
   }
 
   /* Wix can re-render and reset inline styles; keep the fitted sizes applied.
