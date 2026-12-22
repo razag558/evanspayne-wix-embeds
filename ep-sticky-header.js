@@ -546,6 +546,17 @@
     return chain;
   }
 
+  function epWatchFit(rec) {
+    if (!rec || rec.watched || !window.MutationObserver || !rec.frame) return;
+    rec.watched = true;
+    var obs = new MutationObserver(function () {
+      if (!rec.h || !document.contains(rec.frame)) return;
+      var cur = Math.round(rec.frame.getBoundingClientRect().height);
+      if (Math.abs(rec.h - cur) > 200) epApplyFit(rec);
+    });
+    obs.observe(rec.frame, { attributes: true, attributeFilter: ['style', 'height'] });
+  }
+
   function epApplyFit(rec) {
     var px = rec.h + 'px';
     var frame = rec.frame;
@@ -608,6 +619,7 @@
     rec.h = h;
     rec.pendingH = 0;
     epApplyFit(rec);
+    epWatchFit(rec);
     if (firstFit && scrolling) {
       var maxY = Math.max(0, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
       if ((window.scrollY || window.pageYOffset || 0) > maxY + 2) window.scrollTo(0, maxY);
@@ -628,6 +640,7 @@
         rec.h = rec.pendingH;
         rec.pendingH = 0;
         epApplyFit(rec);
+        epWatchFit(rec);
         continue;
       }
       if (!scrolling && rec.page === 'case-studies' && rec.pendingH && rec.pendingH < rec.h - 8) {
