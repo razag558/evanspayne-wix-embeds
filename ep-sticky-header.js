@@ -422,7 +422,7 @@
       setTimeout(replyView, 40);
       return;
     }
-    if(data.type==='ep-scroll-to'&&typeof data.y==='number'){var _fs=document.querySelectorAll('iframe'),_f=null;for(var _i=0;_i<_fs.length;_i++){try{if(_fs[_i].contentWindow===e.source){_f=_fs[_i];break}}catch(_e){}}if(!_f)return;var _r=_f.getBoundingClientRect(),_o=typeof data.offset==='number'?data.offset:90,_t=(window.scrollY||window.pageYOffset||0)+_r.top+Number(data.y)-_o-8;try{window.scrollTo({top:Math.max(0,_t),behavior:'auto'})}catch(_e2){window.scrollTo(0,Math.max(0,_t))}return;}
+    if(data.type==='ep-scroll-to'&&typeof data.y==='number'){var _fs=document.querySelectorAll('iframe'),_f=null;for(var _i=0;_i<_fs.length;_i++){try{if(_fs[_i].contentWindow===e.source){_f=_fs[_i];break}}catch(_e){}}if(!_f)return;var _r=_f.getBoundingClientRect(),_o=typeof data.offset==='number'?data.offset:90,_t=(window.scrollY||window.pageYOffset||0)+_r.top+Number(data.y)-_o-8;try{window.scrollTo({top:Math.max(0,_t),behavior:data.behavior==='smooth'?'smooth':'auto'})}catch(_e2){window.scrollTo(0,Math.max(0,_t))}return;}
     if (data.type === 'ep-wheel') {
       if (window.__epCaseModal) return;
       /* Immediate 1:1 scroll — batching makes upward motion feel like it pauses. */
