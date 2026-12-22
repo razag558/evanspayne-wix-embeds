@@ -9,7 +9,7 @@
     style.textContent =
       /* Reserve real header height so page HTML does not start under the sticky bar.
          Absolute Wix children leave #SITE_HEADER at 0px without this. */
-      '#SITE_HEADER{position:sticky!important;top:0!important;z-index:10000!important;background:#fff!important;min-height:' +
+      '#SITE_HEADER{position:sticky!important;top:var(--ep-sticky-top,0px)!important;z-index:10000!important;background:#fff!important;min-height:' +
       HEADER_BASE_H +
       'px!important;height:' +
       HEADER_BASE_H +
@@ -44,6 +44,25 @@
     return HEADER_BASE_H;
   }
 
+  /* Free Wix sites pin #WIX_ADS to the top. A sticky header at top:0 slides
+     under that banner and clips the logo as soon as the page scrolls. */
+  function wixAdsOffset() {
+    var ads = document.getElementById('WIX_ADS');
+    if (!ads) return 0;
+    var cs = window.getComputedStyle(ads);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return 0;
+    var r = ads.getBoundingClientRect();
+    if (!(r.height > 0) || r.bottom <= 0 || r.top > 1) return 0;
+    return Math.max(0, Math.round(r.bottom));
+  }
+
+  function applyStickyTop(header) {
+    var top = wixAdsOffset();
+    document.documentElement.style.setProperty('--ep-sticky-top', top + 'px');
+    if (header) header.style.setProperty('top', top + 'px', 'important');
+    return top;
+  }
+
   function reserveHeaderSpace() {
     var header = document.getElementById('SITE_HEADER');
     if (!header) return;
@@ -58,7 +77,7 @@
         )
       : closedHeaderHeight();
     header.style.setProperty('position', 'sticky', 'important');
-    header.style.setProperty('top', '0', 'important');
+    applyStickyTop(header);
     header.style.setProperty('z-index', '10000', 'important');
     header.style.setProperty('background', '#fff', 'important');
     header.style.setProperty('min-height', h + 'px', 'important');
@@ -134,6 +153,7 @@
       scrollTick = false;
       var header = document.getElementById('SITE_HEADER');
       if (!header) return;
+      applyStickyTop(header);
       var stuck = (window.scrollY || window.pageYOffset || 0) > 6;
       if (stuck !== lastStuck) {
         lastStuck = stuck;
@@ -149,7 +169,10 @@
   else sync();
   setTimeout(sync, 300);
   setTimeout(sync, 1200);
-  setInterval(fitHeaderFrameWidth, 1500);
+  setInterval(function () {
+    fitHeaderFrameWidth();
+    applyStickyTop(document.getElementById('SITE_HEADER'));
+  }, 1500);
 
   function currentSiteBase() {
     try {
