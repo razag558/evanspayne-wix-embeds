@@ -703,8 +703,68 @@
     setTimeout(run, 3500);
     setTimeout(run, 7000);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', repairEmptyHtmlEmbeds);
-  else repairEmptyHtmlEmbeds();
+  /* repairEmptyHtmlEmbeds fetches and parses Wix feature bundles on startup.
+     On iPhone/WebKit that work delays the header HtmlComponent, so the logo bar
+     stays missing for several seconds after the page content is already visible.
+     Wait until the header iframe exists, and mount it ourselves if Wix is late. */
+  function headerHost() {
+    return document.querySelector('#SITE_HEADER [id^="comp-"]');
+  }
+
+  function ensureHeaderFrame() {
+    if (findHeaderFrame()) return findHeaderFrame();
+    var host = headerHost();
+    if (!host) return null;
+    if (host.querySelector('iframe') || host.querySelector('wix-iframe')) return null;
+    var iframe = document.createElement('iframe');
+    iframe.setAttribute('data-ep-header-fallback', '1');
+    iframe.setAttribute('title', 'Site header');
+    iframe.setAttribute('scrolling', 'no');
+    iframe.src =
+      'https://razag558.github.io/evanspayne-wix-embeds/wix-header-embed.html?siteBase=' +
+      encodeURIComponent(currentSiteBase()) +
+      '&v=caseNav1';
+    iframe.style.cssText = 'display:block;width:100%;height:90px;border:0;background:#fff';
+    host.appendChild(iframe);
+    return iframe;
+  }
+
+  function dropDuplicateHeaderFallback() {
+    var frames = document.querySelectorAll('#SITE_HEADER iframe');
+    var nativeFrame = null;
+    var fallback = null;
+    for (var i = 0; i < frames.length; i++) {
+      if (!/wix-header-embed\.html/i.test(frames[i].getAttribute('src') || '')) continue;
+      if (frames[i].getAttribute('data-ep-header-fallback') === '1') fallback = frames[i];
+      else nativeFrame = frames[i];
+    }
+    if (nativeFrame && fallback && fallback.parentNode) fallback.parentNode.removeChild(fallback);
+  }
+
+  function startEmbedRepair() {
+    var tries = 0;
+    var started = false;
+    (function tick() {
+      if (started) return;
+      dropDuplicateHeaderFallback();
+      if (!findHeaderFrame()) ensureHeaderFrame();
+      if (findHeaderFrame() || tries >= 24) {
+        started = true;
+        if (!findHeaderFrame()) ensureHeaderFrame();
+        repairEmptyHtmlEmbeds();
+        return;
+      }
+      tries++;
+      setTimeout(tick, 150);
+    })();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startEmbedRepair);
+  else startEmbedRepair();
+  setInterval(function () {
+    dropDuplicateHeaderFallback();
+    if (!findHeaderFrame()) ensureHeaderFrame();
+  }, 500);
 
   /* Wix Blog TPA sections often overflow a short ClassicSection; SITE_FOOTER then
      sits mid-page over the gallery. On /newsep we prefer the category-filtered
