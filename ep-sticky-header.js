@@ -614,34 +614,33 @@
     }
   }
 
-  /* Wix can re-render and reset inline styles; keep the fitted sizes applied.
-     Skip while scrolling. Only restore if Wix collapsed the frame a lot —
-     tiny diffs every second cause visible blink. */
+  /* Wix can re-render and put the HtmlComponent back on its tall default height.
+     Restore the fitted size whenever the frame drifts, including while scrolling —
+     leaving that reset in place is what makes the page jump. Tiny diffs stay ignored. */
   setInterval(function () {
     var scrolling =
       window.__epScrollActive ||
       (window.__epScrollActiveUntil && Date.now() < window.__epScrollActiveUntil);
-    if (scrolling) return;
     for (var i = 0; i < fitFrames.length; i++) {
       var rec = fitFrames[i];
       if (!rec.h || !document.contains(rec.frame)) continue;
-      if (rec.pendingH && rec.pendingH > rec.h + 8) {
+      if (!scrolling && rec.pendingH && rec.pendingH > rec.h + 8) {
         rec.h = rec.pendingH;
         rec.pendingH = 0;
         epApplyFit(rec);
         continue;
       }
-      if (rec.page === 'case-studies' && rec.pendingH && rec.pendingH < rec.h - 8) {
+      if (!scrolling && rec.page === 'case-studies' && rec.pendingH && rec.pendingH < rec.h - 8) {
         rec.h = rec.pendingH;
         rec.pendingH = 0;
         epApplyFit(rec);
         continue;
       }
-      rec.pendingH = 0;
+      if (!scrolling) rec.pendingH = 0;
       var cur = Math.round(rec.frame.getBoundingClientRect().height);
-      if (rec.h - cur > 40) epApplyFit(rec);
+      if (Math.abs(rec.h - cur) > 40) epApplyFit(rec);
     }
-  }, 2000);
+  }, 400);
 
   function findFooterFrame() {
     var frames = document.querySelectorAll('iframe');
