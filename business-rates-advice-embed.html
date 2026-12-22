@@ -1,4 +1,4 @@
-<!-- ep-build:brHeroFacesCenter1 -->
+<!-- ep-build:brScroll1 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
@@ -10,25 +10,46 @@ main.w-full,main{padding-top:0!important;margin-top:0!important}
 </style>
 <script id="ep-wheel-bridge">
 (function(){
-  function forwardWheel(e){
-    try{
-      parent.postMessage({type:'ep-wheel',deltaY:e.deltaY||0,deltaX:e.deltaX||0},'*');
-    }catch(err){}
+  /* One scroll path. screenY stays stable when the parent page moves the iframe,
+     so each finger step keeps scrolling instead of stalling halfway. */
+  function forward(dx, dy){
+    if(!dx && !dy) return;
+    try{ parent.postMessage({type:'ep-wheel',deltaY:dy,deltaX:dx},'*'); }catch(err){}
   }
-  window.addEventListener('wheel',forwardWheel,{passive:true,capture:true});
-  var lastY=null;
-  window.addEventListener('touchstart',function(e){
+  window.addEventListener('wheel', function(e){
+    if(e.cancelable) e.preventDefault();
+    forward(e.deltaX||0, e.deltaY||0);
+  }, {passive:false, capture:true});
+  /* screenY is stable while the parent scrolls the iframe, but its unit differs from the
+     page's px when Wix scales the 320px site to the phone. Calibrate once per touch from the
+     first move (nothing has scrolled yet, so clientY and screenY are both valid). */
+  var lastScreen=null, lastClient=null, scale=null;
+  window.addEventListener('touchstart', function(e){
     if(!e.touches||!e.touches.length) return;
-    lastY=e.touches[0].clientY;
-  },{passive:true,capture:true});
-  window.addEventListener('touchmove',function(e){
-    if(lastY==null||!e.touches||!e.touches.length) return;
-    var y=e.touches[0].clientY;
-    var dy=lastY-y;
-    lastY=y;
+    lastScreen=e.touches[0].screenY;
+    lastClient=e.touches[0].clientY;
+    scale=null;
+  }, {passive:true, capture:true});
+  window.addEventListener('touchmove', function(e){
+    if(lastScreen==null||!e.touches||!e.touches.length) return;
+    var t=e.touches[0];
+    var dScreen=lastScreen-t.screenY;
+    var dClient=lastClient-t.clientY;
+    var dy;
+    if(scale==null){
+      if(Math.abs(dScreen)<2){ return; }
+      var s=dClient/dScreen;
+      scale=(isFinite(s)&&s>0.4&&s<2.5)?s:1;
+      dy=dClient;
+    }else{
+      dy=dScreen*scale;
+    }
+    lastScreen=t.screenY;
+    lastClient=t.clientY;
     if(!dy) return;
-    try{ parent.postMessage({type:'ep-wheel',deltaY:dy,deltaX:0},'*'); }catch(err){}
-  },{passive:true,capture:true});
+    if(e.cancelable) e.preventDefault();
+    forward(0, dy);
+  }, {passive:false, capture:true});
 })();
 </script>
 <title>Business Rates Advice &amp; Consultants | Evans &amp; Payne LLP Mayfair</title>
@@ -45,7 +66,7 @@ main.w-full,main{padding-top:0!important;margin-top:0!important}
   <style>
     @layer base { 
       html, body { margin: 0; padding: 0; } 
-      body { overscroll-behavior: none; } 
+      body { overscroll-behavior: auto; } 
       main > :first-child { margin-top: 0 !important; } 
       main > :last-child { margin-bottom: 0 !important; } 
     } 
@@ -311,7 +332,7 @@ main.w-full{padding-top:131px}
       <!-- 1. HERO SECTION: UPDATED BANNER IMAGE, BLUE OVERLAY REMOVED, EYEBROW & INTRO REMOVED -->
       <section class="relative w-full overflow-hidden min-h-[460px] lg:min-h-[520px] flex items-center bg-surface-container">
         <!-- Existing high-resolution hero banner (image embedded for Wix compatibility) -->
-        <div class="absolute inset-0 overflow-hidden"><img class="w-full h-full object-cover" style="object-position: center 58%;" alt="Evans & Payne business rates advisors" src="https://razag558.github.io/evanspayne-wix-embeds/business-rates-advice-hero.webp?v=brHeroFacesCenter1"/><div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/25 to-transparent"></div></div><!-- Clean, subtle directional gradient purely for text contrast without blue tint -->
+        <div class="absolute inset-0 overflow-hidden"><img class="w-full h-full object-cover object-top" style="object-position: center top;" alt="Evans & Payne business rates advisors" src="https://razag558.github.io/evanspayne-wix-embeds/business-rates-advice-hero.webp?v=brHeroTop1"/><div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/25 to-transparent"></div></div><!-- Clean, subtle directional gradient purely for text contrast without blue tint -->
         
         
 
