@@ -638,7 +638,9 @@
       }
       if (!scrolling) rec.pendingH = 0;
       var cur = Math.round(rec.frame.getBoundingClientRect().height);
-      if (Math.abs(rec.h - cur) > 40) epApplyFit(rec);
+      /* Wix's default iframe is thousands of pixels off. A small layout settle
+         must not be pulled back and forth, or the page blinks. */
+      if (Math.abs(rec.h - cur) > 200) epApplyFit(rec);
     }
   }, 400);
 
