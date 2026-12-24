@@ -1,12 +1,13 @@
-<!-- ep-build:brHomeScroll1 -->
+<!-- ep-build:brHero2412 -->
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:visible!important;height:auto!important;min-height:0!important;max-height:none!important;scrollbar-width:none!important;touch-action:pan-y!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+main.w-full,main,main.min-h-\[calc\(100vh-28rem\)\]{min-height:0!important;height:auto!important}
 </style>
 <style id="ep-bleed-fix">
-html,body{margin:0!important;padding:0!important;overflow-x:hidden;overflow-y:visible;height:auto!important}
+html,body{margin:0!important;padding:0!important;overflow-x:hidden;overflow-y:visible;height:auto!important;min-height:0!important}
 .topbar,.nav,.mobile-nav,header,footer,.ep-fixed-site-header,.ep-topbar,.ep-mainnav,.ep-mobile-menu,.ep-mobile-toggle,.site-footer-ref,#page-editor{display:none!important}
-main.w-full,main{padding-top:0!important;margin-top:0!important}
+main.w-full,main{padding-top:0!important;margin-top:0!important;min-height:0!important;height:auto!important}
 </style>
 <title>Business Rates Advice &amp; Consultants | Evans &amp; Payne LLP Mayfair</title>
 
@@ -288,7 +289,7 @@ main.w-full{padding-top:131px}
       <!-- 1. HERO SECTION: UPDATED BANNER IMAGE, BLUE OVERLAY REMOVED, EYEBROW & INTRO REMOVED -->
       <section class="relative w-full overflow-hidden min-h-[460px] lg:min-h-[520px] flex items-center bg-surface-container">
         <!-- Existing high-resolution hero banner (image embedded for Wix compatibility) -->
-        <div class="absolute inset-0 overflow-hidden"><img class="w-full h-full object-cover" style="object-position: center 58%;" alt="Evans & Payne business rates advisors" src="https://razag558.github.io/evanspayne-wix-embeds/business-rates-advice-hero.webp?v=brHeroFacesCenter1"/><div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/25 to-transparent"></div></div><!-- Clean, subtle directional gradient purely for text contrast without blue tint -->
+        <div class="absolute inset-0 overflow-hidden"><img class="w-full h-full object-cover" style="object-position: center 27%;" alt="Evans & Payne business rates advisors" src="https://razag558.github.io/evanspayne-wix-embeds/business-rates-advice-hero.webp?v=brHero2412"/><div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/25 to-transparent"></div></div><!-- Clean, subtle directional gradient purely for text contrast without blue tint -->
         
         
 
@@ -436,6 +437,7 @@ main.w-full{padding-top:131px}
 
     <!-- Mobile navigation script -->
     <!-- stripped page chrome script -->
+  <div id="ep-content-end" aria-hidden="true" style="height:0;width:0;margin:0;padding:0;overflow:hidden;pointer-events:none"></div>
   </main>
 
   <!-- FOOTER: Exact Match with Approved Standard & Homepage -->
@@ -548,14 +550,27 @@ main.w-full{padding-top:131px}
 (function(){
   var last=0;
   function contentHeight(){
-    var max=0, nodes=document.body?document.body.children:[];
+    var y=(window.pageYOffset||0);
+    /* Prefer a sentinel at the real end of content. Measuring main/body/scrollHeight
+       inside an oversized Wix iframe falsely locks autofit to the iframe height. */
+    var end=document.getElementById('ep-content-end');
+    if(end){
+      var er=end.getBoundingClientRect();
+      var eh=Math.ceil(er.top+y);
+      if(eh>120) return eh;
+    }
+    var max=0;
+    var root=document.querySelector('main')||document.body;
+    var nodes=root?root.children:[];
     for(var i=0;i<nodes.length;i++){
-      var el=nodes[i], tag=el.tagName;
+      var el=nodes[i];
+      if(el.id==='ep-content-end') continue;
+      var tag=el.tagName;
       if(tag==='SCRIPT'||tag==='STYLE'||tag==='LINK'||tag==='NOSCRIPT'||tag==='TEMPLATE') continue;
       var cs=getComputedStyle(el);
       if(cs.display==='none'||cs.position==='fixed') continue;
       var r=el.getBoundingClientRect();
-      var bottom=r.bottom+(window.pageYOffset||0)+(parseFloat(cs.marginBottom)||0);
+      var bottom=r.bottom+y+(parseFloat(cs.marginBottom)||0);
       if(bottom>max) max=bottom;
     }
     return Math.ceil(max);
