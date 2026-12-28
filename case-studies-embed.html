@@ -1,4 +1,4 @@
-<!-- ep-build:caseAlbum1 -->
+<!-- ep-build:caseAlbumModal2 -->
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -25,7 +25,10 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b38
 .cta-link{background:var(--navy);color:#fff;font-weight:600;font-size:15px;padding:15px 23px;display:inline-flex;align-items:center;gap:18px;white-space:nowrap}
 .cta-link:hover{background:#28455d}
 .cta-link svg{width:21px;height:21px;flex:none}
-.case-dialog{position:absolute;left:50%;transform:translateX(-50%);width:min(820px,calc(100% - 44px));max-height:min(720px,calc(100% - 52px));padding:0;border:0;background:#fff;color:var(--ink);box-shadow:0 20px 100px #0004;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:50}
+.case-dialog{position:absolute;left:50%;right:auto;bottom:auto;margin:0;transform:translateX(-50%);width:min(820px,calc(100vw - 44px));max-width:none;max-height:calc(100dvh - 52px);padding:0;border:0;background:#fff;color:var(--ink);box-shadow:0 20px 100px #0004;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:50}
+.case-dialog[open]{animation:appear .24s ease both}
+.case-dialog:focus{outline:none}
+@keyframes appear{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 .dialog-top{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:14px 19px;background:#fffffff5}
 .dialog-close{display:flex;align-items:center;gap:10px;border:0;background:#f2f2f0;color:var(--navy);padding:9px 14px;font-weight:600;font-size:13px}
 .dialog-close:hover{background:#e5e4df}
@@ -68,12 +71,13 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b38
 #portfolio :focus-visible{outline:3px solid #b5853a;outline-offset:2px}
 .loading-note,.empty-cases{padding:28px 0;color:var(--muted)}
 .empty-cases h2{font:400 29px/1.4 var(--serif);color:var(--navy)}
-.case-reader-backdrop{position:absolute;inset:0;background:#000d21a3;z-index:40}
+.case-reader-backdrop{position:absolute;inset:0;background:#000d21a3;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:40}
+.case-dialog:not([open]),.case-reader-backdrop[hidden]{display:none!important}
 @media(max-width:1000px){.album{grid-template-columns:repeat(2,1fr)}.plate{height:184px}}
 @media(max-width:760px){.choices{display:none}.tools select{width:49%;min-width:0;font-size:13px;padding:9px 4px}.tools{gap:0;margin:14px 0 10px;padding-top:10px}.lead{gap:8px}.lead p{font-size:13px}.album{gap:7px}.plate{height:154px}.plate span{inset:auto 9px 10px;font-size:15px}.plate b{font-size:12px;margin-top:4px}.plate i{right:6px;top:6px;width:24px;font:16px/24px Arial}.plate small{left:5px;top:6px;font-size:9px}.plate:before{background:linear-gradient(transparent 12%,#000d2190 47%,#000d21 100%)}}
 @media(min-width:761px){#property{display:none}}
-@media(max-width:650px){.wrap{width:calc(100% - 40px)}.contact-inner{display:block}.contact-band{padding:42px 0}.cta-link{margin-top:20px}.case-dialog{width:calc(100% - 20px)}.dialog-main{padding:0 22px 31px}.dialog-main h2{font-size:30px}.dialog-top{padding:10px 12px}.case-copy{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.plate img{transition:none}}
+@media(max-width:650px){.wrap{width:calc(100% - 40px)}.contact-inner{display:block}.contact-band{padding:42px 0}.cta-link{margin-top:20px}.case-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}.dialog-main{padding:0 22px 31px}.dialog-main h2{font-size:30px}.dialog-top{padding:10px 12px}.case-copy{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.plate img,.case-dialog{transition:none;animation:none}}
 </style>
 <style id="ep-scroll-fix">
 html,body{margin:0!important;padding:0!important;overflow:hidden!important;height:auto!important;min-height:0!important;scrollbar-width:none!important}
@@ -120,10 +124,10 @@ main.w-full,main{padding-top:0!important;margin-top:0!important}
 <div id="ep-content-end" aria-hidden="true"></div>
 </main>
 <div class="case-reader-backdrop" id="reader-backdrop" hidden></div>
-<article class="case-dialog" id="case-reader" hidden aria-modal="true" role="dialog" aria-labelledby="reader-title">
-<div class="dialog-top"><button type="button" class="dialog-close" id="reader-close">Close <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+<dialog class="case-dialog" id="case-reader" aria-modal="true" aria-labelledby="reader-title">
+<div class="dialog-top"><button type="button" class="dialog-close" id="reader-close" data-close>Close <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
 <div class="dialog-main"><h2 id="reader-title"></h2><p class="result" id="reader-result"></p><figure class="dialog-photo" id="reader-photo"></figure><div class="case-copy" id="reader-copy"></div></div>
-</article>
+</dialog>
 <script>
 window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on London’s South Bank","result":"Almost £3.8 million in business rates savings over three years.","summary":"We were instructed on a major landmark mixed use building on London’s South Bank. Our client controlled both the lower and upper office floors, which were assessed as two separate assessments for business rates, with a hotel accommodation occupying the intervening levels.","image":"case-studies/case-01.webp","imageAlt":"Sea Containers building on London’s South Bank at dusk","photoCredit":"","objectPosition":"40% 67%","sector":"offices","sectorLabel":"Offices & mixed-use","topics":"reduction merger","bodyHtml":"<p>We were instructed on a major landmark mixed use building on London’s South Bank. Our client controlled both the lower and upper office floors, which were assessed as two separate assessments for business rates, with a hotel accommodation occupying the intervening levels.</p><p>Our client’s combined assessments produced a total Rateable Value of £9.59 million.</p><p>Our review identified that the occupier's floors were linked by dedicated lifts and functioned as one integrated operation. Drawing on the Upper Tribunal decision in FC Brown Steel Equipment Ltd v Hopkins (VO) [2022] UKUT 51 (LC), we successfully argued that the separate assessments should be merged into a single hereditament.</p><p>The separate assessments were successfully merged into a single hereditament, with a result that was a reduction in Rateable Value from £9.59 million to £7.33 million, generating business rates savings of almost £3.8 million over three years.</p><h4>Why This Matters</h4><p>Significant savings are not always achieved through valuation arguments alone. In this case, a detailed understanding of Rating Law and Tribunal decisions identified an opportunity that had been overlooked, delivering a substantial reduction in our client's rates liability.</p><p>At Evans &amp; Payne, we combine technical rating valuation knowledge with a thorough understanding of case law to uncover opportunities that others may miss.</p>"},{"sortOrder":2,"title":"Offices in Grays Inn Road","result":"More than £109,000 in business rates savings over two years.","summary":"We were instructed to review the 2023 Rating List assessment of a large office floor extending to approximately 28,000 sq ft within a prominent office building on Grays Inn Road, London WC1.","image":"case-studies/case-02.webp","imageAlt":"Contemporary London office building — illustrative image","photoCredit":"Illustrative image","objectPosition":"","sector":"offices","sectorLabel":"Offices & mixed-use","topics":"reduction","bodyHtml":"<p>We were instructed to review the 2023 Rating List assessment of a large office floor extending to approximately 28,000 sq ft within a prominent office building on Grays Inn Road, London WC1. The assessment had increased to a Rateable Value of £1.17 million from April 2023.</p><p>Our analysis went beyond simply comparing assessments. We examined market evidence within the building itself, including asking rents, lease terms, rent-free incentives and historic rent review settlements. We also analysed wider market data to demonstrate the impact that Covid-19 had on the central London office market at the 2021 Antecedent Valuation Date.</p><p>Importantly, we identified evidence that supported values significantly below the level adopted in the Rating List. We further supported our case using established rating principles and case law governing the treatment of rental evidence.</p><p>As a result of our negotiations, the Rateable Value was reduced from £1,170,000 to £1,080,000, producing business rates savings of more than £109,000 over 2 years.</p><h4>Why This Matters</h4><p>This case demonstrates the importance of detailed analysis rather than accepting headline rental evidence at face value. By examining incentives, rent review outcomes and market activity, we were able to show that the assessment overstated the level of value that the market would have supported at the valuation date.</p><p>At Evans &amp; Payne, we combine market evidence, valuation expertise and a detailed understanding of rating law to ensure clients pay no more business rates than they should.</p>"},{"sortOrder":3,"title":"Tribunal Victory Secures 20% Reduction in Rateable Value","result":"Rateable Value reduced from £275,000 to £220,000.","summary":"A large office building in Watford had been assessed at a Rateable Value of £275,000 following its conversion from industrial to office use.","image":"case-studies/case-03.webp","imageAlt":"Original property photograph supplied for Case Study 3, showing the building and parked cars","photoCredit":"","objectPosition":"","sector":"offices","sectorLabel":"Offices & mixed-use","topics":"reduction tribunal","bodyHtml":"<p>A large office building in Watford had been assessed at a Rateable Value of £275,000 following its conversion from industrial to office use. The Valuation Office Agency argued that the property should be valued in line with modern purpose-built office buildings in the area and adopted a tone of £140/m²</p><p>We considered this approach fundamentally flawed. Our investigation showed that although the property had been refurbished and converted to office use, it remained materially different from the high-specification headquarters-style offices relied upon by the VOA.</p><p>When agreement could not be reached through negotiations, we took the appeal to the Valuation Tribunal for England. After hearing the evidence, the Tribunal preferred our analysis, adopted our valuation and ordered the Rateable Value to be reduced to £220,000, a 20% reduction</p><h4>Why This Matters</h4><p>Many appeals are settled through negotiation, but where we believe the VOA is wrong, we are prepared to take a case all the way to Tribunal. This case demonstrates our willingness to stand behind our advice, challenge incorrect assessments and secure the best possible outcome for our clients</p><p>As a result, the Rateable Value was reduced from £275,000 to £220,000, a reduction of 20% and the Valuation Officer was ordered to amend the Rating List accordingly.</p>"},{"sortOrder":4,"title":"39% Reduction in Day Nursery Rateable Value","result":"Rateable Value reduced from £24,500 to £15,000.","summary":"A day nursery in the West Midlands was entered in the 2023 Rating List at an assessment 30% above its previous assessment.","image":"case-studies/case-04.webp","imageAlt":"Modern day nursery with outdoor play area — illustrative image","photoCredit":"Illustrative image","objectPosition":"","sector":"nurseries","sectorLabel":"Day nurseries","topics":"reduction","bodyHtml":"<p>A day nursery in the West Midlands was entered in the 2023 Rating List at an assessment 30% above its previous assessment. Acting on behalf  of a national nursery operator, we inspected the property and then we carried out a detailed review of the assessment and identified a number of comparable day nurseries nearby.</p><p>By analysing these comparable assessments and demonstrating that the subject property was being assessed at a significantly higher level without justification, we built a strong evidence-based challenge for a reduction.</p><p>Following negotiations, the VOA accepted our arguments and reduced the Rateable Value from £24,500 to £15,000, a reduction of almost 39%, delivering substantial business rates savings for our client.</p>"},{"sortOrder":5,"title":"Day Nursery Rateable Value Reduced by 42%","result":"Rateable Value reduced from £46,750 to £27,250.","summary":"Following a detailed review of the nursery and its operational capacity, we identified that the VOA’s assessment was based on an incorrect number of child places.","image":"case-studies/case-05.webp","imageAlt":"Day nursery — illustrative image","photoCredit":"Illustrative image","objectPosition":"","sector":"nurseries","sectorLabel":"Day nurseries","topics":"reduction","bodyHtml":"<p>Following a detailed review of the nursery and its operational capacity, we identified that the VOA's assessment was based on an incorrect number of child places. Through discussions with the nursery operator, review of Ofsted records, and our own investigations, we established that part of the building was no longer in use, significantly reducing capacity. We presented the supporting evidence to the VOA, which accepted our arguments and reduced the Rateable Value from £46,750 to £27,250, a reduction of over 41%, delivering substantial business rates savings for our client.</p><p class=\"source-result\"><strong>Result:</strong> Over 41% reduction in Rateable Value secured through detailed investigation and negotiation with the VOA.</p>"},{"sortOrder":6,"title":"100% Business Rates Saving Following Deletion from the Rating List","result":"100% business rates saving.","summary":"We successfully secured the deletion of a vacant commercial property in Colchester from the Rating List after demonstrating that it was incapable of beneficial occupation.","image":"case-studies/case-06.webp","imageAlt":"Vacant commercial property — original property photograph","photoCredit":"","objectPosition":"","sector":"vacant","sectorLabel":"Vacant properties","topics":"deletion","bodyHtml":"<p>We successfully secured the deletion of a vacant commercial property in Colchester from the Rating List after demonstrating that it was incapable of beneficial occupation.</p><p>By obtaining and analysing structural engineering reports, photographic evidence and historic property information, we established that the building suffered from severe structural defects, long-term disrepair and significant safety concerns.</p><p>We supported our case with detailed legal submissions and relied on leading rating authorities, including Newbigin v Monk and Jackson v Canary Wharf, to demonstrate that the property should not be assessed for business rates purposes.</p><p>The VOA accepted our arguments and removed the property from the Rating List, resulting in a 100% saving in business rates</p>"},{"sortOrder":7,"title":"Former Car Showroom Rateable Value Reduced by 60%","result":"Rateable Value reduced from £123,000 to £49,750.","summary":"We successfully challenged the assessment of a former car showroom that had been vacant for an extended period and was attracting very little occupier interest.","image":"case-studies/case-07.webp","imageAlt":"Vacant car showroom exterior — illustrative image","photoCredit":"Illustrative image","objectPosition":"","sector":"retail vacant","sectorLabel":"Retail & showrooms","topics":"reduction","bodyHtml":"<p>We successfully challenged the assessment of a former car showroom that had been vacant for an extended period and was attracting very little occupier interest.</p><p>By analysing marketing evidence, agreed lease terms, local market conditions and planning constraints, we demonstrated that the property's Rateable Value significantly overstated its true rental value.</p><p>We also highlighted the decline in demand for large car showroom premises in the locality and supported our case with relevant rating case law, including Telereal Trillium v Hewitt. The VOA eventually accepted our arguments and reduced the Rateable Value from £123,000 to £49,750, a reduction of almost 60%. This also helped secure a reduction in the subsequent 2026 Rating List assessment from £123,000 to £61,000.</p><p class=\"source-result\"><strong>Result:</strong> 60% reduction in the 2023 assessment and a 50% reduction carried forward into the 2026 Rating List.</p>"},{"sortOrder":8,"title":"Supermarket Rateable Value Reduced by Over 20%","result":"Rateable Value reduced from £247,000 to £196,000.","summary":"We successfully challenged the assessment of a large town-centre supermarket in Suffolk after identifying that its Rateable Value had increased by more than 40% between Rating Lists, despite clear evidence of declining retail values in the local market.","image":"case-studies/case-08.webp","imageAlt":"Supermarket — original property photograph","photoCredit":"","objectPosition":"","sector":"retail","sectorLabel":"Retail & showrooms","topics":"reduction","bodyHtml":"<p>We successfully challenged the assessment of a large town-centre supermarket in Suffolk after identifying that its Rateable Value had increased by more than 40% between Rating Lists, despite clear evidence of declining retail values in the local market.</p><p>Through a detailed analysis of comparable supermarkets, High Street retail evidence and the property's physical disadvantages, we demonstrated that the assessment was out of step with market conditions and significantly overstated.</p><p>Following negotiations, the VOA agreed to reduce the Rateable Value from £247,000 to £196,000, delivering substantial ongoing business rates savings for our client.</p><p class=\"source-result\"><strong>Result:</strong> Rateable Value reduced by £51,000, representing a reduction of over 20%</p>"}];
 </script>
@@ -244,7 +248,7 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
       var bottom = r.bottom + (window.pageYOffset||0) + (parseFloat(cs.marginBottom)||0);
       if(bottom>max) max = bottom;
     }
-    if(!reader.hidden){
+    if(reader.open){
       var rb = reader.getBoundingClientRect();
       var readerBottom = rb.bottom + (window.pageYOffset||0) + 24;
       if(readerBottom>max) max = readerBottom;
@@ -299,8 +303,11 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
     issue.value = 'all';
     refresh();
   }
+  function readerOpen(){
+    return !!(reader && reader.open);
+  }
   function placeReader(){
-    if(reader.hidden) return;
+    if(!readerOpen()) return;
     var viewTop, viewH;
     if(frameView && frameView.height > 180){
       viewTop = frameView.top;
@@ -309,24 +316,28 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
       viewTop = window.pageYOffset || 0;
       viewH = window.innerHeight || 700;
     } else {
-      viewH = Math.min(720, Math.max(420, Math.round(((window.screen && screen.availHeight) || 800) - 220)));
+      viewH = Math.max(420, Math.round(((window.screen && screen.availHeight) || 800) - 180));
       viewTop = Math.max(12, readerAnchorTop - Math.round(viewH * 0.28));
     }
-    var pad = viewH < 620 ? 16 : 36;
-    var maxH = Math.min(720, Math.max(240, viewH - pad * 2));
+    var mobile = (window.innerWidth || 1200) <= 650;
+    var gap = mobile ? 20 : 52;
+    var maxH = Math.max(240, viewH - gap);
     reader.style.maxHeight = maxH + 'px';
     reader.style.overflowY = 'auto';
-    var h = Math.min(reader.offsetHeight || reader.scrollHeight || maxH, maxH);
-    var top = Math.round(viewTop + Math.max(pad, (viewH - h) / 2));
-    var maxTop = viewTop + viewH - h - pad;
-    if(top > maxTop) top = Math.max(viewTop + pad, maxTop);
+    var h = Math.min(reader.offsetHeight || reader.clientHeight || maxH, maxH);
+    var top = Math.round(viewTop + Math.max(gap / 2, (viewH - h) / 2));
+    var maxTop = viewTop + viewH - h - (gap / 2);
+    if(top > maxTop) top = Math.max(viewTop + (gap / 2), maxTop);
     reader.style.top = top + 'px';
   }
   function closeReader(){
-    reader.hidden = true;
+    if(reader.open){
+      try{ reader.close(); }catch(e){ reader.removeAttribute('open'); }
+    }
     backdrop.hidden = true;
     reader.style.maxHeight = '';
     reader.style.overflowY = '';
+    reader.style.top = '';
     try{ parent.postMessage({type:'ep-modal-lock', lock:0}, '*'); }catch(e){}
     if(previousFocus && previousFocus.focus){
       try{ previousFocus.focus({preventScroll:true}); }catch(err){ previousFocus.focus(); }
@@ -342,13 +353,16 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
     document.getElementById('reader-result').textContent = item.result;
     var photo = document.getElementById('reader-photo');
     photo.innerHTML = '';
+    function photoReady(){ placeReader(); sendH(); }
     if(item.image){
       var img = document.createElement('img');
       img.alt = item.imageAlt;
       img.src = item.image;
       if(item.objectPosition) img.style.objectPosition = item.objectPosition;
-      img.onload = function(){ placeReader(); sendH(); };
+      img.onload = photoReady;
+      img.onerror = photoReady;
       photo.appendChild(img);
+      if(img.complete) photoReady();
       if(item.photoCredit){
         var cap = document.createElement('figcaption');
         cap.className = 'photo-credit';
@@ -361,14 +375,20 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
     if(anchor && anchor.getBoundingClientRect){
       readerAnchorTop = anchor.getBoundingClientRect().top + (window.pageYOffset||0);
     }
-    reader.hidden = false;
+    var keepX = window.pageXOffset || 0;
+    var keepY = window.pageYOffset || 0;
     backdrop.hidden = false;
+    if(!reader.open){
+      try{ reader.show(); }catch(e){ reader.setAttribute('open',''); }
+    }
+    try{ window.scrollTo(keepX, keepY); }catch(e){}
     reader.scrollTop = 0;
     placeReader();
     try{ parent.postMessage({type:'ep-modal-lock', lock:1}, '*'); }catch(e){}
     try{ parent.postMessage({type:'ep-request-frame-view'}, '*'); }catch(e){}
     setTimeout(placeReader, 40);
     setTimeout(placeReader, 180);
+    setTimeout(placeReader, 420);
     try{ document.getElementById('reader-close').focus({preventScroll:true}); }catch(err){ document.getElementById('reader-close').focus(); }
     sendH();
   }
@@ -429,15 +449,17 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) closeReader();
     }
   });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !reader.hidden) closeReader(); });
+  reader.addEventListener('cancel', function(e){ e.preventDefault(); closeReader(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && readerOpen()) closeReader(); });
   window.addEventListener('hashchange', handleHash);
+  window.addEventListener('resize', function(){ if(readerOpen()) placeReader(); });
 
   window.addEventListener('message', function(event){
     var data = event && event.data;
     if(!data || typeof data!=='object') return;
     if(data.type==='ep-frame-view' && typeof data.top==='number' && typeof data.height==='number'){
       frameView = { top: data.top, height: data.height };
-      if(!reader.hidden) placeReader();
+      if(readerOpen()) placeReader();
       return;
     }
     if(data.type==='ep-cms-cases' && Array.isArray(data.items) && data.items.length){
@@ -457,7 +479,7 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
 (function(){
   function readerOpen(){
     var r=document.getElementById('case-reader');
-    return !!(r && !r.hidden);
+    return !!(r && r.open);
   }
   function forwardWheel(e){
     if(readerOpen()) return;
@@ -506,7 +528,7 @@ window.EP_CASE_SEED = [{"sortOrder":1,"title":"Landmark mixed-use building on Lo
       if(bottom>max) max=bottom;
     }
     var reader=document.getElementById('case-reader');
-    if(reader && !reader.hidden){
+    if(reader && reader.open){
       var rb=reader.getBoundingClientRect();
       var readerBottom=rb.bottom+(window.pageYOffset||0)+24;
       if(readerBottom>max) max=readerBottom;
