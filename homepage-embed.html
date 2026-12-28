@@ -1,4 +1,4 @@
-<!-- ep-build:homeHeroV9 -->
+<!-- ep-build:homeHeroFit1 -->
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Evans &amp; Payne LLP | Business Rates &amp; Lease Advisory</title>
@@ -19,9 +19,9 @@ html,body{margin:0!important;padding:0!important;overflow-x:hidden!important;ove
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 #contact{padding:32px 0 22px!important}
 #contact .contact-actions{margin-top:18px!important;margin-bottom:0!important;padding-bottom:0!important}
-/* Desktop hero height only — do not lock mobile to 680px. */
-@media(min-width:881px){
-  .hero{height:680px!important;min-height:680px!important;max-height:680px!important}
+/* Desktop hero: fit the full frame to the width, and keep the height from growing past 640px. */
+@media(min-width:881px) and (min-device-width:901px){
+  .hero{height:min(640px, calc(100vw * 9 / 16))!important;min-height:0!important;max-height:640px!important}
 }
 </style>
 <style id="ep-mobile-home-pad">
@@ -1279,6 +1279,7 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 <a class="btn btn-dark" href="https://www.evanspayne.com/business-rates-calculator-html" target="_top" rel="noopener">Calculate your business rates <span aria-hidden="true">↗</span></a>
 </div>
 </div></div></section>
+<div id="ep-content-end" aria-hidden="true" style="height:0;width:0;margin:0;padding:0;overflow:hidden;pointer-events:none"></div>
 <script id="ep-testimonial-carousel">(function(){
   const m=document.getElementById('menuBtn'), nav=document.getElementById('mobileMenu');
   if(m && nav){m.addEventListener('click',()=>{const open=nav.classList.toggle('open');m.setAttribute('aria-expanded',String(open));m.textContent=open?'Close':'Menu';});}
@@ -1374,6 +1375,9 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 <style id="ep-hero-v9">
 .hero-video{filter:none!important;-webkit-filter:none!important;object-fit:cover!important;object-position:center center!important;background:#00152c}
 .hero-poster{object-fit:cover!important;object-position:center center!important}
+@media (min-width:881px) and (min-device-width:901px){
+  .hero-video,.hero-poster{object-fit:contain!important;object-position:center center!important;background:#00152c}
+}
 .hero::before{background:linear-gradient(180deg,rgba(0,16,32,.04) 0%,rgba(0,16,32,.02) 58%,rgba(0,16,32,.42) 100%)!important}
 .hero::after{height:130px!important;background:linear-gradient(transparent,rgba(0,16,32,.34))!important}
 .hero h1,.hero .hero-tagline{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
@@ -1381,8 +1385,8 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 .hero .hero-content>div,.hero-content>div{padding-bottom:28px!important}
 .hero .hero-actions{margin:0}
 .hero .hero-actions .btn{background:rgba(0,18,36,.55)!important}
-@media (min-width:881px){
-  .hero{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9}
+@media (min-width:881px) and (min-device-width:901px){
+  .hero{height:min(640px, calc(100vw * 9 / 16))!important;min-height:0!important;max-height:640px!important;aspect-ratio:auto!important;background:#00152c!important}
 }
 @media (max-width:880px),(max-device-width:900px){
   .hero{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:9/16}
@@ -1504,14 +1508,23 @@ main.w-full,.pt-24,.pt-25{padding-top:0!important}
 (function(){
   var last=0;
   function contentHeight(){
+    var y=(window.pageYOffset||0);
+    /* A sentinel at the real end of the page. Measuring body children inside an
+       oversized Wix iframe can lock the reported height to the iframe itself. */
+    var end=document.getElementById('ep-content-end');
+    if(end){
+      var eh=Math.ceil(end.getBoundingClientRect().top+y);
+      if(eh>120) return eh;
+    }
     var max=0, nodes=document.body?document.body.children:[];
     for(var i=0;i<nodes.length;i++){
       var el=nodes[i], tag=el.tagName;
+      if(el.id==='ep-content-end') continue;
       if(tag==='SCRIPT'||tag==='STYLE'||tag==='LINK'||tag==='NOSCRIPT'||tag==='TEMPLATE') continue;
       var cs=getComputedStyle(el);
       if(cs.display==='none'||cs.position==='fixed') continue;
       var r=el.getBoundingClientRect();
-      var bottom=r.bottom+(window.pageYOffset||0)+(parseFloat(cs.marginBottom)||0);
+      var bottom=r.bottom+y+(parseFloat(cs.marginBottom)||0);
       if(bottom>max) max=bottom;
     }
     return Math.ceil(max);

@@ -580,6 +580,16 @@
     }
   }
 
+  function epFitMayShrink(rec) {
+    if (!rec) return false;
+    if (rec.page === 'case-studies') return true;
+    var src = '';
+    try { src = (rec.frame && rec.frame.getAttribute('src')) || ''; } catch (e) {}
+    /* Homepage height drops after the hero settles. Grow-only fitting left a
+       blank band above the footer, so this page may shrink once scrolling stops. */
+    return /homepage-embed\.html/i.test(src);
+  }
+
   function fitEmbedToContent(src, height, page) {
     var frame = epFindFrameBySource(src);
     if (!frame) return;
@@ -604,10 +614,10 @@
       rec.pendingH = h;
       return;
     }
-    /* Prefer grow-only. Case studies report the real content height, so that
-       page may shrink once scrolling has settled and the extra gap is real. */
+    /* Prefer grow-only. Case studies and the homepage report the real content
+       height, so those pages may shrink once scrolling has settled and the extra gap is real. */
     if (rec.h && h < rec.h - 8) {
-      if (rec.page === 'case-studies') {
+      if (epFitMayShrink(rec)) {
         rec.h = h;
         rec.pendingH = 0;
         epApplyFit(rec);
@@ -643,7 +653,7 @@
         epWatchFit(rec);
         continue;
       }
-      if (!scrolling && rec.page === 'case-studies' && rec.pendingH && rec.pendingH < rec.h - 8) {
+      if (!scrolling && epFitMayShrink(rec) && rec.pendingH && rec.pendingH < rec.h - 8) {
         rec.h = rec.pendingH;
         rec.pendingH = 0;
         epApplyFit(rec);
