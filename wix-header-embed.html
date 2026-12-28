@@ -28,16 +28,16 @@ button{font:inherit}
 .ep-logo-fallback{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.15;color:#000d21}
 .ep-logo-fallback small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#977e4d;margin-top:4px}
 .ep-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.1vw,18px);flex-wrap:nowrap}
-.ep-nav-links>a,.ep-dd-toggle{font-size:13px;font-weight:600;color:#000d21;white-space:nowrap}
+.ep-nav-links>a,.ep-dd-toggle{font-size:15px;font-weight:600;color:#000d21;white-space:nowrap}
 .ep-nav-links>a:hover,.ep-dd-link:hover,.ep-dd-toggle:hover,.ep-dd.open>.ep-dd-toggle,.ep-dd.open>.ep-dd-link{color:#977e4d}
 .ep-dd{position:relative;display:inline-flex;align-items:center;gap:2px}
-.ep-dd-link{font-size:13px;font-weight:600;color:#000d21;white-space:nowrap;padding:8px 0}
+.ep-dd-link{font-size:15px;font-weight:600;color:#000d21;white-space:nowrap;padding:8px 0}
 .ep-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .ep-dd-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;padding:8px 5px;min-width:22px;cursor:pointer}
 .ep-dd-toggle::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.7;margin-top:1px}
 .ep-dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:280px;padding:10px 0;background:#fff;border:1px solid #e8edf2;border-radius:8px;box-shadow:0 16px 36px rgba(10,25,43,.14);display:none;z-index:80}
 .ep-dd.open>.ep-dd-menu{display:block}
-.ep-dd-menu a{display:block;padding:12px 18px;font-size:13px;font-weight:600;color:#000d21;white-space:normal;line-height:1.35}
+.ep-dd-menu a{display:block;padding:12px 18px;font-size:15px;font-weight:600;color:#000d21;white-space:normal;line-height:1.35}
 .ep-dd-menu a:hover{background:#f6f8fb;color:#977e4d}
 .ep-consultation{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:#000d21;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border-radius:3px}
 .ep-mobile-toggle{display:none;border:0;background:#000d21;color:#fff;width:44px;height:40px;padding:0;cursor:pointer;border-radius:4px;align-items:center;justify-content:center;flex:none}
@@ -75,7 +75,7 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
 .ep-mobile-sub{display:none;padding:0 0 12px 12px}
 .ep-mobile-group.open>.ep-mobile-sub{display:block}
 .ep-mobile-sub a{display:block;font-size:14px;font-weight:500;color:#334155;padding:10px 0;border:0}
-@media(max-width:1040px),(max-device-width:1040px){
+@media(max-width:1140px),(max-device-width:1140px){
   .ep-nav-links,.ep-consultation{display:none!important}
   .ep-mobile-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;width:44px;height:40px;padding:0}
   .ep-header-wrap{width:100%;max-width:100%;padding:0 16px;margin:0}
@@ -368,8 +368,8 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
       var candidates=[selfW, screenW];
       if(outerW>0) candidates.push(outerW);
       try{
-        if(window.matchMedia && window.matchMedia('(max-device-width: 1040px)').matches){
-          candidates.push(Math.min(screenW, 1040));
+        if(window.matchMedia && window.matchMedia('(max-device-width: 1140px)').matches){
+          candidates.push(Math.min(screenW, 1140));
         }
       }catch(e2){}
       return Math.min.apply(null, candidates);
@@ -389,7 +389,7 @@ html .ep-mobile-menu .ep-mobile-row>a{display:block;flex:1;font-size:15px;font-w
   function syncCompact(){
     var w=postedViewportW>0 ? Math.min(postedViewportW, parentWidth()) : parentWidth();
     var selfW=window.innerWidth || document.documentElement.clientWidth || 1200;
-    var compact=w<=1040;
+    var compact=w<=1140;
     var clipped=compact && selfW > w + 40;
     document.documentElement.classList.toggle('ep-compact', compact);
     document.documentElement.classList.toggle('ep-compact-sm', w<=620);
